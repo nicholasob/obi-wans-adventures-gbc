@@ -1,0 +1,399 @@
+path	offset	size	format	contents
+pictures/main_menu_colors.bin	068000	0cbc	raw	Main menu background with title logo, Obi-Wan portrait, and menu box raster palette stream (143 scanline groups)
+pictures/main_menu_attr.bin	068cc8	00b6	lzss	Main menu background with title logo, Obi-Wan portrait, and menu box BG palette attributes 20x18 (unpacked 360 bytes)
+pictures/main_menu_tiles	068d7e	0bd6	2bpp+lzss	Main menu background with title logo, Obi-Wan portrait, and menu box 2bpp tiles 20x18 (360 tiles)
+pictures/intro_obiwan_closeup_colors.bin	069954	0b5c	raw	Intro frame 1: close-up of Obi-Wan Kenobi in the Theed generator room raster palette stream (79 scanline groups)
+pictures/intro_obiwan_closeup_attr.bin	06a4bc	0070	lzss	Intro frame 1: close-up of Obi-Wan Kenobi in the Theed generator room BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/intro_obiwan_closeup_tiles	06a52c	0b99	2bpp+lzss	Intro frame 1: close-up of Obi-Wan Kenobi in the Theed generator room 2bpp tiles 20x10 (200 tiles)
+pictures/intro_jedi_cloaked_colors.bin	06b0c5	0b0c	raw	Intro frame 2: Qui-Gon Jinn and Obi-Wan Kenobi in hooded cloaks raster palette stream (79 scanline groups)
+pictures/logo_thq_colors.bin	06bbd1	034c	raw	THQ logo on black background raster palette stream (31 scanline groups)
+pictures/intro_jedi_cloaked_attr.bin	06c00c	0091	lzss	Intro frame 2: Qui-Gon Jinn and Obi-Wan Kenobi in hooded cloaks BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/intro_jedi_cloaked_tiles	06c09d	0a17	2bpp+lzss	Intro frame 2: Qui-Gon Jinn and Obi-Wan Kenobi in hooded cloaks 2bpp tiles 20x10 (200 tiles)
+pictures/intro_jarjar_obiwan_colors.bin	06cab4	0b5c	raw	Intro frame 3: Jar Jar Binks gesturing with Obi-Wan behind him raster palette stream (79 scanline groups)
+pictures/intro_jarjar_obiwan_attr.bin	06d61c	008e	lzss	Intro frame 3: Jar Jar Binks gesturing with Obi-Wan behind him BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/intro_jarjar_obiwan_tiles	06d6aa	0bef	2bpp+lzss	Intro frame 3: Jar Jar Binks gesturing with Obi-Wan behind him 2bpp tiles 20x10 (200 tiles)
+pictures/intro_droidekas_colors.bin	06e299	0b54	raw	Intro frame 4: Droidekas facing the Jedi in a Trade Federation corridor raster palette stream (79 scanline groups)
+pictures/intro_droidekas_attr.bin	06edf9	0076	lzss	Intro frame 4: Droidekas facing the Jedi in a Trade Federation corridor BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/intro_droidekas_tiles	06ee6f	0c3d	2bpp+lzss	Intro frame 4: Droidekas facing the Jedi in a Trade Federation corridor 2bpp tiles 20x10 (200 tiles)
+pictures/logo_thq_attr.bin	06fab8	002f	lzss	THQ logo on black background BG palette attributes 18x4 (unpacked 72 bytes)
+pictures/logo_thq_tiles	06fae7	0226	2bpp+lzss	THQ logo on black background 2bpp tiles 18x4 (72 tiles)
+pictures/intro_battle_droids_colors.bin	070000	0b5c	raw	Intro frame 5: Obi-Wan fighting Battle Droids with his lightsaber raster palette stream (79 scanline groups)
+pictures/intro_battle_droids_attr.bin	070b68	0085	lzss	Intro frame 5: Obi-Wan fighting Battle Droids with his lightsaber BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/intro_battle_droids_tiles	070bed	0bc7	2bpp+lzss	Intro frame 5: Obi-Wan fighting Battle Droids with his lightsaber 2bpp tiles 20x10 (200 tiles)
+pictures/intro_maul_standoff_colors.bin	0717b4	0a2c	raw	Intro frame 6: Qui-Gon and Obi-Wan facing Darth Maul across the generator doorway raster palette stream (79 scanline groups)
+pictures/intro_maul_standoff_attr.bin	0721ec	006f	lzss	Intro frame 6: Qui-Gon and Obi-Wan facing Darth Maul across the generator doorway BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/intro_maul_standoff_tiles	07225b	08ee	2bpp+lzss	Intro frame 6: Qui-Gon and Obi-Wan facing Darth Maul across the generator doorway 2bpp tiles 20x10 (200 tiles)
+pictures/intro_reactor_shaft_colors.bin	072b49	0b5c	raw	Intro frame 7: Obi-Wan clinging to a nozzle inside the Theed reactor shaft raster palette stream (79 scanline groups)
+pictures/logo_lucasarts_attr.bin	0736b1	00a3	lzss	LucasArts logo on white background BG palette attributes 20x18 (unpacked 360 bytes)
+pictures/logo_lucasarts_tiles	073754	0591	2bpp+lzss	LucasArts logo on white background 2bpp tiles 20x18 (360 tiles)
+pictures/intro_reactor_shaft_attr.bin	07400c	0071	lzss	Intro frame 7: Obi-Wan clinging to a nozzle inside the Theed reactor shaft BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/intro_reactor_shaft_tiles	07407d	0c59	2bpp+lzss	Intro frame 7: Obi-Wan clinging to a nozzle inside the Theed reactor shaft 2bpp tiles 20x10 (200 tiles)
+pictures/intro_maul_duel_colors.bin	074cd6	0b54	raw	Intro frame 8: Obi-Wan dueling Darth Maul with lightsabers locked raster palette stream (79 scanline groups)
+pictures/intro_maul_duel_attr.bin	075836	0079	lzss	Intro frame 8: Obi-Wan dueling Darth Maul with lightsabers locked BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/intro_maul_duel_tiles	0758af	0b88	2bpp+lzss	Intro frame 8: Obi-Wan dueling Darth Maul with lightsabers locked 2bpp tiles 20x10 (200 tiles)
+pictures/obiwan_falling_colors.bin	076437	0efc	raw	Fall death screen: Obi-Wan falling into a dark blue abyss raster palette stream (127 scanline groups)
+pictures/unused_naboo_parade_colors.bin	077333	0b5c	raw	Unreferenced byte-identical duplicate of PicEndingNabooParade (Naboo victory parade) raster palette stream (79 scanline groups) (byte-identical duplicate of ending_naboo_parade)
+pictures/obiwan_falling_attr.bin	07800c	00c3	lzss	Fall death screen: Obi-Wan falling into a dark blue abyss BG palette attributes 20x16 (unpacked 320 bytes)
+pictures/obiwan_falling_tiles	0780cf	1037	2bpp+lzss	Fall death screen: Obi-Wan falling into a dark blue abyss 2bpp tiles 20x16 (320 tiles)
+pictures/unused_naboo_parade_attr.bin	079112	0072	lzss	Unreferenced byte-identical duplicate of PicEndingNabooParade (Naboo victory parade) BG palette attributes 20x10 (unpacked 200 bytes) (byte-identical duplicate of ending_naboo_parade)
+pictures/unused_naboo_parade_tiles	079184	0c2e	2bpp+lzss	Unreferenced byte-identical duplicate of PicEndingNabooParade (Naboo victory parade) 2bpp tiles 20x10 (200 tiles) (byte-identical duplicate of ending_naboo_parade)
+pictures/logo_lucasarts_colors.bin	079db2	0fc4	raw	LucasArts logo on white background raster palette stream (143 scanline groups)
+pictures/logo_hotgen_colors.bin	07ad76	0eec	raw	HotGen Studios logo on white background raster palette stream (143 scanline groups)
+pictures/mission_failed_banner_colors.bin	07bc62	0384	raw	English mission failed banner: red MISSION FAILED text raster palette stream (31 scanline groups)
+pictures/logo_hotgen_attr.bin	07c00c	00c0	lzss	HotGen Studios logo on white background BG palette attributes 20x18 (unpacked 360 bytes)
+pictures/logo_hotgen_tiles	07c0cc	07ef	2bpp+lzss	HotGen Studios logo on white background 2bpp tiles 20x18 (360 tiles)
+pictures/l1_trade_fed_battleship_colors.bin	07c8bb	093c	raw	Level 1 title card: Trade Federation Battleship in orbit above Naboo raster palette stream (79 scanline groups)
+pictures/l1_trade_fed_battleship_attr.bin	07d203	00aa	lzss	Level 1 title card: Trade Federation Battleship in orbit above Naboo BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l1_trade_fed_battleship_tiles	07d2ad	0c1f	2bpp+lzss	Level 1 title card: Trade Federation Battleship in orbit above Naboo 2bpp tiles 20x10 (200 tiles)
+pictures/l1_conference_window_colors.bin	07decc	0b4c	raw	Level 1 intro: Obi-Wan standing by the Trade Federation conference room window raster palette stream (79 scanline groups)
+pictures/l1_conference_window_attr.bin	07ea24	008e	lzss	Level 1 intro: Obi-Wan standing by the Trade Federation conference room window BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l1_conference_window_tiles	07eab2	0aaf	2bpp+lzss	Level 1 intro: Obi-Wan standing by the Trade Federation conference room window 2bpp tiles 20x10 (200 tiles)
+pictures/l5_coruscant_sunset_colors.bin	07f561	09c4	raw	Level 5 title card: Qui-Gon and Obi-Wan silhouetted on a Coruscant balcony at sunset raster palette stream (79 scanline groups)
+pictures/l1_conference_ambush_colors.bin	080000	0b5c	raw	Level 1 intro: Qui-Gon and Obi-Wan igniting lightsabers in the gas-filled room raster palette stream (79 scanline groups)
+pictures/l1_conference_ambush_attr.bin	080b68	0073	lzss	Level 1 intro: Qui-Gon and Obi-Wan igniting lightsabers in the gas-filled room BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l1_conference_ambush_tiles	080bdb	0a83	2bpp+lzss	Level 1 intro: Qui-Gon and Obi-Wan igniting lightsabers in the gas-filled room 2bpp tiles 20x10 (200 tiles)
+pictures/l1_droids_at_doorway_colors.bin	08165e	0b5c	raw	Level 1 intro: Battle Droids waiting outside the smoke-filled conference doorway raster palette stream (79 scanline groups)
+pictures/l1_droids_at_doorway_attr.bin	0821c6	0078	lzss	Level 1 intro: Battle Droids waiting outside the smoke-filled conference doorway BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l1_droids_at_doorway_tiles	08223e	0bfb	2bpp+lzss	Level 1 intro: Battle Droids waiting outside the smoke-filled conference doorway 2bpp tiles 20x10 (200 tiles)
+pictures/l1_jedi_ready_colors.bin	082e39	0b5c	raw	Level 1 intro: Qui-Gon and Obi-Wan stepping out with lightsabers drawn raster palette stream (79 scanline groups)
+pictures/mission_failed_banner_attr.bin	0839a1	003d	lzss	English mission failed banner: red MISSION FAILED text BG palette attributes 16x4 (unpacked 64 bytes)
+pictures/mission_failed_banner_tiles	0839de	02f2	2bpp+lzss	English mission failed banner: red MISSION FAILED text 2bpp tiles 16x4 (64 tiles)
+pictures/l1_jedi_ready_attr.bin	08400c	0071	lzss	Level 1 intro: Qui-Gon and Obi-Wan stepping out with lightsabers drawn BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l1_jedi_ready_tiles	08407d	0ad6	2bpp+lzss	Level 1 intro: Qui-Gon and Obi-Wan stepping out with lightsabers drawn 2bpp tiles 20x10 (200 tiles)
+pictures/l2_landing_craft_flight_colors.bin	084b53	0b5c	raw	Level 2 intro: Trade Federation Landing Craft flying through blue sky raster palette stream (79 scanline groups)
+pictures/l2_landing_craft_flight_attr.bin	0856bb	006e	lzss	Level 2 intro: Trade Federation Landing Craft flying through blue sky BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l2_landing_craft_flight_tiles	085729	0ae9	2bpp+lzss	Level 2 intro: Trade Federation Landing Craft flying through blue sky 2bpp tiles 20x10 (200 tiles)
+pictures/l2_landing_craft_descent_colors.bin	086212	0b54	raw	Level 2 outro: Trade Federation Landing Craft descending over the Naboo forest raster palette stream (79 scanline groups)
+pictures/l2_landing_craft_descent_attr.bin	086d72	006e	lzss	Level 2 outro: Trade Federation Landing Craft descending over the Naboo forest BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l2_landing_craft_descent_tiles	086de0	0c68	2bpp+lzss	Level 2 outro: Trade Federation Landing Craft descending over the Naboo forest 2bpp tiles 20x10 (200 tiles)
+pictures/game_over_blank_colors.bin	087a48	05ac	raw	Game over screen (Spanish/German/French): Darth Maul in shadow without text raster palette stream (103 scanline groups)
+pictures/l2_landing_craft_landed_colors.bin	088000	0af4	raw	Level 2 outro: Trade Federation Landing Craft landed among Naboo trees raster palette stream (79 scanline groups)
+pictures/l2_landing_craft_landed_attr.bin	088b00	0077	lzss	Level 2 outro: Trade Federation Landing Craft landed among Naboo trees BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l2_landing_craft_landed_tiles	088b77	0be2	2bpp+lzss	Level 2 outro: Trade Federation Landing Craft landed among Naboo trees 2bpp tiles 20x10 (200 tiles)
+pictures/l3_gungan_sacred_place_colors.bin	089759	0b34	raw	Level 3 title card: Gungan sacred place stone statues in the Naboo swamp raster palette stream (79 scanline groups)
+pictures/l3_gungan_sacred_place_attr.bin	08a299	0079	lzss	Level 3 title card: Gungan sacred place stone statues in the Naboo swamp BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l3_gungan_sacred_place_tiles	08a312	0bfe	2bpp+lzss	Level 3 title card: Gungan sacred place stone statues in the Naboo swamp 2bpp tiles 20x10 (200 tiles)
+pictures/l3_swamp_invasion_colors.bin	08af10	0b5c	raw	Level 3 intro: Qui-Gon and Jar Jar fleeing Trade Federation transports in the swamp raster palette stream (79 scanline groups)
+pictures/game_over_blank_attr.bin	08ba78	00b0	lzss	Game over screen (Spanish/German/French): Darth Maul in shadow without text BG palette attributes 20x13 (unpacked 260 bytes)
+pictures/game_over_blank_tiles	08bb28	048d	2bpp+lzss	Game over screen (Spanish/German/French): Darth Maul in shadow without text 2bpp tiles 20x13 (260 tiles)
+pictures/l3_swamp_invasion_attr.bin	08c00c	0076	lzss	Level 3 intro: Qui-Gon and Jar Jar fleeing Trade Federation transports in the swamp BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l3_swamp_invasion_tiles	08c082	0c25	2bpp+lzss	Level 3 intro: Qui-Gon and Jar Jar fleeing Trade Federation transports in the swamp 2bpp tiles 20x10 (200 tiles)
+pictures/l4_naboo_swamp_mist_colors.bin	08cca7	0b34	raw	Level 4 title card: misty Naboo swamp trees and water raster palette stream (79 scanline groups)
+pictures/l4_naboo_swamp_mist_attr.bin	08d7e7	006f	lzss	Level 4 title card: misty Naboo swamp trees and water BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l4_naboo_swamp_mist_tiles	08d856	0c7f	2bpp+lzss	Level 4 title card: misty Naboo swamp trees and water 2bpp tiles 20x10 (200 tiles)
+pictures/l4_gungan_bongo_crew_colors.bin	08e4d5	0b5c	raw	Level 4 intro: Jar Jar, Qui-Gon, and Obi-Wan inside the Gungan bongo sub raster palette stream (79 scanline groups)
+pictures/l4_gungan_bongo_crew_attr.bin	08f03d	006e	lzss	Level 4 intro: Jar Jar, Qui-Gon, and Obi-Wan inside the Gungan bongo sub BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l4_gungan_bongo_crew_tiles	08f0ab	0ab9	2bpp+lzss	Level 4 intro: Jar Jar, Qui-Gon, and Obi-Wan inside the Gungan bongo sub 2bpp tiles 20x10 (200 tiles)
+pictures/l4_approaching_coruscant_colors.bin	090000	0b5c	raw	Level 4 outro: Queen's Royal Starship approaching Coruscant from orbit raster palette stream (79 scanline groups)
+pictures/l4_approaching_coruscant_attr.bin	090b68	004c	lzss	Level 4 outro: Queen's Royal Starship approaching Coruscant from orbit BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l4_approaching_coruscant_tiles	090bb4	0bf1	2bpp+lzss	Level 4 outro: Queen's Royal Starship approaching Coruscant from orbit 2bpp tiles 20x10 (200 tiles)
+pictures/l5_coruscant_sunset_attr.bin	0917b1	006e	lzss	Level 5 title card: Qui-Gon and Obi-Wan silhouetted on a Coruscant balcony at sunset BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l5_coruscant_sunset_tiles	09181f	09c8	2bpp+lzss	Level 5 title card: Qui-Gon and Obi-Wan silhouetted on a Coruscant balcony at sunset 2bpp tiles 20x10 (200 tiles)
+pictures/l5_coruscant_balcony_colors.bin	0921e7	0b5c	raw	Level 5 intro: Qui-Gon and Obi-Wan talking on a Coruscant balcony at night raster palette stream (79 scanline groups)
+pictures/l5_coruscant_balcony_attr.bin	092d4f	009a	lzss	Level 5 intro: Qui-Gon and Obi-Wan talking on a Coruscant balcony at night BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l5_coruscant_balcony_tiles	092de9	0ae4	2bpp+lzss	Level 5 intro: Qui-Gon and Obi-Wan talking on a Coruscant balcony at night 2bpp tiles 20x10 (200 tiles)
+pictures/l5_jedi_council_colors.bin	094000	0b54	raw	Level 5 outro: the Jedi Council chamber on Coruscant raster palette stream (79 scanline groups)
+pictures/l5_jedi_council_attr.bin	094b60	0076	lzss	Level 5 outro: the Jedi Council chamber on Coruscant BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l5_jedi_council_tiles	094bd6	0bea	2bpp+lzss	Level 5 outro: the Jedi Council chamber on Coruscant 2bpp tiles 20x10 (200 tiles)
+pictures/l5_yoda_council_colors.bin	0957c0	0b54	raw	Level 5 outro: Master Yoda seated in the Jedi Council chamber raster palette stream (79 scanline groups)
+pictures/l5_yoda_council_attr.bin	096320	0070	lzss	Level 5 outro: Master Yoda seated in the Jedi Council chamber BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l5_yoda_council_tiles	096390	0a7a	2bpp+lzss	Level 5 outro: Master Yoda seated in the Jedi Council chamber 2bpp tiles 20x10 (200 tiles)
+pictures/l6_theed_cliffs_colors.bin	096e0a	0b54	raw	Level 6 title card: Theed city and waterfalls along the Naboo cliffs raster palette stream (79 scanline groups)
+pictures/l6_theed_cliffs_attr.bin	09800c	007f	lzss	Level 6 title card: Theed city and waterfalls along the Naboo cliffs BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l6_theed_cliffs_tiles	09808b	0be1	2bpp+lzss	Level 6 title card: Theed city and waterfalls along the Naboo cliffs 2bpp tiles 20x10 (200 tiles)
+pictures/l6_jedi_queen_amidala_colors.bin	098c6c	0b54	raw	Level 6 intro: Qui-Gon, Obi-Wan, Jar Jar, and Queen Amidala planning the infiltration raster palette stream (79 scanline groups)
+pictures/l6_jedi_queen_amidala_attr.bin	0997cc	0084	lzss	Level 6 intro: Qui-Gon, Obi-Wan, Jar Jar, and Queen Amidala planning the infiltration BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l6_jedi_queen_amidala_tiles	099850	0aef	2bpp+lzss	Level 6 intro: Qui-Gon, Obi-Wan, Jar Jar, and Queen Amidala planning the infiltration 2bpp tiles 20x10 (200 tiles)
+pictures/l7_theed_streets_colors.bin	09a33f	0b5c	raw	Level 7 title card: aerial view of the streets and domes of Theed raster palette stream (79 scanline groups)
+pictures/l7_theed_streets_attr.bin	09aea7	0087	lzss	Level 7 title card: aerial view of the streets and domes of Theed BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l7_theed_streets_tiles	09af2e	0c14	2bpp+lzss	Level 7 title card: aerial view of the streets and domes of Theed 2bpp tiles 20x10 (200 tiles)
+pictures/l7_queen_captured_colors.bin	09c000	0b44	raw	Level 7 intro: Battle Droids marching Queen Amidala and Naboo captives through Theed raster palette stream (79 scanline groups)
+pictures/l7_queen_captured_attr.bin	09cb50	0083	lzss	Level 7 intro: Battle Droids marching Queen Amidala and Naboo captives through Theed BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l7_queen_captured_tiles	09cbd3	0c0a	2bpp+lzss	Level 7 intro: Battle Droids marching Queen Amidala and Naboo captives through Theed 2bpp tiles 20x10 (200 tiles)
+pictures/l8_royal_palace_colors.bin	09d7dd	0b5c	raw	Level 8 title card: front steps and statues of Queen Amidala's Royal Palace raster palette stream (79 scanline groups)
+pictures/l8_royal_palace_attr.bin	09e345	006c	lzss	Level 8 title card: front steps and statues of Queen Amidala's Royal Palace BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l8_royal_palace_tiles	09e3b1	0ba3	2bpp+lzss	Level 8 title card: front steps and statues of Queen Amidala's Royal Palace 2bpp tiles 20x10 (200 tiles)
+pictures/l8_maul_doorway_colors.bin	09ef54	0b44	raw	Level 8 outro: Darth Maul standing in the doorway of the Theed hangar raster palette stream (79 scanline groups)
+pictures/l8_maul_doorway_attr.bin	0a000c	0062	lzss	Level 8 outro: Darth Maul standing in the doorway of the Theed hangar BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l8_maul_doorway_tiles	0a006e	0b09	2bpp+lzss	Level 8 outro: Darth Maul standing in the doorway of the Theed hangar 2bpp tiles 20x10 (200 tiles)
+pictures/l9_maul_closeup_colors.bin	0a0b77	0b54	raw	Level 9 title card: close-up of Darth Maul's face beside the glowing barrier raster palette stream (79 scanline groups)
+pictures/l9_maul_closeup_attr.bin	0a16d7	0053	lzss	Level 9 title card: close-up of Darth Maul's face beside the glowing barrier BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/l9_maul_closeup_tiles	0a172a	0952	2bpp+lzss	Level 9 title card: close-up of Darth Maul's face beside the glowing barrier 2bpp tiles 20x10 (200 tiles)
+pictures/game_over_en_it_colors.bin	0a207c	0c7c	raw	Game over screen (English/Italian): Darth Maul in shadow with GAME OVER text raster palette stream (127 scanline groups)
+pictures/game_over_en_it_attr.bin	0a2d04	00dd	lzss	Game over screen (English/Italian): Darth Maul in shadow with GAME OVER text BG palette attributes 20x16 (unpacked 320 bytes)
+pictures/game_over_en_it_tiles	0a2de1	076c	2bpp+lzss	Game over screen (English/Italian): Darth Maul in shadow with GAME OVER text 2bpp tiles 20x16 (320 tiles)
+pictures/title_logo_colors.bin	0a354d	07d4	raw	Star Wars Episode I: Obi-Wan's Adventures title logo raster palette stream (55 scanline groups)
+pictures/level_complete_en_colors.bin	0a4000	0d4c	raw	Level complete screen (English): Obi-Wan with lightsaber and LEVEL COMPLETE text raster palette stream (111 scanline groups)
+pictures/level_complete_en_attr.bin	0a4d58	008c	lzss	Level complete screen (English): Obi-Wan with lightsaber and LEVEL COMPLETE text BG palette attributes 20x14 (unpacked 280 bytes)
+pictures/level_complete_en_tiles	0a4de4	0ca3	2bpp+lzss	Level complete screen (English): Obi-Wan with lightsaber and LEVEL COMPLETE text 2bpp tiles 20x14 (280 tiles)
+pictures/level_complete_blank_colors.bin	0a5a87	0ae4	raw	Level complete screen (other languages): Obi-Wan with lightsaber without text raster palette stream (119 scanline groups)
+pictures/level_complete_blank_attr.bin	0a6577	0095	lzss	Level complete screen (other languages): Obi-Wan with lightsaber without text BG palette attributes 20x15 (unpacked 300 bytes)
+pictures/level_complete_blank_tiles	0a660c	0d9f	2bpp+lzss	Level complete screen (other languages): Obi-Wan with lightsaber without text 2bpp tiles 20x15 (300 tiles)
+pictures/ending_naboo_parade_colors.bin	0a73ab	0b5c	raw	Ending credits picture: Naboo victory parade in Theed raster palette stream (79 scanline groups)
+pictures/ending_naboo_parade_attr.bin	0a800c	0072	lzss	Ending credits picture: Naboo victory parade in Theed BG palette attributes 20x10 (unpacked 200 bytes)
+pictures/ending_naboo_parade_tiles	0a807e	0c2e	2bpp+lzss	Ending credits picture: Naboo victory parade in Theed 2bpp tiles 20x10 (200 tiles)
+pictures/title_logo_attr.bin	0a8cb8	0073	lzss	Star Wars Episode I: Obi-Wan's Adventures title logo BG palette attributes 20x7 (unpacked 140 bytes)
+pictures/title_logo_tiles	0a8d2b	0751	2bpp+lzss	Star Wars Episode I: Obi-Wan's Adventures title logo 2bpp tiles 20x7 (140 tiles)
+levels/l1r00_celltypes.bin	06bf1d	0081	lzss	packed cell types
+levels/l1r00_map.bin	08fb66	0433	lzss	Level1Room00 map cells 50x35 (unpacked 3500 bytes)
+levels/l1r00_cells.bin	0a9500	0800	raw	Level1Room00 256 2x2 metatile cells
+levels/l1r01_celltypes.bin	073e08	0062	lzss	Level1Room01 wC400 layout block (unpacked 152 bytes)
+levels/l1r01_map.bin	093dc2	01cf	lzss	Level1Room01 map cells 38x23 (unpacked 1748 bytes)
+levels/l1r01_cells.bin	093900	04c0	raw	Level1Room01 152 2x2 metatile cells
+levels/l1r02_celltypes.bin	073ea0	0079	lzss	Level1Room02 wC400 layout block (unpacked 198 bytes)
+levels/l1r02_map.bin	097bda	02d4	lzss	Level1Room02 map cells 40x31 (unpacked 2480 bytes)
+levels/l1r02_cells.bin	0a9d00	0630	raw	Level1Room02 198 2x2 metatile cells
+levels/l1r03_celltypes.bin	073f98	0048	lzss	Level1Room03 wC400 layout block (unpacked 139 bytes)
+levels/l1r03_map.bin	09bb44	016d	lzss	Level1Room03 map cells 23x18 (unpacked 828 bytes)
+levels/l1r03_cells.bin	09fb00	0458	raw	Level1Room03 139 2x2 metatile cells
+levels/l1r04_celltypes.bin	07ff49	0044	lzss	Level1Room04 wC400 layout block (unpacked 87 bytes)
+levels/l1r04_map.bin	0a3d23	00f0	lzss	Level1Room04 map cells 20x12 (unpacked 480 bytes)
+levels/l1r04_cells.bin	09bd00	02b8	raw	Level1Room04 87 2x2 metatile cells
+levels/l1r05_celltypes.bin	077fe9	0017	lzss	Level1Room05 wC400 layout block (unpacked 29 bytes)
+levels/l1r05_map.bin	0aa63e	020c	lzss	Level1Room05 map cells 36x37 (unpacked 2664 bytes)
+levels/l1r05_cells.bin	083f00	00e8	raw	Level1Room05 29 2x2 metatile cells
+levels/l1r06_celltypes.bin	08bfb5	0041	lzss	Level1Room06 wC400 layout block (unpacked 152 bytes)
+levels/l1r06_map.bin	0aaffc	02b2	lzss	Level1Room06 map cells 59x21 (unpacked 2478 bytes)
+levels/l1r06_cells.bin	0aa900	04c0	raw	Level1Room06 152 2x2 metatile cells
+levels/l1r07_celltypes.bin	09bfb8	0037	lzss	Level1Room07 wC400 layout block (unpacked 68 bytes)
+levels/l1r07_map.bin	0ab644	00ac	lzss	Level1Room07 map cells 16x11 (unpacked 352 bytes)
+levels/l1r07_cells.bin	0ab300	0220	raw	Level1Room07 68 2x2 metatile cells
+levels/l1r08_celltypes.bin	093fd5	0024	lzss	Level1Room08 wC400 layout block (unpacked 68 bytes)
+levels/l1r08_map.bin	0abd68	00f5	lzss	Level1Room08 map cells 26x12 (unpacked 624 bytes)
+levels/l1r08_cells.bin	0ab800	0220	raw	Level1Room08 68 2x2 metatile cells
+levels/l1r09_celltypes.bin	0a3f95	004c	lzss	Level1Room09 wC400 layout block (unpacked 158 bytes)
+levels/l1r09_map.bin	0ac6fa	01f7	lzss	Level1Room09 map cells 40x20 (unpacked 1600 bytes)
+levels/l1r09_cells.bin	0ac000	04f0	raw	Level1Room09 158 2x2 metatile cells
+levels/l2r00_celltypes.bin	0a7fbb	0025	lzss	Level2Room00 wC400 layout block (unpacked 37 bytes)
+levels/l2r00_map.bin	0acb9d	008b	lzss	Level2Room00 map cells 18x11 (unpacked 396 bytes)
+levels/l2r00_cells.bin	0aca00	0128	raw	Level2Room00 37 2x2 metatile cells
+levels/l2r01_celltypes.bin	0acf78	0033	lzss	Level2Room01 wC400 layout block (unpacked 79 bytes)
+levels/l2r01_map.bin	0ad0c1	00ce	lzss	Level2Room01 map cells 20x12 (unpacked 480 bytes)
+levels/l2r01_cells.bin	0acd00	0278	raw	Level2Room01 79 2x2 metatile cells
+levels/l2r02_celltypes.bin	0ad358	002a	lzss	Level2Room02 wC400 layout block (unpacked 43 bytes)
+levels/l2r02_map.bin	0ad402	0085	lzss	Level2Room02 map cells 20x12 (unpacked 480 bytes)
+levels/l2r02_cells.bin	0ad200	0158	raw	Level2Room02 43 2x2 metatile cells
+levels/l2r03_celltypes.bin	0ad690	0031	lzss	Level2Room03 wC400 layout block (unpacked 50 bytes)
+levels/l2r03_map.bin	0ad74b	008b	lzss	Level2Room03 map cells 20x12 (unpacked 480 bytes)
+levels/l2r03_cells.bin	0ad500	0190	raw	Level2Room03 50 2x2 metatile cells
+levels/l2r04_celltypes.bin	0adab0	0030	lzss	Level2Room04 wC400 layout block (unpacked 54 bytes)
+levels/l2r04_map.bin	0adba0	00ab	lzss	Level2Room04 map cells 20x12 (unpacked 480 bytes)
+levels/l2r04_cells.bin	0ad900	01b0	raw	Level2Room04 54 2x2 metatile cells
+levels/l2r05_celltypes.bin	0ae2c8	004c	lzss	Level2Room05 wC400 layout block (unpacked 185 bytes)
+levels/l2r05_map.bin	0ae697	01d0	lzss	Level2Room05 map cells 39x13 (unpacked 1014 bytes)
+levels/l2r05_cells.bin	0add00	05c8	raw	Level2Room05 185 2x2 metatile cells
+levels/l2r06_celltypes.bin	0aec70	002a	lzss	Level2Room06 wC400 layout block (unpacked 110 bytes)
+levels/l2r06_map.bin	0aefd6	00c9	lzss	Level2Room06 map cells 20x12 (unpacked 480 bytes)
+levels/l2r06_cells.bin	0ae900	0370	raw	Level2Room06 110 2x2 metatile cells
+levels/l2r07_celltypes.bin	0af5e8	0032	lzss	Level2Room07 wC400 layout block (unpacked 157 bytes)
+levels/l2r07_map.bin	0afa2e	01f8	lzss	Level2Room07 map cells 40x18 (unpacked 1440 bytes)
+levels/l2r07_cells.bin	0af100	04e8	raw	Level2Room07 157 2x2 metatile cells
+levels/l2r08_celltypes.bin	0afc6f	002a	lzss	Level2Room08 wC400 layout block (unpacked 106 bytes)
+levels/l2r08_map.bin	0b0352	01bd	lzss	Level2Room08 map cells 34x15 (unpacked 1020 bytes)
+levels/l2r08_cells.bin	0b0000	0350	raw	Level2Room08 106 2x2 metatile cells
+levels/l2r09_celltypes.bin	0aff4c	0031	lzss	Level2Room09 wC400 layout block (unpacked 111 bytes)
+levels/l2r09_map.bin	0b0bcc	0135	lzss	Level2Room09 map cells 15x25 (unpacked 750 bytes)
+levels/l2r09_cells.bin	0b0600	0378	raw	Level2Room09 111 2x2 metatile cells
+levels/l2r10_celltypes.bin	0affda	0018	lzss	Level2Room10 wC400 layout block (unpacked 118 bytes)
+levels/l2r10_map.bin	0b16ad	00a2	lzss	Level2Room10 map cells 15x14 (unpacked 420 bytes)
+levels/l2r10_cells.bin	0b0e00	03b0	raw	Level2Room10 118 2x2 metatile cells
+levels/l3r00_celltypes.bin	0b1db8	0045	lzss	Level3Room00 wC400 layout block (unpacked 183 bytes)
+levels/l3r00_map.bin	0b2278	03f9	lzss	Level3Room00 map cells 37x19 (unpacked 1406 bytes)
+levels/l3r00_cells.bin	0b1800	05b8	raw	Level3Room00 183 2x2 metatile cells
+levels/l3r01_celltypes.bin	0b2c88	0040	lzss	Level3Room01 wC400 layout block (unpacked 177 bytes)
+levels/l3r01_map.bin	0b31e3	0493	lzss	Level3Room01 map cells 50x18 (unpacked 1800 bytes)
+levels/l3r01_cells.bin	0b2700	0588	raw	Level3Room01 177 2x2 metatile cells
+levels/l3r02_celltypes.bin	0b3ad8	003b	lzss	Level3Room02 wC400 layout block (unpacked 123 bytes)
+levels/l3r02_map.bin	0b4002	0260	lzss	Level3Room02 map cells 51x10 (unpacked 1020 bytes)
+levels/l3r02_cells.bin	0b3700	03d8	raw	Level3Room02 123 2x2 metatile cells
+levels/l3r03_celltypes.bin	0b3f54	004d	lzss	Level3Room03 wC400 layout block (unpacked 168 bytes)
+levels/l3r03_map.bin	0b4c62	021f	lzss	Level3Room03 map cells 23x16 (unpacked 736 bytes)
+levels/l3r03_cells.bin	0b4300	0540	raw	Level3Room03 168 2x2 metatile cells
+levels/l3r04_celltypes.bin	0b3fd6	0028	lzss	Level3Room04 wC400 layout block (unpacked 78 bytes)
+levels/l3r04_map.bin	0b5375	010e	lzss	Level3Room04 map cells 22x11 (unpacked 484 bytes)
+levels/l3r04_cells.bin	0b4f00	0270	raw	Level3Room04 78 2x2 metatile cells
+levels/l4r00_celltypes.bin	0b59c0	0036	lzss	Level4Room00 wC400 layout block (unpacked 152 bytes)
+levels/l4r00_map.bin	0b5d3d	0280	lzss	Level4Room00 map cells 20x27 (unpacked 1080 bytes)
+levels/l4r00_cells.bin	0b5500	04c0	raw	Level4Room00 152 2x2 metatile cells
+levels/l4r01_celltypes.bin	0b66c0	0038	lzss	Level4Room01 wC400 layout block (unpacked 184 bytes)
+levels/l4r01_map.bin	0b6b29	0302	lzss	Level4Room01 map cells 40x16 (unpacked 1280 bytes)
+levels/l4r01_cells.bin	0b6100	05c0	raw	Level4Room01 184 2x2 metatile cells
+levels/l4r02_celltypes.bin	0b7550	004f	lzss	Level4Room02 wC400 layout block (unpacked 202 bytes)
+levels/l4r02_map.bin	0b79c4	0364	lzss	Level4Room02 map cells 40x22 (unpacked 1760 bytes)
+levels/l4r02_cells.bin	0b6f00	0650	raw	Level4Room02 202 2x2 metatile cells
+levels/l4r03_celltypes.bin	0b7d70	0043	lzss	Level4Room03 wC400 layout block (unpacked 159 bytes)
+levels/l4r03_map.bin	0b880e	02d8	lzss	Level4Room03 map cells 22x28 (unpacked 1232 bytes)
+levels/l4r03_cells.bin	0b8000	04f8	raw	Level4Room03 159 2x2 metatile cells
+levels/l4r04_celltypes.bin	0b7e1c	0022	lzss	Level4Room04 wC400 layout block (unpacked 99 bytes)
+levels/l4r04_map.bin	0b90ee	01a2	lzss	Level4Room04 map cells 35x20 (unpacked 1400 bytes)
+levels/l4r04_cells.bin	0b8c00	0318	raw	Level4Room04 99 2x2 metatile cells
+levels/l4r05_celltypes.bin	0b7e6b	002d	lzss	Level4Room05 wC400 layout block (unpacked 104 bytes)
+levels/l4r05_map.bin	0b98b4	01e5	lzss	Level4Room05 map cells 28x18 (unpacked 1008 bytes)
+levels/l4r05_cells.bin	0b9300	0340	raw	Level4Room05 104 2x2 metatile cells
+levels/l4r06_celltypes.bin	0b7ee1	003b	lzss	Level4Room06 wC400 layout block (unpacked 148 bytes)
+levels/l4r06_map.bin	0ba28a	01de	lzss	Level4Room06 map cells 19x19 (unpacked 722 bytes)
+levels/l4r06_cells.bin	0b9b00	04a0	raw	Level4Room06 148 2x2 metatile cells
+levels/l5r00_celltypes.bin	0b7f5d	0053	lzss	Level5Room00 wC400 layout block (unpacked 155 bytes)
+levels/l5r00_map.bin	0babe2	03eb	lzss	Level5Room00 map cells 49x22 (unpacked 2156 bytes)
+levels/l5r00_cells.bin	0ba500	04d8	raw	Level5Room00 155 2x2 metatile cells
+levels/l5r01_celltypes.bin	0bb450	004f	lzss	Level5Room01 wC400 layout block (unpacked 106 bytes)
+levels/l5r01_map.bin	0bb618	0234	lzss	Level5Room01 map cells 36x25 (unpacked 1800 bytes)
+levels/l5r01_cells.bin	0bb100	0350	raw	Level5Room01 106 2x2 metatile cells
+levels/l5r02_celltypes.bin	0bbc38	003e	lzss	Level5Room02 wC400 layout block (unpacked 103 bytes)
+levels/l5r02_map.bin	0bc002	015c	lzss	Level5Room02 map cells 24x20 (unpacked 960 bytes)
+levels/l5r02_cells.bin	0bb900	0338	raw	Level5Room02 103 2x2 metatile cells
+levels/l5r03_celltypes.bin	0bbe5f	0027	lzss	Level5Room03 wC400 layout block (unpacked 48 bytes)
+levels/l5r03_map.bin	0bc382	00b8	lzss	Level5Room03 map cells 20x15 (unpacked 600 bytes)
+levels/l5r03_cells.bin	0bc200	0180	raw	Level5Room03 48 2x2 metatile cells
+levels/l5r04_celltypes.bin	0bbf61	0043	lzss	Level5Room04 wC400 layout block (unpacked 104 bytes)
+levels/l5r04_map.bin	0bc9ee	0222	lzss	Level5Room04 map cells 36x27 (unpacked 1944 bytes)
+levels/l5r04_cells.bin	0bc500	0340	raw	Level5Room04 104 2x2 metatile cells
+levels/l5r05_celltypes.bin	0bd278	0075	lzss	Level5Room05 wC400 layout block (unpacked 175 bytes)
+levels/l5r05_map.bin	0bd5d2	03dd	lzss	Level5Room05 map cells 58x23 (unpacked 2668 bytes)
+levels/l5r05_cells.bin	0bcd00	0578	raw	Level5Room05 175 2x2 metatile cells
+levels/l5r06_celltypes.bin	0be008	007c	lzss	Level5Room06 wC400 layout block (unpacked 193 bytes)
+levels/l5r06_map.bin	0be3a7	0388	lzss	Level5Room06 map cells 60x25 (unpacked 3000 bytes)
+levels/l5r06_cells.bin	0bda00	0608	raw	Level5Room06 193 2x2 metatile cells
+levels/l5r07_celltypes.bin	0beb20	0020	lzss	Level5Room07 wC400 layout block (unpacked 100 bytes)
+levels/l5r07_map.bin	0bed97	01d7	lzss	Level5Room07 map cells 45x14 (unpacked 1260 bytes)
+levels/l5r07_cells.bin	0be800	0320	raw	Level5Room07 100 2x2 metatile cells
+levels/l5r08_celltypes.bin	0bf340	004a	lzss	Level5Room08 wC400 layout block (unpacked 104 bytes)
+levels/l5r08_map.bin	0bf537	01b7	lzss	Level5Room08 map cells 28x25 (unpacked 1400 bytes)
+levels/l5r08_cells.bin	0bf000	0340	raw	Level5Room08 104 2x2 metatile cells
+levels/l6r00_celltypes.bin	0bfc58	0054	lzss	Level6Room00 wC400 layout block (unpacked 139 bytes)
+levels/l6r00_map.bin	0c0002	03ae	lzss	Level6Room00 map cells 35x20 (unpacked 1400 bytes)
+levels/l6r00_cells.bin	0bf800	0458	raw	Level6Room00 139 2x2 metatile cells
+levels/l6r01_celltypes.bin	0c0b10	006e	lzss	Level6Room01 wC400 layout block (unpacked 226 bytes)
+levels/l6r01_map.bin	0c0fe7	04dd	lzss	Level6Room01 map cells 43x24 (unpacked 2064 bytes)
+levels/l6r01_cells.bin	0c0400	0710	raw	Level6Room01 226 2x2 metatile cells
+levels/l6r02_celltypes.bin	0c1800	002a	lzss	Level6Room02 wC400 layout block (unpacked 64 bytes)
+levels/l6r02_map.bin	0c1986	00cb	lzss	Level6Room02 map cells 11x12 (unpacked 264 bytes)
+levels/l6r02_cells.bin	0c1600	0200	raw	Level6Room02 64 2x2 metatile cells
+levels/l6r03_celltypes.bin	0c1e48	0022	lzss	Level6Room03 wC400 layout block (unpacked 105 bytes)
+levels/l6r03_map.bin	0c208d	01d4	lzss	Level6Room03 map cells 30x11 (unpacked 660 bytes)
+levels/l6r03_cells.bin	0c1b00	0348	raw	Level6Room03 105 2x2 metatile cells
+levels/l6r04_celltypes.bin	0c26e8	0034	lzss	Level6Room04 wC400 layout block (unpacked 125 bytes)
+levels/l6r04_map.bin	0c2965	0238	lzss	Level6Room04 map cells 38x13 (unpacked 988 bytes)
+levels/l6r04_cells.bin	0c2300	03e8	raw	Level6Room04 125 2x2 metatile cells
+levels/l6r05_celltypes.bin	0c3078	003d	lzss	Level6Room05 wC400 layout block (unpacked 143 bytes)
+levels/l6r05_map.bin	0c33c6	0274	lzss	Level6Room05 map cells 32x20 (unpacked 1280 bytes)
+levels/l6r05_cells.bin	0c2c00	0478	raw	Level6Room05 143 2x2 metatile cells
+levels/l6r06_celltypes.bin	0c3898	001a	lzss	Level6Room06 wC400 layout block (unpacked 51 bytes)
+levels/l6r06_map.bin	0c3a2d	00c4	lzss	Level6Room06 map cells 18x8 (unpacked 288 bytes)
+levels/l6r06_cells.bin	0c3700	0198	raw	Level6Room06 51 2x2 metatile cells
+levels/l6r07_celltypes.bin	0c3e80	0018	lzss	Level6Room07 wC400 layout block (unpacked 80 bytes)
+levels/l6r07_map.bin	0c4180	0176	lzss	Level6Room07 map cells 30x11 (unpacked 660 bytes)
+levels/l6r07_cells.bin	0c3c00	0280	raw	Level6Room07 80 2x2 metatile cells
+levels/l6r08_celltypes.bin	0c3f2b	0016	lzss	Level6Room08 wC400 layout block (unpacked 36 bytes)
+levels/l6r08_map.bin	0c459d	00ca	lzss	Level6Room08 map cells 12x16 (unpacked 384 bytes)
+levels/l6r08_cells.bin	0c4400	0120	raw	Level6Room08 36 2x2 metatile cells
+levels/l6r09_celltypes.bin	0c4968	0020	lzss	Level6Room09 wC400 layout block (unpacked 77 bytes)
+levels/l6r09_map.bin	0c4aee	00c1	lzss	Level6Room09 map cells 11x16 (unpacked 352 bytes)
+levels/l6r09_cells.bin	0c4700	0268	raw	Level6Room09 77 2x2 metatile cells
+levels/l6r10_celltypes.bin	0c4dc0	0021	lzss	Level6Room10 wC400 layout block (unpacked 56 bytes)
+levels/l6r10_map.bin	0c4f1c	00c3	lzss	Level6Room10 map cells 10x15 (unpacked 300 bytes)
+levels/l6r10_cells.bin	0c4c00	01c0	raw	Level6Room10 56 2x2 metatile cells
+levels/l6r11_celltypes.bin	0c5340	0017	lzss	Level6Room11 wC400 layout block (unpacked 72 bytes)
+levels/l6r11_map.bin	0c54da	0130	lzss	Level6Room11 map cells 14x17 (unpacked 476 bytes)
+levels/l6r11_cells.bin	0c5100	0240	raw	Level6Room11 72 2x2 metatile cells
+levels/l7r00_celltypes.bin	0c5b00	0049	lzss	Level7Room00 wC400 layout block (unpacked 128 bytes)
+levels/l7r00_map.bin	0c5d66	02e7	lzss	Level7Room00 map cells 40x21 (unpacked 1680 bytes)
+levels/l7r00_cells.bin	0c5700	0400	raw	Level7Room00 128 2x2 metatile cells
+levels/l7r01_celltypes.bin	0c6968	006e	lzss	Level7Room01 wC400 layout block (unpacked 269 bytes)
+levels/l7r01_map.bin	0c6e19	043d	lzss	Level7Room01 map cells 43x22 (unpacked 1892 bytes)
+levels/l7r01_cells.bin	0c6100	0868	raw	Level7Room01 269 2x2 metatile cells
+levels/l7r02_celltypes.bin	0c7770	0044	lzss	Level7Room02 wC400 layout block (unpacked 142 bytes)
+levels/l7r02_map.bin	0c79d7	02d7	lzss	Level7Room02 map cells 38x20 (unpacked 1520 bytes)
+levels/l7r02_cells.bin	0c7300	0470	raw	Level7Room02 142 2x2 metatile cells
+levels/l7r03_celltypes.bin	0c7ed0	0029	lzss	Level7Room03 wC400 layout block (unpacked 58 bytes)
+levels/l7r03_map.bin	0c803f	0165	lzss	Level7Room03 map cells 24x19 (unpacked 912 bytes)
+levels/l7r03_cells.bin	0c7d00	01d0	raw	Level7Room03 58 2x2 metatile cells
+levels/l7r04_celltypes.bin	0c82f0	001b	lzss	Level7Room04 wC400 layout block (unpacked 30 bytes)
+levels/l7r04_map.bin	0c8383	0088	lzss	Level7Room04 map cells 10x10 (unpacked 200 bytes)
+levels/l7r04_cells.bin	0c8200	00f0	raw	Level7Room04 30 2x2 metatile cells
+levels/l7r05_celltypes.bin	0c8670	001c	lzss	Level7Room05 wC400 layout block (unpacked 46 bytes)
+levels/l7r05_map.bin	0c8765	00ae	lzss	Level7Room05 map cells 10x12 (unpacked 240 bytes)
+levels/l7r05_cells.bin	0c8500	0170	raw	Level7Room05 46 2x2 metatile cells
+levels/l7r06_celltypes.bin	0c8c60	0046	lzss	Level7Room06 wC400 layout block (unpacked 108 bytes)
+levels/l7r06_map.bin	0c8e73	0272	lzss	Level7Room06 map cells 39x19 (unpacked 1482 bytes)
+levels/l7r06_cells.bin	0c8900	0360	raw	Level7Room06 108 2x2 metatile cells
+levels/l7r07_celltypes.bin	0c9548	003a	lzss	Level7Room07 wC400 layout block (unpacked 105 bytes)
+levels/l7r07_map.bin	0c978f	0247	lzss	Level7Room07 map cells 28x22 (unpacked 1232 bytes)
+levels/l7r07_cells.bin	0c9200	0348	raw	Level7Room07 105 2x2 metatile cells
+levels/l7r08_celltypes.bin	0c9f98	002e	lzss	Level7Room08 wC400 layout block (unpacked 147 bytes)
+levels/l7r08_map.bin	0ca1fd	0202	lzss	Level7Room08 map cells 32x17 (unpacked 1088 bytes)
+levels/l7r08_cells.bin	0c9b00	0498	raw	Level7Room08 147 2x2 metatile cells
+levels/l7r09_celltypes.bin	0ca648	0018	lzss	Level7Room09 wC400 layout block (unpacked 41 bytes)
+levels/l7r09_map.bin	0ca749	01f5	lzss	Level7Room09 map cells 40x31 (unpacked 2480 bytes)
+levels/l7r09_cells.bin	0ca500	0148	raw	Level7Room09 41 2x2 metatile cells
+levels/l8r00_celltypes.bin	0cac28	0027	lzss	Level8Room00 wC400 layout block (unpacked 69 bytes)
+levels/l8r00_map.bin	0caed0	01cd	lzss	Level8Room00 map cells 15x41 (unpacked 1230 bytes)
+levels/l8r00_cells.bin	0caa00	0228	raw	Level8Room00 69 2x2 metatile cells
+levels/l8r01_celltypes.bin	0cb320	0021	lzss	Level8Room01 wC400 layout block (unpacked 68 bytes)
+levels/l8r01_map.bin	0cb554	01c8	lzss	Level8Room01 map cells 15x37 (unpacked 1110 bytes)
+levels/l8r01_cells.bin	0cb100	0220	raw	Level8Room01 68 2x2 metatile cells
+levels/l8r02_celltypes.bin	0cbd28	003d	lzss	Level8Room02 wC400 layout block (unpacked 165 bytes)
+levels/l8r02_map.bin	0cc0e6	0254	lzss	Level8Room02 map cells 22x31 (unpacked 1364 bytes)
+levels/l8r02_cells.bin	0cb800	0528	raw	Level8Room02 165 2x2 metatile cells
+levels/l8r03_celltypes.bin	0cbfb8	000f	lzss	Level8Room03 wC400 layout block (unpacked 64 bytes)
+levels/l8r03_map.bin	0cc736	011d	lzss	Level8Room03 map cells 32x12 (unpacked 768 bytes)
+levels/l8r03_cells.bin	0cc400	0200	raw	Level8Room03 64 2x2 metatile cells
+levels/l8r04_celltypes.bin	0ccbe0	0031	lzss	Level8Room04 wC400 layout block (unpacked 92 bytes)
+levels/l8r04_map.bin	0ccdb8	0145	lzss	Level8Room04 map cells 29x14 (unpacked 812 bytes)
+levels/l8r04_cells.bin	0cc900	02e0	raw	Level8Room04 92 2x2 metatile cells
+levels/l8r05_celltypes.bin	0cd108	000c	lzss	Level8Room05 wC400 layout block (unpacked 33 bytes)
+levels/l8r05_map.bin	0cd1cd	0080	lzss	Level8Room05 map cells 13x14 (unpacked 364 bytes)
+levels/l8r05_cells.bin	0cd000	0108	raw	Level8Room05 33 2x2 metatile cells
+levels/l8r06_celltypes.bin	0cd478	0016	lzss	Level8Room06 wC400 layout block (unpacked 47 bytes)
+levels/l8r06_map.bin	0cd5b7	009f	lzss	Level8Room06 map cells 20x12 (unpacked 480 bytes)
+levels/l8r06_cells.bin	0cd300	0178	raw	Level8Room06 47 2x2 metatile cells
+levels/l8r07_celltypes.bin	0cd948	002f	lzss	Level8Room07 wC400 layout block (unpacked 73 bytes)
+levels/l8r07_map.bin	0cdb44	0238	lzss	Level8Room07 map cells 38x20 (unpacked 1520 bytes)
+levels/l8r07_cells.bin	0cd700	0248	raw	Level8Room07 73 2x2 metatile cells
+levels/l8r08_celltypes.bin	0cdfb0	0010	lzss	Level8Room08 wC400 layout block (unpacked 54 bytes)
+levels/l8r08_map.bin	0ce10d	00e3	lzss	Level8Room08 map cells 26x12 (unpacked 624 bytes)
+levels/l8r08_cells.bin	0cde00	01b0	raw	Level8Room08 54 2x2 metatile cells
+levels/l8r09_celltypes.bin	0ce628	0019	lzss	Level8Room09 wC400 layout block (unpacked 101 bytes)
+levels/l8r09_map.bin	0ce772	00bf	lzss	Level8Room09 map cells 14x15 (unpacked 420 bytes)
+levels/l8r09_cells.bin	0ce300	0328	raw	Level8Room09 101 2x2 metatile cells
+levels/l8r10_celltypes.bin	0cea68	0018	lzss	Level8Room10 wC400 layout block (unpacked 45 bytes)
+levels/l8r10_map.bin	0cebcd	00cc	lzss	Level8Room10 map cells 16x14 (unpacked 448 bytes)
+levels/l8r10_cells.bin	0ce900	0168	raw	Level8Room10 45 2x2 metatile cells
+levels/l9r00_celltypes.bin	0cf248	0032	lzss	Level9Room00 wC400 layout block (unpacked 169 bytes)
+levels/l9r00_map.bin	0cf5df	0246	lzss	Level9Room00 map cells 28x25 (unpacked 1400 bytes)
+levels/l9r00_cells.bin	0ced00	0548	raw	Level9Room00 169 2x2 metatile cells
+levels/l9r01_celltypes.bin	0cfbb0	0019	lzss	Level9Room01 wC400 layout block (unpacked 86 bytes)
+levels/l9r01_map.bin	0cfd6d	0193	lzss	Level9Room01 map cells 19x25 (unpacked 950 bytes)
+levels/l9r01_cells.bin	0cf900	02b0	raw	Level9Room01 86 2x2 metatile cells
+tiles/level1	014000	4160	2bpp	Level 1 background tiles (1046 tiles, 0-1045; 995 used, 3 later-only, 48 unused, 399 reused later; 05:4000-06:415f)
+tiles/level2	018160	24d0	2bpp	Level 2 background tiles (589 tiles, 1046-1634; 520 used, 2 later-only, 67 unused, 19 reused later; 06:4160-06:662f)
+tiles/level3_4	01a630	4eb0	2bpp	Levels 3 and 4 shared background tiles (1259 tiles, 1635-2893; 1161 used, 6 later-only, 92 unused, 11 reused later; 06:6630-07:74df)
+tiles/level5	01f4e0	3440	2bpp	Level 5 background tiles (836 tiles, 2894-3729; 780 used, 0 later-only, 56 unused, 12 reused later; 07:74e0-08:691f)
+tiles/level6	022920	4e50	2bpp	Level 6 background tiles (1253 tiles, 3730-4982; 1065 used, 0 later-only, 188 unused, 15 reused later; 08:6920-09:776f)
+tiles/level7	027770	2ef0	2bpp	Level 7 background tiles (751 tiles, 4983-5733; 657 used, 0 later-only, 94 unused, 0 reused later; 09:7770-0a:665f)
+tiles/level8	02a660	2660	2bpp	Level 8 background tiles (614 tiles, 5734-6347; 560 used, 0 later-only, 54 unused, 0 reused later; 0a:6660-0b:4cbf)
+tiles/level9	02ccc0	2610	2bpp	Level 9 background tiles (609 tiles, 6348-6956; 414 used, 0 later-only, 195 unused, 0 reused later; 0b:4cc0-0b:72cf)
+tiles/hud	004767	0246	2bpp+lzss	InitHudWindow main tiles (43)
+tiles/hud_end	0049ed	001e	2bpp+lzss	InitHudWindow end tiles (3)
+tiles/level_start	0098f3	02fe	2bpp+lzss	UnpackBank02TilesToVram0 level start tiles (91)
+tiles/dmg_message	0f2465	04d9	2bpp+lzss	DisplayColorOnlyMessage tiles (122)
+tiles/hud_strip	0fe453	01ed	2bpp+lzss	DrawHudStrip overlay tiles (39)
+tiles/font	0f2b10	07c0	2bpp	Proportional font, characters $20 to $9b
+tiles/random_flicker	00a9c4	0140	2bpp	Five groups of four tiles for UpdateRandomTiles
+sprites/tiles_0c	030000	4000	2bpp	sprite tile pool bank 0c (tiles 0..1023, 1024 tiles)
+sprites/tiles_0d	034000	4000	2bpp	sprite tile pool bank 0d (tiles 1024..2047, 1024 tiles)
+sprites/tiles_0e	038000	4000	2bpp	sprite tile pool bank 0e (tiles 2048..3071, 1024 tiles)
+sprites/tiles_0f	03c000	4000	2bpp	sprite tile pool bank 0f (tiles 3072..4095, 1024 tiles)
+sprites/tiles_10	040000	4000	2bpp	sprite tile pool bank 10 (tiles 4096..5119, 1024 tiles)
+sprites/tiles_11	044000	4000	2bpp	sprite tile pool bank 11 (tiles 5120..6143, 1024 tiles)
+sprites/tiles_12	048000	4000	2bpp	sprite tile pool bank 12 (tiles 6144..7167, 1024 tiles)
+sprites/tiles_13	04c000	4000	2bpp	sprite tile pool bank 13 (tiles 7168..8191, 1024 tiles)
+sprites/tiles_14	050000	4000	2bpp	sprite tile pool bank 14 (tiles 8192..9215, 1024 tiles)
+sprites/tiles_15	054000	4000	2bpp	sprite tile pool bank 15 (tiles 9216..10239, 1024 tiles)
+sprites/tiles_16	058000	4000	2bpp	sprite tile pool bank 16 (tiles 10240..11263, 1024 tiles)
+sprites/tiles_17	05c000	4000	2bpp	sprite tile pool bank 17 (tiles 11264..12287, 1024 tiles)
+sprites/tiles_18	060000	4000	2bpp	sprite tile pool bank 18 (tiles 12288..13311, 1024 tiles)
+sprites/tiles_19	064000	3c80	2bpp	sprite tile pool bank 19 (tiles 13312..14279, 968 tiles)
+sprites/dialog_portrait	0ecf68	00d0	2bpp	13 tiles for unused Qui-Gon dialog portrait (DialogPortraitTiles)
+pictures/language_map.bin	0ed038	02d0	raw	Language screen, 20 by 18 tile numbers and attributes
+pictures/language_tiles	0ed308	0120	2bpp	Language screen, 18 tiles

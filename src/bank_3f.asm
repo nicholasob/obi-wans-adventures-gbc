@@ -1,0 +1,23 @@
+INCLUDE "common.inc"
+
+SECTION "bank3f", ROMX[$4000], BANK[$3f]
+INCLUDE "levels/macros.inc"
+INCLUDE "music/macros.inc"
+; Seven music tracks, continued from bank 3e.
+INCLUDE "music/credits.asm"
+INCLUDE "music/level6.asm"
+INCLUDE "music/level3.asm"
+INCLUDE "music/level_intro.asm"
+INCLUDE "music/level_complete.asm"
+INCLUDE "music/game_over.asm"
+INCLUDE "music/dueling_boss.asm"
+INCLUDE "levels/descriptors.asm"
+INCLUDE "objects/slots.asm"
+INCLUDE "objects/palette_fade.asm"
+INCLUDE "hud/strip.asm"
+INCLUDE "objects/stap_droid.asm"
+INCLUDE "objects/fixed_turret.asm"
+INCLUDE "objects/lifted_object_spawn.asm"
+INCLUDE "objects/civilian.asm"
+INCLUDE "text/wait.asm"
+INCLUDE "player/vehicle_raster_colors.asm"

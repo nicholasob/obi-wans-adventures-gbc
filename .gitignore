@@ -1,0 +1,45 @@
+# The property of others and everything that can be made again stay out from the first commit on, so that the repository can be published later.
+/orig/
+/toolchain/
+/build/
+
+# Game files and everything made from them, wherever they lie
+*.[gG][bB]
+*.[gG][bB][cC]
+*.[rR][oO][mM]
+*.[bB][iI][nN]
+*.2bpp
+*.lz
+*.png
+*.sav
+*.sym
+*.map
+*.ips
+*.bps
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.xz
+
+# Programs, object files, debug files and databases of disassemblers
+*.o
+*.elf
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.idb
+*.i64
+*.gpr
+*.rep/
+
+# Private and local
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+__pycache__/

@@ -1,0 +1,11 @@
+INCLUDE "common.inc"
+INCLUDE "sprites/macros.inc"
+
+INCLUDE "sprites/tiles.asm"
+INCLUDE "sprites/player.asm"
+INCLUDE "sprites/boss.asm"
+INCLUDE "sprites/battle_droid.asm"
+INCLUDE "sprites/droideka.asm"
+INCLUDE "sprites/melee_enemy.asm"
+INCLUDE "sprites/objects.asm"
+INCLUDE "sprites/portrait.asm"

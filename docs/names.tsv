@@ -1,0 +1,1599 @@
+old	new	evidence
+Func_00_0010	WaitHdma	pilot, see the comment at the label
+Func_00_0150	EntryPoint	pilot, see the comment at the label
+Func_00_01ec	WaitVBlank	pilot, see the comment at the label
+Func_00_01f7	ReadJoypad	pilot, see the comment at the label
+Func_00_0292	PlaySound	pilot, see the comment at the label
+Func_00_02d4	PlayMusic	pilot, see the comment at the label
+Func_00_06fe	ShowColorOnlyMessage	pilot, see the comment at the label
+Func_00_070e	CompareHlBc	pilot, see the comment at the label
+Func_00_071a	Random	pilot, see the comment at the label
+Func_00_0429	RunGame	pilot, see the comment at the label
+Func_00_045a	RunFrames	pilot, see the comment at the label
+Func_00_007f	UnpackToVram	pilot, see the comment at the label
+Func_00_00ba	Unpack	pilot, see the comment at the label
+Func_03_4000	InitializeSystem	pilot, see the comment at the label
+Data_00_0409	GameStates	pilot, see the comment at the label
+h8A	hIsColor	pilot, see the comment at the label
+h8B	hRomBank	pilot, see the comment at the label
+h8C	hFrameDone	pilot, see the comment at the label
+hB0	hVBlankCount	pilot, see the comment at the label
+h8D	hFrameCounter	pilot, see the comment at the label
+h8F	hRandom	pilot, see the comment at the label
+h91	hTemp91	pilot, see the comment at the label
+h99	hOamUsed	pilot, see the comment at the label
+hBF	hShownScrollX	pilot, see the comment at the label
+hC0	hShownScrollY	pilot, see the comment at the label
+h80	hOamDma	pilot, see the comment at the label
+wC000	wStatHandler	pilot, see the comment at the label
+wC0E0	wVBlankCalls	pilot, see the comment at the label
+wC040	wPalettes	pilot, see the comment at the label
+wC700	wStackTop	pilot, see the comment at the label
+wC0EA	wLcdc	pilot, see the comment at the label
+wC0EB	wScrollX	pilot, see the comment at the label
+wC0EC	wScrollY	pilot, see the comment at the label
+wC0F0	wJoypadMask	pilot, see the comment at the label
+wC0F1	wJoypadForced	pilot, see the comment at the label
+wC0F2	wJoypadHeld	pilot, see the comment at the label
+wC0F3	wJoypadPressed	pilot, see the comment at the label
+wC0F4	wJoypadReleased	pilot, see the comment at the label
+wC115	wLevel	pilot, see the comment at the label
+wC128	wStateRunning	pilot, see the comment at the label
+wC129	wGameState	pilot, see the comment at the label
+wC1B7	wSoundInMainLoop	pilot, see the comment at the label
+wC174	wSoundEnabled	pilot, see the comment at the label
+wC175	wMusicVolume	pilot, see the comment at the label
+Func_00_1892	GetPaletteSlot	converts color index C (0..63) to wC280+2*C, rBGPI/rOBPI low byte, and local index
+Func_00_18da	LoadHudGraphics	bank-01 wrapper calling Func_01_4a0b
+Func_00_1937	UpdateHudCounterA	bank-03 wrapper calling Func_03_475c (wCFE9 at v9C14)
+Func_00_193c	UpdateHudCounterB	bank-03 wrapper calling Func_03_4781 (wC1A7 at v9C34)
+Func_00_1941	UpdateHudIconA	bank-03 wrapper calling Func_03_4789 (wCFF1 2x2 icon at v9C05)
+Func_00_1946	UpdateHudBarA	bank-03 wrapper calling Func_03_47aa (wCFEA 10-tile bar at v9C28)
+Func_00_194b	UpdateHudIconB	bank-03 wrapper calling Func_03_481c (wCFE5 2x2 icon at v9C17)
+Func_00_1950	UpdateHudBarB	bank-03 wrapper calling Func_03_47e3 (wCFF2 10-tile bar at v9C08)
+Func_00_196e	UnpackBank02TilesToVram0	unpacks bank-02 $58f3 to v8000 in VRAM bank 0
+Func_00_199a	StatHandlerMid	LCD status handler installed via wC246/wC247 copying 12 colors from wC0AA
+Func_00_1a64	StatHandlerEndFrame	resets LYC to hC3 and wStatHandler target to Func_00_13fe
+Func_00_1a76	LoadHudOverlayBank3f	bank-3f wrapper calling Func_3f_6692, leaves bank 01 mapped
+Func_00_1a88	DrawTextFromScript	bank-3c wrapper setting wC238 and calling Func_3c_7372
+Func_00_1aa1	ShowTextScreen	bank-3c wrapper calling Func_3c_75b2
+Func_00_1aa6	ShowLevelTextScreenA	bank-3c wrapper calling Func_3c_75a1
+Func_00_1aab	ShowLevelTextScreenB	bank-3c wrapper calling Func_3c_7593
+Func_00_1ac0	ReadTextScriptByte	reads [HL] from bank wC238 and restores bank 3c
+Func_00_1ad3	CountOnScreenObject	increments wC198 if object passes CheckObjectInViewX and CheckObjectInViewY
+Func_00_1ae0	ApplyConveyorVelocity	nudges X velocity BC by +-1 and sets wC255 on tiles h98=$15..$1c
+Func_00_1b39	MoveObjectXWithConveyor	calls ApplyConveyorVelocity then falls into MoveObjectX
+Func_00_1b3c	MoveObjectX	adds signed BC to hCB:hCA:hCF and calls ResolveWallLeft/ResolveWallRight
+Func_00_1b59	UpdateObjectZ	adds signed hD7:hD6 to hCE:hD5, carry = bit 7 of hCE
+Func_00_1b6e	MoveObjectWithPlayerPush	moves X/Y with conveyor and player pushbox check (Func_00_2371/238c)
+Func_00_1c15	MoveObjectXYZ	calls UpdateObjectZ then falls into MoveObjectXY
+Func_00_1c18	MoveObjectXY	moves X with conveyor then loads Y velocity for MoveObjectY
+Func_00_1c28	MoveObjectY	adds half of signed BC to hCD:hCC:hD0 and calls ResolveCeiling/ResolveFloor
+Func_00_1c5d	MoveObjectXYNoCollide	adds X velocity and half Y velocity without collision
+Func_00_1c9a	ApplyDragBothEighth	damps hD2:hD1 and hD4:hD3 by 1/8 toward 0
+Func_00_1cad	ApplyDragYEighth	damps hD4:hD3 by 1/8 toward 0
+Func_00_1cbd	ApplyDragBothQuarter	damps hD2:hD1 and hD4:hD3 by 1/4 toward 0
+Func_00_1cd1	ApplyDragYQuarter	damps hD4:hD3 by 1/4 toward 0
+Func_00_1ce2	ApplyDragQuarter	damps signed BC by 1/4 toward 0 (deadzone +-15)
+Func_00_1d0d	ApplyDragEighth	damps signed BC by 1/8 toward 0 (deadzone +-15)
+Func_00_1d37	GetObjectSpeed	returns approx sqrt(vx^2 + vy^2) in A via Func_00_0865 and Func_00_07a9
+Func_00_1d55	UpdateObjectAngle	stores 5-bit velocity angle from Func_00_0981 in hE1
+Func_00_1d68	CheckObjectInViewX	carry clear when hCB:hCA is in [wC18A, wC18A+$90]
+Func_00_1d8d	CheckObjectInViewY	carry clear when hCD:hCC is in [wC18C, wC18C+$60]
+Func_00_1db2	ClearObjectLists	zeroes the 8 doubly-linked list heads at wC0D0..wC0DF
+Func_00_1dbd	AddObjectToList	inserts object HL at head of doubly-linked list A (0..7)
+Func_00_1dd0	AddObjectToList7	inserts object HL at head of doubly-linked list 7 (wC0DE..wC0DF)
+Func_00_1dfb	RemoveObjectFromList	unlinks current object (prev hE9:hE8, next hEB:hEA) from its list
+Func_00_1e2b	FindVisibleLinkedObject	scans prev/next linked objects within distance $20 and facing cone hE1
+Func_00_1ee0	AdvanceAnimFrame	advances 8.8 counter hE0:hDF by HL, reads [DE+hE0] ($ff loops) to hDC
+Func_00_1f00	SetSpriteFrameDiv2	looks up 16-dir animation entry ((hE1+1)>>1)&$f into hDE:hDD
+Func_00_1f0f	SetSpriteFrameDiv4	looks up 8-dir animation entry (((hE1>>1)+1)>>1)&7 into hDE:hDD
+Func_00_1f1f	SetSpriteFrame	looks up 32-dir animation entry hE1 into hDE:hDD
+Func_00_1f2a	GetSpriteFramePtr	returns bank-03 $4100[B] + A*3 in HL (low byte in A)
+Func_00_1f4a	CheckPlayerInRange	tail-sets HL=wCFC3 and falls into CheckObjectInRange
+Func_00_1f4d	CheckObjectInRange	isometric distance check (Y*2) against radius B from current object
+Func_00_1fb9	GetNextPosDistanceAndDir	isometric distance (Y*2) from tentative pos hB7:hB6/hB9:hB8 to [HL]
+Func_00_2015	GetNextPosDistanceJittered	same as GetNextPosDistanceAndDir with random XY jitter
+Func_00_2094	ClipHorizontalSlope	diagonal tile-edge test along X for slope bits B
+Func_00_20d5	ClipVerticalSlope	diagonal tile-edge test along Y for slope bits B
+Func_00_2114	ResolveWallLeft	solid and slope collision resolution moving left
+Func_00_217a	ResolveWallRight	solid and slope collision resolution moving right
+Func_00_21e2	ResolveCeiling	solid and slope collision resolution moving up
+Func_00_2248	ResolveFloor	solid and slope collision resolution moving down
+Func_00_22b2	GetGroundTileType	reads tile attr at object pos via Func_00_2336 and returns collision shape A
+wC238	wTextScriptBank	ROM bank of the active text script read by ReadTextScriptByte
+wC244	wStatSavedSp	saved SP during StatHandlerMid and StatHandlerLower
+wC246	wStatMidPtr	pointer to mid-screen LCD status handler (StatHandlerMid)
+wC248	wStatNextPtr	pointer to lower-screen LCD status handler chained when hC7 is nonzero
+wC24B	wPaletteFadeSteps	palette fade step counter; UploadFadedPalettes unregisters at 0
+wC24C	wPaletteFadeActive	nonzero while a palette fade upload is active
+wC255	wConveyorNudgeX	conveyor belt X velocity nudge (-1, 0, or +1) from ApplyConveyorVelocity
+wC0D0	wObjectLists	8 doubly-linked object list heads (2 bytes each)
+wC0DE	wObjectList7	head pointer of doubly-linked object list 7
+wC0F9	wWinX	window X position written to rWX by SetWindowPositionOffset
+wC0FA	wWinY	window Y position written to rWY (+3) by SetWindowPositionOffset
+wC18A	wViewLeftX	view rectangle left X bound (2 bytes) for CheckObjectInViewX
+wC18C	wViewTopY	view rectangle top Y bound (2 bytes) for CheckObjectInViewY
+wC198	wOnScreenObjectCount	count of on-screen objects incremented by CountOnScreenObject
+wC1CF	wSlopeNudgeY	vertical slope slide nudge (2 bytes) written by ResolveCeiling/ResolveFloor
+wC1D1	wSlopeNudgeX	horizontal slope slide nudge (2 bytes) written by ResolveWallLeft/ResolveWallRight
+hC7	hStatNextLyc	LYC line where StatHandlerMid chains to wStatNextPtr (0 ends frame)
+hC8	hStatMidScy	rSCY value written by StatHandlerMid
+Func_00_2336	GetMapCellPtr	converts object world pos (hCA:hCB, hCC:hCD) to WRAM2 map cell pointer
+Func_00_2371	CollidePlayerRadius16	radius-16 radial push-out check against player at wCFC3
+Func_00_2374	CollideBoxRadius16	radius-16 radial push-out check against target struct at HL
+Func_00_238c	CollidePlayerRadius8	radius-8 radial push-out check against player at wCFC3
+Func_00_238f	CollideBoxRadius8	radius-8 radial push-out check against target struct at HL
+Func_00_239d	LookupPushoutVector	reads transposed 128x128 signed push-out vector from ROM bank 4
+Func_00_23ee	CheckSpawnInBox	tests candidate pos (hB6..hBC) against centered box at HL
+Func_00_2428	CheckObjHitPlayer	tests current object (hCA..hD0) against player box at wCFC3
+Func_00_242b	CheckObjInBox	tests current object (hCA..hD0) against centered box at HL
+Func_00_2465	FollowWaypoint	steers object along waypoint list wC199:wC19A via hE5/hE7
+Func_00_24d3	AdvanceWaypoint	switches hE5 to next waypoint ID and computes velocity toward it
+Func_00_2518	SteerTowardPlayer	sets object velocity from cached player vector scaled by hE6
+Func_00_2553	GetCurWaypointPtr	returns pointer to current waypoint entry hE5
+Func_00_2555	GetWaypointPtr	returns pointer to waypoint entry A (6 bytes each)
+Func_00_2566	CalcVectorToPoint	computes scaled isometric vector and distance from [HL] to object
+Func_00_25c4	ClearBoltList	clears doubly-linked active projectile list head wC179:wC17A
+Func_00_25cc	AddToBoltList	prepends projectile at HL (obj+3) to active bolt list
+Func_00_25f1	RemoveFromBoltList	unlinks current object from active bolt list via hE8..hEB
+Func_00_261f	CheckBoltListHit	checks current object against all projectiles in active bolt list
+Func_00_263c	CalcPlayerShotVel	computes 6 px/frame projectile velocity toward player from hEF..hF3, hF9
+Func_00_2653	CalcShotVel	scales unit vector by 6 to get projectile velocity (DE, HL)
+Func_00_2665	CalcUnitVector	divides |dY|, |dX| by distance to produce signed 8.8 unit vector
+Func_00_268d	SpawnAimedBolt	spawns aimed projectile (type $06, list $37) and links it
+Func_00_271a	SpawnAngledBolt	spawns angled projectile (type $06, list $37) using BoltSinTable
+Func_00_277a	QueuePlayerDamage2	queues 2 points of damage to player in wCFF4
+Func_00_277e	QueuePlayerDamage1	queues 1 point of damage to player in wCFF4
+Func_00_27aa	CheckAttackBlock	checks active player attack wCFE2 hit cone and tracks closest angle
+Func_00_27e9	UpdateAimTarget	records closest on-screen targetable object in wCFEB..wCFED and wC236
+Func_00_280b	IsObjOnScreen	checks if object is inside 160x128 camera viewport (hA2..hA5)
+Func_00_2831	UpdatePlayerTarget	updates closest enemy and deflect/auto-aim target using 01:5f6f table
+Func_00_28a4	SpawnExplosion	spawns explosion object (type $5a, list $a5) at hCA..hCE with no SFX
+Func_00_28cc	SpawnExplosionSfx	turns object into explosion (type $5a, anim 03:4690) with random SFX
+Func_00_28e6	SpawnSmokeSfx	turns object into smoke puff (type $72, anim 03:474a) with SFX $47
+Func_00_28f7	SpawnHitSparkOffset	spawns hit spark (type $18, list $6e) at object pos plus Z offset B
+Func_00_291f	SpawnHitSparkB	spawns hit spark (type $18) at hB6..hBA with variant C = 1
+Func_00_2925	SpawnHitSpark	spawns hit spark (type $18, list $6e) at hB6..hBA with variant C
+Data_00_2951	CellSpawnTable	96 far pointers mapping cell IDs $42..$a1 to spawn routines
+Func_00_2a71	NullSpawner	no-op spawn routine for unused CellSpawnTable entries
+Func_00_2a72	InitLevelObjects	calls SpawnExtraObjects then map-cell spawner Func_00_1240
+Func_00_2a79	SpawnExtraObjects	spawns objects from level list wC19C:wC19D via ExtraSpawnTable
+Func_00_2b39	AllocMapState	assigns state slot ID wC10D and copies 9 bytes into WRAM3 $d000+wC10F
+Func_00_2ced	ReadParamByte	reads next byte from stream wC186:wC187 into hE0 and B
+Func_00_2d1b	StepMapStamp	decrements hDC and stamps +1 tile deltas across MapStampShapes[hE0]
+Func_00_2db9	ApplyMapTileDelta	adds signed B to WRAM2 metatile and updates BG VRAM if on screen
+Func_00_2ea4	SpawnMapAnim4d9c	spawns map-tile animation (type $21) with script 03:4d9c, speed $80
+Func_00_2eac	SpawnMapAnim4dd6	spawns map-tile animation (type $21) with script 03:4dd6, speed $80
+Func_00_2eb4	SpawnMapAnim4dd0	spawns map-tile animation (type $21) with script 03:4dd0, speed $40
+Func_00_2ebc	SpawnMapAnim4dc5	spawns map-tile animation (type $21) with script 03:4dc5, speed $40
+Func_00_2ec4	SpawnMapAnim4dcd	spawns map-tile animation (type $21) with script 03:4dcd, speed $20
+Func_00_2ecc	SpawnMapAnim4da8	spawns map-tile animation (type $21) with script 03:4da8, speed $80
+Func_00_2ed4	SpawnMapAnimRandom	spawns map-tile animation (type $21) with script 03:4db0, random speed
+Func_00_2ee9	SpawnMapAnim4da1	spawns map-tile animation (type $21) with script 03:4da1, speed $ff
+h9A	hTilesetBank	ROM bank of current level metatile graphics
+h9B	hTilesetBaseHi	High byte of current level metatile table base in hTilesetBank
+h9C	hMapWidth	Current map width in cells
+h9D	hMapHeight	Current map height in cells
+hA2	hCameraX	Camera world X low byte
+hA3	hCameraXHi	Camera world X high byte
+hA4	hCameraY	Camera world Y low byte
+hA5	hCameraYHi	Camera world Y high byte
+hAE	hNegCamCellX	Negated camera origin X in cells, used for screen bounds check
+hAF	hNegCamCellY	Negated camera origin Y in cells, used for screen bounds check
+hB3	hObjType	Current object type, index into 00:3f00 update routine table
+hB4	hObjState	Current object state, even jump-table index (bit 7 often a flag)
+hB5	hObjList	Current object update list ID ($37, $6e, $a5, or 0 when free)
+hB6	hSpawnX	Saved or parent object world X low byte
+hB7	hSpawnXHi	Saved or parent object world X high byte
+hB8	hSpawnY	Saved or parent object world Y low byte
+hB9	hSpawnYHi	Saved or parent object world Y high byte
+hBA	hSpawnZ	Saved or parent object height Z above ground
+hBB	hSpawnXFrac	Saved or parent object X subpixel fraction
+hBC	hSpawnYFrac	Saved or parent object Y subpixel fraction
+hBD	hSpawnAngle	Saved or parent firing angle (0..31)
+hBE	hObjAttr	Current object sprite OAM attributes and palette byte
+hCA	hObjX	Current object world X low byte
+hCB	hObjXHi	Current object world X high byte
+hCC	hObjY	Current object world Y low byte
+hCD	hObjYHi	Current object world Y high byte
+hCE	hObjZ	Current object height Z above ground
+hCF	hObjXFrac	Current object X subpixel fraction
+hD0	hObjYFrac	Current object Y subpixel fraction
+hD1	hObjVelX	Current object X velocity low byte (signed 8.8)
+hD2	hObjVelXHi	Current object X velocity high byte (signed 8.8)
+hD3	hObjVelY	Current object Y velocity low byte (signed 8.8)
+hD4	hObjVelYHi	Current object Y velocity high byte (signed 8.8)
+hDC	hObjFrame	Current object animation frame or map-script step index
+hDD	hObjAnim	Current object animation or script pointer low byte (in bank 3)
+hDE	hObjAnimHi	Current object animation or script pointer high byte (in bank 3)
+hDF	hObjAnimFrac	Current object animation or script timer fractional byte
+hE0	hObjAnimPos	Current object animation timer integer byte or map-stamp index
+hE1	hObjAngle	Current object facing angle (0..31)
+hE5	hObjWaypoint	Current object waypoint index ($ff = none)
+hE6	hObjSpeed	Current object speed tier (<$80 1x, <$c0 2x, >=$c0 4x)
+hE7	hObjSteerTimer	Frames until object recomputes steering velocity toward waypoint
+hE8	hObjPrev	Prev node pointer low byte in active projectile linked list
+hE9	hObjPrevHi	Prev node pointer high byte in active projectile list ($ff = unlinked)
+hEA	hObjNext	Next node pointer low byte in active projectile linked list
+hEB	hObjNextHi	Next node pointer high byte in active projectile linked list
+hEF	hPlayerDx	Signed X delta to player low byte (from Func_00_1f4a)
+hF0	hPlayerDxHi	Signed X delta to player high byte (from Func_00_1f4a)
+hF1	hPlayerDy	Signed Y delta to player low byte (from Func_00_1f4a)
+hF2	hPlayerDyHi	Signed Y delta to player high byte (from Func_00_1f4a)
+hF3	hPlayerQuad	Quadrant and sign bits of vector to player (from Func_00_1f4a)
+hF4	hPlayerAngle	Angle from current object to player (0..31)
+hF9	hPlayerDist	Distance from current object to player ($ff = out of range)
+hFB	hObjCellX	Map-object grid cell X coordinate
+hFC	hObjCellY	Map-object grid cell Y coordinate
+wC10D	wMapStateNextId	Next persistent map-object state slot ID (starts at 9)
+wC10E	wWaypointParam	Doubled param byte from the reached waypoint entry
+wC10F	wMapStateOffset	Write cursor into WRAM bank 3 $d000 map-state buffer (starts at $60)
+wC179	wBoltListHead	Head pointer low byte of doubly-linked active projectile list
+wC17A	wBoltListHeadHi	Head pointer high byte of doubly-linked active projectile list
+wC186	wParamStreamBank	ROM bank of level object parameter byte stream
+wC187	wParamStreamPtr	Pointer low byte into level object parameter byte stream
+wC188	wParamStreamPtrHi	Pointer high byte into level object parameter byte stream
+wC199	wWaypointBank	ROM bank of level waypoint table
+wC19A	wWaypointPtr	Pointer low byte to level waypoint table (6-byte entries)
+wC19B	wWaypointPtrHi	Pointer high byte to level waypoint table
+wC19C	wSpawnListBank	ROM bank of level extra object spawn list
+wC19D	wSpawnListPtr	Pointer low byte to level extra object spawn list (8-byte entries)
+wC19E	wSpawnListPtrHi	Pointer high byte to level extra object spawn list
+wC1A8	wClosestObjAngle	Angle to closest tracked object at distance >= 6
+wC1AA	wClosestObjDist	Distance to closest tracked object at distance >= 6
+wC1AB	wObjStateCursor	Next index in WRAM bank 1 $de00 table for level spawn list
+wC236	wAimTargetAngle	Angle to nearest on-screen targetable enemy within $c8
+wC800	wFreeObjCount	Number of free object slots remaining in pool
+wCFC1	wPlayerState	Player object state byte (offset +1 of player object at $cfc0)
+wCFC3	wPlayerX	Player object world X low byte (start of position/hitbox struct)
+wCFD7	wPlayerAngle	Player facing angle 0..31 (offset +$17 of player object)
+wCFDC	wPlayerInvulnTimer	Invulnerability cooldown preventing player damage
+wCFE2	wAttackActive	Active lightsaber or attack hitbox ID (cleared on hit)
+wCFE6	wDeflectDist	Distance of closest projectile or enemy eligible for auto-aim/deflect
+wCFE7	wDeflectObj	Pointer low byte to closest deflect or auto-aim target object
+wCFE8	wDeflectObjHi	Pointer high byte to closest deflect or auto-aim target object
+wCFEB	wAimTargetDist	Distance of closest on-screen targetable enemy
+wCFEC	wAimTargetObj	Pointer low byte to closest on-screen targetable enemy
+wCFED	wAimTargetObjHi	Pointer high byte to closest on-screen targetable enemy
+wCFF4	wPendingDamage	Damage queued to subtract from player HP this frame
+wCFFA	wBlockAngleDiff	Smallest angle delta to an attacker during lightsaber block check
+wCFFB	wBlockAngle	Angle of the attacker with smallest angle delta
+Func_00_0e01	ReplaceMapMetatile	Replace map cell H (column), L (row) with metatile BC. Update both VRAM tilemap banks when it is on screen.
+Func_00_0ed6	CopyBytesDeToHl	Copy BC bytes from DE to HL and leave both pointers past the copied data.
+Func_00_0edf	ClearVramTilesBothBanks	Clear 64 tiles starting at HL in both VRAM banks, waiting for HBlank before each tile.
+Func_00_0f1a	CopyVramMapRectangle	Copy C rows of B tile and attribute pairs from HL into the two VRAM tilemap banks at DE. Wrap within the selected tilemap.
+Func_00_0f8b	CopyTilesAt9000	Copy C tiles from HL to v9000, wrapping to v8800 at v9800. The secondary entry takes DE as destination.
+Func_00_0ff8	ExpandBgr555Colors	Expand A packed BGR555 words at DE to three 5-bit components per color at HL, ordered red, green and blue.
+Func_00_1019	LoadPicture	Load the picture descriptor at DE. Copy its 64-byte palette, then copy its tile graphics and tilemap from their respective banks.
+Func_00_107c	FillBytesHl	Fill BC bytes at HL with A and return HL just beyond the filled range.
+Func_00_1095	CopyLevelEntryTable	Locate the current level descriptor and copy its first 192 bytes to WRAM bank 1. The caller treats them as 32 six-byte room entries.
+Func_00_10d1	LoadRoomMap	Read the current room descriptor, unpack its data and map, optionally transfer its tiles with the LCD off, and expand its colors into WRAM bank 3.
+Func_00_1229	TransferTilesByGdma	Transfer C tiles. Read the source-address pairs at HL in ROM bank E and take the tile bank from each pair's low byte masked by D.
+Func_00_1240	SpawnObjectsFromMap	Walk the map cells in WRAM bank 2. A cell high byte of $42 or above selects a far spawn routine in the dispatch table.
+Func_00_1294	RecordMapObjectRemovalAndClearState	Clear hB5 and fall through to record removal of the current map object.
+Func_00_1297	RecordMapObjectRemoval	Increment the WRAM bank 1 placement counter selected by the room and current object slot.
+Func_00_12ba	InstallDisplayInterrupts	Enable VBlank, LCD STAT and timer interrupts, reset their RAM handlers and install the VBlank callbacks for the selected display mode.
+Func_00_12d7	InstallScrollVBlank	Install the VBlank scroll and LCD control callback.
+Func_00_12dd	InstallPaletteAndScrollVBlank	Install the palette upload callback followed by the scroll and LCD control callback.
+Func_00_12ea	InstallObjectPalettesAndLcdcVBlank	Install the partial object palette upload callback followed by the LCD control callback.
+Func_00_1344	ApplyScrollAndLcdc	VBlank callback. Apply buffered LCD control and scroll and, if enabled here, tick the sound driver.
+Func_00_138d	InstallRasterPaletteHandler	Disable the line match and copy the raster palette interrupt stub to wStatHandler.
+Func_00_13a3	PrimeRasterPaletteHandler	Initialize the live palette pointer, bank, starting scanline and line count from the prepared raster settings.
+Data_00_13c6	RasterPaletteHandlerTemplate	Copied into wStatHandler. The first interrupt jumps into ROM to patch this stub, then HBlank interrupts upload three object colors per line.
+Func_00_13fe	RunRasterPaletteHandler	Switch the STAT stub to scanline palette updates, wait for the raster spans, then restore its ROM jump and the active bank.
+Func_00_148a	PrepareRasterPaletteSpan	Select a raster palette stream from a bank 3 far pointer and clip its scanline start and length to the visible span.
+Func_00_1503	UploadBufferedPalettes	VBlank callback. Upload the buffered background palettes and the selected buffered object palette entries.
+Func_00_1611	ResetInterruptHandlers	Install empty VBlank and STAT handlers in RAM and reset the VBlank counter.
+Func_00_1621	AppendVBlankCall	Append an unconditional call to HL to the VBlank callback list.
+Func_00_162b	AppendVBlankInstruction	Append a three-byte call instruction with opcode B and target HL to wVBlankCalls, followed by RET.
+Func_00_1647	RemoveVBlankCall	Find the VBlank callback whose target is HL and remove it by sliding the remaining instructions back over it.
+Func_00_1694	WaitForPaletteFade	Advance fade steps until the remaining-step counter reaches zero, then wait for the last upload.
+Func_00_16c0	CopyAndUploadPaletteColors	Copy B packed colors from HL into the palette buffer at color index C and upload them.
+Func_00_16df	StepPaletteFadeColors	Apply one fixed-point RGB fade step to B packed colors at DE using the component accumulators at wC300.
+Func_00_173c	SetPalettesWhite	Fill both palette buffers with $ff and upload them.
+Func_00_1740	SetPalettesBlack	Fill both palette buffers with zero and upload them.
+Func_00_175f	UploadPaletteColors	Upload B colors at DE to the palette data port after index port C, starting at color index A.
+Func_00_1793	FadePalettesToBlack	Set the solid-color fade target to zero. Build component deltas from the selected buffered colors.
+Func_00_17f6	FadePalettesToColors	Build component deltas from the selected buffered colors to the packed target colors at HL and schedule the fade.
+Data_00_03e5	LevelDescriptors	Nine far pointers indexed by wLevel at 00:1095 and 00:10d1.
+Func_00_0732	MultiplyHByE	Shift and add H times E into HL, with the input low bytes initialized to zero.
+Func_00_30a7	ResetRoomObjectSlots	Sets the four room-slot bytes at wC190, wC192, wC194 and wC196 to $ff before loading the room.
+h9E	hMapWidthPixelsLo	Low byte of map width in pixels.
+h9F	hMapWidthPixelsHi	High byte of map width in pixels.
+hA0	hMapHeightPixelsLo	Low byte of map height in pixels.
+hA1	hMapHeightPixelsHi	High byte of map height in pixels.
+w1_D000	wLevelRoomEntries	Six-byte room-entry records copied from the front of the current level descriptor in WRAM bank 1.
+w2_D000	wMapRowPointers	128 packed row pointers to the decompressed map in WRAM bank 2.
+w2_D100	wMapCells	Decompressed two-byte metatile cells in WRAM bank 2.
+w3_D000	wExpandedRoomColors	Unpacked RGB component bytes at the start of WRAM bank 3.
+wC117	wRoomIndex	Current room descriptor index.
+wC1AC	wCurrentObjectSlotOffset	Twice the current object slot index for use in the object pointer table.
+wC23E	wLevelDescriptorBank	ROM bank of the current level descriptor.
+wC12A	wDisplayInterruptMode	Index of the display interrupt callback configuration.
+wC24A	wFadeStepsPerUpdate	Maximum number of fade steps taken by one call to the fade advance routine.
+wC24D	wFadeColorStart	Initial color index written by the fade upload callback.
+wC24E	wFadePaletteIndexPort	Low I/O address of the palette index port used for the fade upload.
+wC24F	wFadeColorCount	Number of packed colors processed in each fade step and upload.
+wC250	wFadeColorBufferLo	Low byte of the pointer to the buffered colors modified and uploaded by the fade.
+wC251	wFadeColorBufferHi	High byte of the pointer to the buffered colors modified and uploaded by the fade.
+wC23F	wRasterSpanSourceLo	Low byte of the prepared scanline palette stream pointer.
+wC240	wRasterSpanSourceHi	High byte of the prepared scanline palette stream pointer.
+wC241	wRasterSpanSourceBank	Prepared ROM bank for the scanline palette stream.
+wC242	wRasterSpanStartLine	Prepared first scanline of the palette span.
+wC243	wRasterSpanLineCount	Prepared number of scanlines in the palette span.
+hC5	hRasterLinesRemaining	Countdown decremented each time the RAM HBlank handler uploads a palette entry.
+v8800	vSignedTileDataLow	Start of the signed-index tile graphics area for tile indices $80 through $ff.
+v9000	vSignedTileDataZero	Start of the signed-index tile graphics area for tile indices $00 through $7f.
+v9800	vTileMap0	Start of the first background tilemap in VRAM.
+wC280	wFadePaletteBuffer	64 packed palette colors, background first and objects second, used by the palette fade routines.
+wC300	wFadeComponentSteps	Signed deltas and fractional accumulators for red, green and blue components in the active palette fade.
+Func_3f_63fc	AdvancePaletteFade	Calls the packed palette step the requested number of times, bounded by the remaining fade steps.
+Func_00_09cf	AllocateObjectSlot	Pops one slot from the free-object list and returns its address in HL, or carry if no slot is free.
+Func_00_2f2e	ShiftMetatileShape	adds signed B to each metatile in shape hE0 (table at $2be6) at (hFB, hFC)
+Func_00_2f75	ReadMetatileObjectParams	unpacks flag bits (bytes 3/4 bit 3) and nibbles (bytes 7/0) from metatile HL
+Func_00_2fcd	DecMetatileAtCursor	sets B=$ff and calls AddMetatileAtCursor
+Func_00_2fd1	IncMetatileAtCursor	sets B=$01 and falls into AddMetatileAtCursor
+Func_00_2fd3	AddMetatileAtCursor	adds signed B to metatile at (hFB, hFC) via Func_00_2db9
+Func_00_2ff3	SpawnMetatileObject	allocates type $33 object initialized from metatile index+1 at (hTemp91, h92)
+Func_00_3056	UpdateAnimatedMetatiles	advances animated map metatiles from wC110..wC113 via Func_00_0e01
+Func_00_30dd	DecMetatileAtObjectPos	decrements metatile at object 12.4 pos (hCB:hCA, hCD:hCC) via Func_00_2db9
+Func_00_3115	InitRasterStatHandler	copies 120-byte RasterStatHandlerTemplate to wStatHandler and clears wC1B8/wC280
+Func_00_3131	SetRasterWindowHeight	clamps raster bottom scanline from wC25F + A - 1 to $8f into wC06B/wC262
+Func_00_3146	LoadRasterImage	loads raster image header, attributes and tiles across one or both VRAM banks
+Func_00_323b	EnableStatInterrupt	enables LYC=LY LCD status interrupt (rSTAT=$40, rIE bit 1)
+Func_00_324a	DisableStatInterrupt	disables LCD status interrupt (clears rIE bit 1 and rIF)
+Func_00_3255	ReadRasterImageHeader	parses 13-byte raster image header into wC25E..wC286 and wStatHandler slots
+Func_00_32a5	WriteBgMapAttributes	copies DE BG map attributes (masked $07) to VRAM bank 1 in rows of width wC286
+Func_00_32d5	BuildFadeTable	builds 8-level BGR555 channel fade table at page A (wC27F); quirk stops at col $1e
+Func_00_3321	BuildFadedRasterPalettes	precomputes 7 faded copies of the raster palette stream in WRAM banks 1..7
+Func_00_3409	FadeRgb555Color	fades one BGR555 color from [HL++] to [DE++] through fade table wC27F row A
+Func_00_3451	BuildFadedRasterFrame	fades 32 initial BGR555 colors then falls into BuildFadedRasterCommands
+Func_00_345d	BuildFadedRasterCommands	fades BC groups of up to 4 scanline-palette commands from HL to DE
+Func_00_34fa	FillBgMapTilesFromImageWidth	loads B=wC286 and falls into FillBgMapTiles
+Func_00_34fe	FillBgMapTiles	writes DE sequential tile indices starting at C in rows of width wC286
+Func_00_351f	FillBgMapTilesBank1	calls FillBgMapTiles then sets VRAM bank 1 attr bit on those DE map entries
+Func_00_354e	FadeOutRasterImage	starts fade-out with frame delay A and waits for completion
+Func_00_3553	FadeInRasterImage	starts fade-in with frame delay A, enables STAT and waits for completion
+Func_00_3590	StartRasterFadeOut	initializes fade-out (wC017=8, wC27C=-1) with frame delay A
+Func_00_359f	StartRasterFadeIn	initializes fade-in (wC017=0, wC27C=+1) with frame delay A and steps once
+Func_00_35bc	StepRasterFade	steps active raster fade every wC27E frames, updating wC060:wC061 and wC05C
+Func_00_35f1	FinishRasterFade	restores wC00F:wC010 from wC276:wC277 and clears wC27C; holds .scanlineUpdate
+Data_00_3674	RasterStatHandlerTemplate	120-byte self-modifying LCD status handler template copied to wStatHandler
+Func_00_36ec	FinishRasterStatHandler	restores palette 7, rLCDC and rSCY, ticks Func_3d_4356 if wC1B8==0, and reti
+Func_00_374d	PrepareDoubleSpeed	returns immediately; unreachable trailing code arms rKEY1 double speed
+Func_00_3754	FillSolidBgScreen	bank-02 wrapper calling Func_02_7931 (solid tile $80 fill across 20x18 BG)
+Func_00_3768	ShowImageSequence	bank-02 wrapper saving A to h98 and calling Func_02_79ae
+Func_00_377e	ClearScreenAndPalettes	blacks out BG palettes and zeroes both VRAM banks in 64-byte bursts
+Func_00_383b	ClearBgPalettes	writes $00 to all 64 bytes of rBGPD (trailing unreferenced code disassembled)
+Func_00_3872	GenerateLevelPassword	seeds hRandom from wLevel and fills 5 password chars at wC1BF via Func_01_7d11
+Func_00_3891	EmptyGameState	47 NOPs referenced by GameStates slot 6, falling into SoundSetRomBank
+Func_00_38c0	SoundSetRomBank	maps ROM bank A and stores shadow at [w7_DF01]; holds unreferenced wave timer ISR
+Func_00_39b1	SoundLoadWaveSample	switches to sample bank, calls LoadWaveRam, restores bank
+Func_00_39ff	SoundLoadWaveSampleAndRetrigger	loads wave sample (with $70 silence support) and retriggers rAUD3HIGH
+Func_00_3a42	LoadWaveRam	copies 16 bytes from HL to rAUD3WAVE_0..F; holds unreferenced blocking PCM player
+Data_02_4000	LanguageTextBanks	5-byte ROM bank table indexed by wC25C (0=En $3c, 1=Es $3d, 2=It $02, 3=De $3d, 4=Fr $3c); do not rename src/bank_02/72ee.asm:854 which loads literal $4000
+Func_02_5060	StepPaletteFade	steps fixed-point fade wC1B2:wC1B1 toward wC1B3 by wC1B0:wC1AF and updates wC007 in wStatHandler
+Func_02_50c2	UpdatePaletteFade	calls StepPaletteFade and rebuilds 69 BGR555 colors at wPalettes..wC0C9 from WRAM3 R,B,G triples via the four $4d00..$5000 tables
+wC1AF	wPaletteFadeStepFrac	Fixed-point palette fade step fractional byte (paired with wC1B0)
+wC1B0	wPaletteFadeStep	Fixed-point palette fade step integer byte (paired with wC1AF)
+wC1B1	wPaletteFadeFrac	Current palette fade level fractional byte (paired with wC1B2)
+wC1B2	wPaletteFade	Current palette fade level ($01 black, $21 normal, $40 white)
+wC1B3	wPaletteFadeTarget	Target palette fade level that StepPaletteFade moves wC1B2 toward
+wC1B4	wPaletteFadeApplied	Last palette fade level written to wPalettes ($ff forces rebuild)
+wC25C	wLanguage	Active language index 0..4 (En, Es, It, De, Fr); indexes LanguageTextBanks
+wC25D	wLanguageBank	ROM bank of the active language text script, read from LanguageTextBanks
+wCFC4	wPlayerXHi	Player object world X high byte (offset +4 of player object at $cfc0)
+wCFC5	wPlayerY	Player object world Y low byte (offset +5 of player object at $cfc0)
+wCFC6	wPlayerYHi	Player object world Y high byte (offset +6 of player object at $cfc0)
+wCFC8	wPlayerXFrac	Player object X subpixel fraction (offset +8 of player object at $cfc0)
+wCFC9	wPlayerYFrac	Player object Y subpixel fraction (offset +9 of player object at $cfc0)
+Data_01_4767	HudPackedTiles	Packed HUD tiles for VRAM bank 1 at v8000.
+Data_01_49b5	HudPalettes	Four BGR555 words per palette. The HUD loader converts the first 16 colors.
+Data_01_49ed	HudPackedEndTiles	Packed HUD tiles for VRAM bank 1 at v97D0.
+Func_01_4a0b	InitHudWindow	Load HUD tiles and colors, draw two bars in HBlank and install the mid-screen STAT handler.
+Func_01_4b30	SpawnTargetMarker	Allocate a marker for the selected object and assign a fresh serial number. Return carry if full.
+Func_01_4b9d	UpdateTargetMarker	Update the marker at DE. Draw four quarter-turns around the target until selection changes.
+Func_01_4d04	UpdateBolt	Load the projectile at DE, run its state handler and save its 27 working bytes.
+Func_01_4dba	InitBolt	Set the flight angle and sprite, check for deflection and advance past the muzzle.
+Func_01_4e0c	ResumeBolt	Enter the flying state and process its first tick immediately.
+Func_01_4e10	FlyBolt	Draw the bolt and count down its remaining lifetime.
+Func_01_4e18	RemoveBolt	Release the slot and unlink the bolt. The flight path below also ends here on impact.
+Func_01_4e8b	TryParryBolt	Compare player distance and angle against the active attack and reflect a close bolt in its arc.
+Func_01_4ed2	ReflectBolt	Reverse both velocity components or bias the return angle by the player animation position.
+Func_01_4f4e	TurnBoltAside	Rotate velocity a quarter turn according to the bolt's Y relative to the player.
+Func_01_4fb5	OffsetBolt	Advance the projectile by one signed displacement pair for its angle.
+Func_01_4fe0	UnlinkAndResumeBolt	State 6 removes the bolt from the active list before resuming flight.
+Data_01_502a	PlayerWalkFrames	Walking frames, looped by resetting the index at 15. Two trailing $ff bytes.
+Data_01_503b	PlayerRunFrames	Fast movement frames with footfalls on frames 3 and 7, followed by short holds separated by $ff.
+Data_01_5051	PlayerShortSequenceFrames	State $1e frame sequence terminated by $ff.
+Data_01_505f	PlayerQuickActionFrames	State 8 frame sequence terminated by $ff.
+Data_01_5063	PlayerJumpFrames	State $0a sequence holds frame 8 until the $ff terminator.
+Data_01_508d	PlayerTargetActionFrames	Frames for the targeted action in state $10, terminated by $ff.
+Func_01_5170	UpdatePlayer	Run the player at DE before other objects. Latch buttons, handle pause and interactions, then save.
+Func_01_5434	FinishPlayerUpdate	Reload the player at DE after the object lists, apply accumulated motion, update targeting and draw.
+Func_01_5518	DrawPlayerOverlay	In mode 1 draw the current frame again using the alternate sprite pointer and palette.
+Func_01_552a	DrawPlayerAndShadow	Draw a height-dependent shadow unless the ground excludes it, then draw the player.
+Func_01_5576	ResetPlayerPosition	Restore the player start coordinates and camera, then choose a level-specific entry state.
+Func_01_55f6	InitPlayer	Set the player list, initial action mode, health and sound handles before positioning.
+Func_01_5621	ResetPlayerViewBounds	Set the horizontal and vertical camera thresholds for normal play.
+Func_01_5636	CheckPlayerAction	Count down the combo window, handle Select and consume a buffered A press outside interactions.
+Func_01_5664	StartTargetAction	Check the resource and marker, flag the target and enter state $10. Mode 1 enters the combo path below.
+hEC	hObjCountdown	Object-specific countdown or removal condition, remaining flight ticks for bolts
+wC1CB	wPlayerSoundRequested	Set during object updates to keep the player sound effect running
+wC1CC	wPlayerSoundHandle	Sound handle for effect $2d controlled by the post-update pass
+wC1CD	wPlayerStateSoundHandle	Sound handle for effect $2e restarted after pause in state $18
+wC237	wLockedTargetAngle	Angle saved at target acquisition for the targeted action
+wCFDE	wPlayerOverlayAnim	Low byte of the extra sprite pointer used in action mode 1
+wCFDF	wPlayerOverlayAnimHi	High byte of the extra sprite pointer used in action mode 1
+wC19F	wPlayerStartX	Player start X low byte copied from level data
+wC1A0	wPlayerStartXHi	Player start X high byte
+wC1A1	wPlayerStartY	Player start Y low byte copied from level data
+wC1A2	wPlayerStartYHi	Player start Y high byte
+wC1B9	wPlayerPrevXFrac	First byte of saved player X and Y before state dispatch, fraction first
+hD5	hObjZFrac	Current object height fraction added to the low byte of Z velocity by UpdateObjectZ
+hD6	hObjVelZ	Current object signed 8.8 vertical velocity low byte
+hD7	hObjVelZHi	Current object signed 8.8 vertical velocity high byte
+wC247	wStatMidPtrHi	High byte of the mid-screen STAT handler pointer
+wCFD6	wPlayerAnimPos	Player animation position at object offset 22 used to bias bolt reflection
+wCFDB	wPlayerBufferedButtons	Presses accumulated by the player update and consumed by actions
+wCFF0	wTargetSerial	Serial number invalidating markers on target change or use
+wCFEE	wLockedTarget	Low byte of the object address followed by the marker
+wCFEF	wLockedTargetHi	High byte of the marked object address or zero without a lock
+wC1CA	wTargetReady	Set when the marker completes its initial contraction
+wCFF1	wPlayerActionMode	Mode selected with Select and shown by HUD icon A
+wCFF2	wPlayerHealth	Player health initialized to ten and reduced by pending damage
+wCFEA	wTargetCharges	Resource spent on targeted actions and displayed by HUD bar A
+wC1C6	wPlayerCellX	Player world X divided by 16
+wC1C7	wPlayerCellY	Player world Y divided by 16
+wC1C8	wPlayerGroundZ	Reference ground height for the player shadow
+wCFF5	wPlayerPushX	Accumulated X displacement applied after object updates low byte
+wCFF6	wPlayerPushXHi	Accumulated X displacement high byte
+wCFF7	wPlayerPushY	Accumulated Y displacement applied after object updates low byte
+wCFF8	wPlayerPushYHi	Accumulated Y displacement high byte
+wC17B	wInteractionDistance	Distance to candidate for the HUD interaction prompt or $ff
+wC17C	wInteractionAngle	Angle checked against player facing before enabling the interaction prompt
+wC17D	wInteractionIndex	Switch index or expected sequence step for the current interaction
+wC17E	wInteractionKind	Zero for a toggle and nonzero for an ordered sequence
+wCFE5	wInteractionAvailable	Set when the player is near enough and facing an interaction
+wCFE0	wPlayerComboStep	Attack sequence number from one to three or zero after timeout
+wCFE1	wPlayerComboTimer	Ticks before the attack sequence resets
+Func_00_0241	TickSoundDriver	Calls the audio driver tick at 3d:4356 while preserving ROM and WRAM bank mappings.
+Func_00_0261	InitializeSoundDriver	Initializes the audio driver and converts the music volume setting to a driver level.
+Func_00_02be	ReleaseSoundEffect	Uses the driver's active effect lookup and release routine at 3d:4ff1.
+Func_00_02cf	FindActiveSoundEffect	Routes input B to the active effect lookup at 3d:4fd8 and preserves the returned flags.
+Func_00_02fc	SetSoundEffectPeriod	Calls the active-effect period adjustment at 3d:4ff8 with effect identifier B and period DE.
+Func_00_0315	StopMusic	Clears music's running flag via 3d:57a0 and releases channels that are free of effects.
+Func_00_031a	StopAllAudio	Calls 3d:41e8, which clears music and effect state and releases all four channels.
+Func_00_031f	DisableAudio	Calls 3d:4212, which stops audio and clears the hardware enable register.
+Func_00_0324	PauseMusic	Calls 3d:5798, which sets the pause flag before entering the music stop routine.
+Func_00_0329	ResumeMusic	Calls 3d:57cf, which clears the pause flag and sets the running flag.
+Func_00_034a	SaveMusicState	Calls 3d:57e0 with the WRAM bank 7 work buffer and the driver state size.
+Func_00_034f	RestoreMusicState	Calls the inverse copy at 3d:57ee with the saved music state.
+Func_00_0374	CallWithSoundWorkBuffer	Pushes the indirect target from HL and supplies the work buffer in HL before returning into it.
+Data_00_037f	IntroPictureSequence	Called from 01:77c2 after starting music. 02:79ae advances eight bytes per picture until ff.
+Data_00_03cc	OpeningPictureSequence	Consumed by 02:79ae through 00:3768 before the intro music and pictures in 01:77c2.
+Data_00_0400	UnknownNineByteTable	Its only symbolic reference at 01:581d uses 0400 as a velocity value and does not read these bytes.
+Func_00_06e0	ShowWhitePalettes	Fills wPalettes with ff, waits for VBlank, uploads palettes and advances audio.
+Func_00_07a9	SquareRootHl	The seven repeated rounds bring down two input bits and append one root bit.
+Func_00_0865	MultiplyMagnitudeByOddMagnitude	00:1d37 uses the high word of each product before taking the square root of their sum.
+Func_00_08f6	DivideHlByC	The loop shifts 16 dividend bits through A and subtracts C when A is large enough.
+Func_00_0981	DirectionFromSignedVector	The input signs are recorded in B before the routine looks up the magnitudes.
+Func_00_099c	DirectionFromQuadrantVector	Normalizes both magnitudes for the angle lookup and reflects the result using B.
+Func_00_09e4	UpdateObjects	Rebuilds at 3f:623e, then dispatches the entries under c837, c86e and c8a5.
+Func_00_0a55	UpdateObjectByOffset	Stores the input in wC1AC and looks up the object from table 00:3f8a.
+Func_00_0a60	DispatchObjectUpdate	Object bytes select bank and target from table 00:3f00.
+Func_00_0a6f	ResetObjects	3f:6215 initializes the object slots and falls through to the list builder at 3f:623e.
+Func_00_0a83	QueueWorldFrameWithAttributes	Stores A in hBE and forwards B as the frame index.
+Func_00_0a88	QueueCurrentFrameWithDescriptor	Stores A in hBE and uses only the frame index from the current animation fields.
+Func_00_0a8c	QueueCurrentFrameWithAttributes	Stores A in hBE and falls through to the current-frame entry point.
+Func_00_0a8e	QueueCurrentFrame	Loads the frame index and descriptor from the object animation fields.
+Func_00_0a99	QueueWorldFrame	Writes a seven-byte record to bank 4 page df and links it in page de by ground Y.
+Func_00_0b34	QueueScreenFrame	Adds fixed coordinate biases and inserts the record into the final draw-list bucket.
+Func_00_0b72	BuildSpriteOam	Reads bucket heads from WRAM bank 4 and calls the OAM writer on each linked record.
+Func_00_0bab	ExpandDrawRecord	Follows the bank-3 animation descriptor to its frame and writes OAM and tile source data.
+Func_00_0c23	UpdateMapScroll	Compares current and previous metatile coordinates and copies each exposed edge.
+h92	hTemp92	Scratch byte for intermediate values, including a draw frame index, OAM attributes and the map camera row.
+hA6	hCameraXFrac	Camera world X subpixel fraction
+hA7	hCameraYFrac	Camera world Y subpixel fraction
+hA8	hDrawOriginX	Low byte of 52 minus camera world X, added to world X when queuing a sprite.
+hA9	hDrawOriginXHi	High byte of 52 minus camera world X.
+hAA	hDrawOriginY	Low byte of 64 minus camera world Y and the signed vertical scroll offset.
+hAB	hDrawOriginYHi	High byte of 64 minus camera world Y and the signed vertical scroll offset.
+hAC	hCameraCellX	Low eight bits of the camera X coordinate in 16-pixel metatile columns, cached across scroll updates.
+hAD	hCameraCellY	Low eight bits of the displayed camera Y coordinate in 16-pixel metatile rows, cached across scroll updates.
+wC0ED	wScrollYOffset	Signed pixel offset added to camera Y for the displayed scroll and sprites.
+wC177	wMapScrollDisabled	Nonzero bypasses the map scroll and draw-origin update.
+wC185	wDrawListNext	Low byte of the next free draw record in WRAM bank 4, initialized to one.
+wC600	wShadowOam	Beginning of the 40-entry shadow OAM buffer transferred by hOamDma.
+wC837	wObjectUpdateList1	Head byte of the first active object update list, followed by its pointer-table offsets.
+wC86E	wObjectUpdateList2	Head byte of the second active object update list, followed by its pointer-table offsets.
+wC8A5	wObjectUpdateList3	Head byte of the third active object update list, followed by its pointer-table offsets.
+w4_DE00	wDrawListBuckets	Page of draw-record chain heads indexed by the ground Y coordinate.
+w4_DEFF	wDrawListLastBucket	Last draw-list bucket and the first one processed, also used by screen-relative sprites.
+Data_03_46cf	SpriteAnimList32Mid	entry 18 inside SpriteAnimList32 (03:4699), used by bank_03/5c87.asm
+Func_03_475c	DrawHudCounterA	draws 2-digit wHudCounterA at vHudCounterA in VRAM bank 0
+Func_03_4781	DrawHudCounterB	draws 2-digit wHudCounterB at vHudCounterB in VRAM bank 0
+Func_03_4789	DrawHudIconA	draws 2x2 tile icon for wHudIconA at vHudIconA in VRAM bank 0
+Func_03_47aa	DrawHudBarA	draws 10-tile bar for wHudBarA at vHudBarA in VRAM bank 1
+Func_03_47e3	DrawHudBarB	draws 10-tile bar for wHudBarB at vHudBarB in VRAM bank 1
+Func_03_481c	DrawHudIconB	draws 2x2 tile icon for wHudIconB at vHudIconB in VRAM bank 0
+Func_03_4b51	SpawnLoopingSprite	spawns object type $2d (LoopingSpriteUpdate) with AnimSeq16
+Func_03_4baf	SpawnEffect8Frame	spawns object type $5a (UpdateEffect8Frame) with AnimSeq8 and random sfx $08..$0b
+Data_03_4bd1	AnimSeq8	animation frame sequence 0..7 terminated by $ff
+Func_03_4bda	UpdateEffect8Frame	updates 8-frame one-shot sprite effect and clears hObjList when done
+Func_03_4c65	LoopingSpriteUpdate	updates looping sprite object (type $2d) advancing AnimSeq16 at hF5*2
+Func_03_4cf3	SpawnEffect5Frame	spawns object type $72 (UpdateEffect5Frame) with AnimSeq5 and sfx $47
+Func_03_4d16	UpdateEffect5Frame	updates 5-frame one-shot sprite effect and clears hObjList when done
+Func_03_4de8	UpdateMapAnim	updates animated map-tile object (type $21) running a script via ShiftMetatileShape
+Func_03_4f07	SpawnHoverEnemy	spawns object type $0f (UpdateHoverEnemy) with HoverEnemyPal in wC103
+Data_03_4f29	HoverEnemyPal	9-byte descriptor (3 BGR555 colors) for HoverEnemy passed to AllocMapState
+Data_03_4f42	AnimSeq9	animation frame sequence 0..8 terminated by $ff
+Func_03_4f4c	UpdateHoverEnemy	updates hovering enemy object (type $0f), dispatches HoverEnemyStates
+Func_03_5012	HoverEnemyInit	initializes HoverEnemy velocity, timer, z, HP (2) and enters idle state
+Func_03_5029	HoverEnemyIdle	checks hits and player distance < $40 to enter chase state
+Func_03_5047	HoverEnemyChase	orbits player at offset angle using VelocityTable32 and rises to z=$14
+Func_03_50bf	HoverEnemyDescend	descends toward z=0 and returns to idle state when grounded
+Func_03_50ed	HoverEnemyAttack	backs off from player and fires via Func_00_277e when close
+Func_03_5153	HoverEnemyCruise	flies along saved angle hF7 while player distance < $40
+Func_03_5191	HoverEnemyTakeHit	decrements HP hF8, spawns spark, switches to stunned or die state
+Func_03_51ae	HoverEnemyStunned	spins and descends after a hit until z=0, then returns to idle
+Func_03_51db	HoverEnemyDie	clears hObjList and calls RecordMapObjectRemoval
+Func_03_51e1	HoverEnemyCheckRange	returns carry if hPlayerDist < $40
+Func_03_51e6	HoverEnemyCheckHit	checks saber (CheckAttackBlock) and projectile (CheckBoltListHit) hits
+Func_03_51fd	SpawnToggleBarrier	spawns object type $1e (UpdateToggleBarrier) linked to flag wC132[c-$20]
+Func_03_5254	UpdateToggleBarrier	updates flag-controlled barrier object (type $1e) and reports player proximity
+Func_03_52d7	ToggleBarrierOpen	closes barrier (state 2, DecMetatileAtCursor) when flag B is 0
+Func_03_52e1	ToggleBarrierClosed	opens barrier (state 0, IncMetatileAtCursor) when flag B is nonzero
+Func_03_52eb	SpawnThresholdBarrier	spawns object type $24 (UpdateThresholdBarrier) comparing wC171 against hFD
+Func_03_5303	UpdateThresholdBarrier	updates threshold-controlled barrier object (type $24)
+Func_03_5393	SpawnPickupForce	spawns pickup object (type $36) with kind h96=0 (+1 wHudBarA)
+Func_03_5396	SpawnPickupHealth	spawns pickup object (type $36) with kind h96=1 (+3 wHudBarB)
+Func_03_539c	SpawnPickupAmmo	spawns pickup object (type $36) with kind h96=2 (+$10 BCD wHudCounterA)
+Func_03_53c9	SpawnPickup	allocates pickup object (type $36, list $a5) with kind h96 and timer h97
+Data_03_53fc	AnimSeq16Pickup	animation frame sequence 0..15 terminated by $ff
+Func_03_540d	UpdatePickup	updates pickup object (type $36), dispatches PickupStates and blinks when expiring
+wCFE9	wHudCounterA	2-digit BCD HUD counter drawn at vHudCounterA (incremented +$10 by pickup kind 2)
+wC1A7	wHudCounterB	2-digit HUD counter drawn at vHudCounterB
+v9C14	vHudCounterA	VRAM window tilemap address of 2-digit wHudCounterA
+v9C34	vHudCounterB	VRAM window tilemap address of 2-digit wHudCounterB
+v9C05	vHudIconA	VRAM window tilemap address of 2x2 wHudIconA
+v9C17	vHudIconB	VRAM window tilemap address of 2x2 wHudIconB
+v9C28	vHudBarA	VRAM window tilemap address of 10-tile wHudBarA
+v9C08	vHudBarB	VRAM window tilemap address of 10-tile wHudBarB
+wTargetCharges	wPlayerForce	Player Force power (0..10), drawn on HUD bar at v9C28
+wPlayerActionMode	wPlayerWeapon	Equipped weapon (0 = blaster, 1 = lightsaber, 2 = Force push)
+wPlayerComboStep	wSaberComboStep	Active lightsaber combo step (1..3, or 0 when idle)
+wPlayerComboTimer	wSaberComboTimer	Frames left to continue the lightsaber combo chain
+wHudCounterA	wPlayerAmmo	Player blaster ammo in BCD, drawn at v9C14
+wHudCounterB	wPlayerLives	Player lives count, drawn at v9C34 ($ff triggers Game Over)
+wPlayerStateSoundHandle	wVehicleSfxHandle	Looping engine SFX handle for the level 3 vehicle
+wPlayerOverlayAnim	wSaberAnimPtr	Companion lightsaber overlay animation pointer low byte
+wPlayerOverlayAnimHi	wSaberAnimPtrHi	Companion lightsaber overlay animation pointer high byte
+vHudCounterA	vHudAmmo	Window cell where the two digits of wPlayerAmmo start
+vHudCounterB	vHudLives	Window cell where the two digits of wPlayerLives start
+vHudBarA	vHudForceBar	Window cell where the ten tiles for wPlayerForce start
+vHudBarB	vHudHealthBar	Window cell where the ten tiles for wPlayerHealth start
+vHudIconA	vHudWeaponIcon	Window cell of the 2 by 2 icon for wPlayerWeapon
+vHudIconB	vHudInteractionIcon	Window cell of the 2 by 2 icon for wInteractionAvailable
+DrawHudCounterA	DrawHudAmmo	Draws wPlayerAmmo
+DrawHudCounterB	DrawHudLives	Draws wPlayerLives
+DrawHudBarA	DrawHudForceBar	Draws wPlayerForce
+DrawHudBarB	DrawHudHealthBar	Draws wPlayerHealth
+DrawHudIconA	DrawHudWeaponIcon	Draws wPlayerWeapon
+DrawHudIconB	DrawHudInteractionIcon	Draws wInteractionAvailable
+UpdateHudCounterA	UpdateHudAmmo	Calls DrawHudAmmo
+UpdateHudCounterB	UpdateHudLives	Calls DrawHudLives
+UpdateHudIconA	UpdateHudWeaponIcon	Calls DrawHudWeaponIcon
+UpdateHudIconB	UpdateHudInteractionIcon	Calls DrawHudInteractionIcon
+UpdateHudBarA	UpdateHudForceBar	Calls DrawHudForceBar
+UpdateHudBarB	UpdateHudHealthBar	Calls DrawHudHealthBar
+Func_01_56eb	PlayerStateSaberAttack	Player state $06: active lightsaber swing with auto-aim and hit probe
+Func_01_576a	PlayerStateHurtStart	Player state $1a: start hurt recoil animation
+Func_01_5789	ApplyDpadAccelSmall	Add +/-$30 D-pad acceleration to player X/Y velocity
+Func_01_57d0	PlayerStateHurt	Player state $1e: play hurt animation and apply queued damage
+Func_01_5808	PlayerReturnToWalk	Tail-jump trampoline into walk state $04
+Func_01_580b	PlayerStartLaunch	Enter directional jump/launch pad state $24
+Func_01_581d	PlayerStateLaunchStart	Player state $24: initialize launch pad velocity and animation
+Func_01_589f	PlayerStateLaunched	Player states $26/$28: airborne launch/fall with gravity and pit check
+Func_01_5993	PlayerStateJump	Player state $0a: variable-height jump with air steering
+Func_01_5a60	PlayerEnterCutsceneWalk	Enter waypoint walk state $0c; sub-entries land/enter walk state $04
+Func_01_5a71	PlayerStateWaypointWalk	Player state $0c: follow waypoint until arrival, then walk
+Func_01_5a7f	PlayerStateWalk	Player state $04: normal standing, walking, and running on foot
+Func_01_5b24	UpdatePlayerMoveAnim	Update player facing, sprite set, and run/walk/idle animation from speed
+Func_01_5b52	UpdatePlayerSlowAnim	Select idle weapon pose (speed < 3) or walk cycle (3 <= speed < $14)
+Func_01_5b8c	SetPlayerSpriteDiv4	Set 8-direction player sprite and companion saber overlay pointer
+Func_01_5b9c	SetPlayerSpriteDiv2	Set 16-direction player sprite and companion saber overlay pointer
+Func_01_5bac	CalcPlayerMoveSpeed	Compute isometric displacement speed since start of frame
+Func_01_5bf0	TryDamagePlayer	Queue 1 damage and enter hurt state if player is vulnerable
+Func_01_5c13	CheckSaberBlockOrDamage	Block frontal attack during active saber swing, else queue 1 damage
+Func_01_5c37	PlayerStateShootBlaster	Player state $08: play blaster recoil animation and return to walk
+Func_01_5c47	PlayerTryFireBlaster	Fire blaster using BCD ammo wCFE9, or cycle weapon if empty
+Func_01_5caf	SpawnPlayerBlasterBolt	Spawn straight or auto-aimed player blaster bolt from muzzle offset
+Func_01_5d06	PlayerStateKnockbackStart	Player state $20: apply pending damage and start knockback recoil
+Func_01_5d39	PlayerStateKnockback	Player state $22: slide back until wCFF9 expires
+Func_01_5d5a	UpdatePlayerPhysics	Apply 1/4 XY drag then run collision, gravity, and ground checks
+Func_01_5d5d	UpdatePlayerPhysicsNoDrag	Run XY collision, Z gravity, and ground tile checks without drag
+Func_01_5d74	CheckPlayerGroundTiles	Handle launch pads, hazards, camera triggers, and room/level exits
+Func_01_5e89	PlayerStateDeathStart	Player state $2c: unequip saber, decrement lives, start death anim
+Func_01_5ea3	PlayerStateDeathAnim	Player state $2e: play death animation then trigger respawn fade
+Func_01_5eb6	StartPlayerRespawnFade	Refill health, freeze player, check Game Over, start fade-out
+Func_01_5ee4	ProbeSaberTileHit	Probe ahead along wPlayerAngle and increment wC132 for hittable tiles
+Func_01_5f6e	PlayerStateFrozen	Player state $2a: frozen no-op during fade-out
+Func_01_5fef	CheckPlayerObjectCollision	Test tentative player position against all 8 object lists
+Func_01_602c	MovePlayerWithCollision	Move player with object push-out, tile collision, and view clamping
+Func_01_6142	UnequipLightsaber	Switch equipped weapon from lightsaber (1) back to blaster (0)
+Func_01_614d	CyclePlayerWeapon	Cycle equipped weapon between blaster, lightsaber, and Force push
+Func_01_6171	PlayerStateForcePush	Player state $10: play Force push animation
+Func_01_6186	PlayerStateForcePushWait	Player state $12: wait for hObjState bit 7 before returning to walk
+Func_01_618d	PlayerStateIdleNoop	Player state $0e: idle no-op
+Func_01_618e	PlayerEnterVehicleIntro	Enter level 3 vehicle waypoint intro state $14
+Func_01_619d	PlayerStateVehicleWaypoint	Player state $14: autopilot vehicle along waypoint into state $16
+Func_01_61ba	PlayerStateVehicle	Player state $16: playable level 3 vehicle control and engine SFX
+wCFF3	wDeathCounted	Nonzero after decrementing lives for the current death
+wCFF9	wKnockbackTimer	Knockback/stun countdown timer ($80 sentinel skips invuln)
+wC1AD	wLaunchDir	Jump/launch pad direction (0 = +Y, 1 = +X, 2 = -Y, 3 = -X)
+wC1AE	wLaunchSpeed	Jump/launch pad speed parameter (h97 >> 1)
+wC23C	wVehicleFireCooldown	Cooldown timer between vehicle blaster shots
+wC23D	wSavedWeapon	Equipped weapon saved while entering pit/hole state
+wCFDD	wPlayerMoveSpeed	Last isometric displacement speed computed by CalcPlayerMoveSpeed
+wC1C5	wSpecialExitFlag	Set to 1 when exiting through special tile $f6
+wC18B	wViewLeftXHi	High byte of view rectangle left X bound
+wC18D	wViewTopYHi	High byte of view rectangle top Y bound
+wC1D0	wSlopeNudgeYHi	High byte of vertical slope slide nudge
+wC1D2	wSlopeNudgeXHi	High byte of horizontal slope slide nudge
+Data_3c_4000	TextEn_PasswordPrompt	bank_3c/4000.asm, English password prompt string
+Func_3c_6aa8	DisplayColorOnlyMessage	bank_3c/4000.asm, shows DMG-only error screen
+Func_3c_6ad5	CopyTileMapRows	bank_3c/4000.asm, copies B x C tile indices to VRAM map
+Data_3c_734a	TextBoxPalette	bank_3c/734a.asm, 4-color BGR555 palette for text overlays
+Func_3c_7352	MeasureTextLineWidth	bank_3c/734a.asm, sums pixel widths from TextCharWidths
+Func_3c_7372	RenderTextScript	bank_3c/734a.asm, renders proportional text script into VRAM tiles
+Func_3c_751d	EndTextScript	bank_3c/734a.asm, advances past $00 script terminator
+Func_3c_7556	CutsceneCmdShowPic	bank_3c/734a.asm, cutscene opcode $00 loads and fades in picture
+Func_3c_7593	ShowLevelOutro	bank_3c/734a.asm, runs LevelOutroScripts[wLevel]
+Func_3c_75a1	ShowLevelIntro	bank_3c/734a.asm, runs LevelIntroScripts[wLevel]
+Func_3c_75b2	ShowCutsceneScript	bank_3c/734a.asm, clears screen and executes cutscene script DE
+Func_3c_7663	SetupTextBox	bank_3c/734a.asm, allocates VRAM tiles and writes text box map
+Func_3c_77cd	CutsceneCmdWaitFrames	bank_3c/734a.asm, cutscene opcode $08 waits N*4 VBlanks
+Func_3c_7816	ReadTileMapPos	bank_3c/734a.asm, reads (x, y) to BG tilemap address in BC
+Func_3c_782d	CloseTextOverlay	bank_3c/734a.asm, fades out text palette and resets tile counters
+Func_3c_785c	CloseCutscenePic	bank_3c/785c.asm, fades out cutscene picture and restores BG pal 7
+wC239	wTextRowStride	VRAM byte stride per text row low byte (box width * 16)
+wC23A	wTextRowStrideHi	VRAM byte stride per text row high byte
+wC23B	wTextBoxWidthPx	Text box width in pixels (box width * 8)
+wC1BF	wPasswordChars	5-byte password character buffer substituted for text codes $c0-$c4
+Func_01_6e42	SaveAndDrawBorderColumn	saves 15 tilemap entries and attributes to [BC] and draws vertical border tile $7d attr $89
+Func_01_6ff3	RestoreBorderColumn	restores 15 tilemap entries and attributes from [BC] into column at HL
+Func_01_7002	CopyVramColumnFromBuf	copies 15 bytes from [BC] to a vertical VRAM column at HL
+Func_01_70b7	SaveAndDrawBorderRow	saves 21 tilemap entries and attributes to [BC] and draws border row tiles $7e/$7f attr $89
+Func_01_7304	RestoreBorderRow	restores 21 tilemap entries and attributes from [BC] into row at HL
+Func_01_7310	CopyVramRowFromBuf	copies 21 bytes from [BC] to a horizontal VRAM row at HL
+Func_01_73f8	DrawScreenBorderFrame	backs up 21x17 border region into v9D00 and draws border frame from wC18E/wC18F
+Func_01_7431	RestoreScreenBorderFrame	restores 21x17 border region backed up in v9D00 from wC18E/wC18F
+Data_01_74a6	HoverTargetMapState	initial 9-byte map-state block copied by AllocMapState for SpawnHoverTarget
+Func_01_74af	UpdateHoverTarget	object type $42 update routine with bolt hit check, aim-target registration, and defeat dispatch
+Func_01_75c3	UpdateHoverTargetDefeat	defeat/bounce animation state for UpdateHoverTarget using HoverTargetBounceZTable
+Func_01_764c	SpawnDestructibleTarget	map-cell spawner for object type $4b tracked by wC132[param - $25]
+Func_01_769f	UpdateDestructibleTarget	object type $4b update routine counting bolt hits in wC132 and shifting metatiles at 20 hits
+Func_01_7779	InitTitleState	GameStates[10] handler that starts music and spawns object $7e
+Func_01_779d	InitLanguageSelectState	GameStates[11] initial boot handler displaying language select script 3c:5839
+Func_01_77c2	InitIntroState	GameStates[2] handler displaying opening and intro picture sequences
+Func_01_77fc	FinishIntroState	enables Timer interrupt, clears WRAM banks 1..7, sets LCDC bit 4, sets wGameState=$0f
+Func_01_7814	ClearWramBanks	zeroes $d000..$deff in WRAM banks 1 through 7
+Func_01_784f	ClearOamAndUpload	zeroes 160-byte OAM shadow buffer wC600, waits for VBlank, calls hOamDma
+Func_01_785f	InitMenuState	GameStates[7] handler initializing raster STAT handler, fade table, and menu object $78
+Func_01_788e	UpdateMenuObject	object type $78 update routine dispatching through MenuStateTable
+Func_01_78b7	InitMainMenu	menu state 0 loading background raster image, main menu text, and wC400 IRQ template
+Func_01_79f1	UpdateActiveMenu	menu state 2 handling Up/Down navigation, B/Select cancel, and item draw/confirm
+Func_01_7a3b	DrawAndHandleMenuSelect	draws animated menu cursor sprite, runs item draw callbacks, and invokes A/Start callback
+Func_01_7a85	CallMenuItemDrawCallbacks	walks $ff-terminated 6-byte menu item records and calls each draw callback
+Func_01_7aa1	ExitMenuScreen	clears OAM, fades out raster image, removes wC400 VBlank call, clears screen, enables IEF_TIMER
+Func_01_7adb	FadeToMainMenu	fades menu colors 29..30 dark and schedules menu state $0a
+Func_01_7aea	InitMainMenuSubmenu	menu state $0a loading MainMenuData after fade completes
+Func_01_7b06	InitOptionsMenu	menu state 8 loading OptionsMenuData and drawing difficulty and volume labels
+Func_01_7b34	DrawDifficultyLabel	draws difficulty option text at v8A50 for wC176
+Func_01_7b4c	LoadMenuSubmenu	clears v8810 tile buffer, loads submenu header/text/attrs, and fades colors 29..30 bright
+Func_01_7bfb	MenuNoOp	no-op callback for menu draw hooks and main-menu cancel
+Data_01_7bfc	MainMenuBgHeader	4-byte header holding tilemap dest $9800 and raster image parameter $0379
+Data_01_7c00	MainMenuData	main menu descriptor (3 items: Start Game, Options, Password)
+Data_01_7c55	MenuFadeBaseColors	dark BGR555 color before MenuFadeBrightColors for menu palette setup
+Data_01_7c57	MenuFadeBrightColors	target BGR555 colors for fading menu text/cursor in
+Data_01_7c5b	MenuPaletteIrqTemplate	102-byte interrupt template copied to wC400 to upload 4 BG palettes and restore LCDC/SCY
+Func_01_7ce9	FindPasswordLevel	checks 5-char password at wC1BF against levels 1..8 via PickPasswordChar
+Func_01_7d11	PickPasswordChar	picks a random consonant from PasswordShuffledAlphabet (indices 0..19)
+Func_01_7d35	InitPasswordMenu	menu state $0c loading password entry screen, OBJ palette 0, and clearing password buffer
+Func_01_7d76	UpdatePasswordMenu	menu state 4 handling 2x11 password grid input, delete, cancel, and submit
+Func_01_7e70	DrawPasswordCursor	draws password grid cursor sprite at (wCFC7*8+$3b, wPlayerXFrac*16+$57)
+Func_01_7e95	SubmitPassword	validates 5-char password against levels 1..8 or fades to wrong-password state $0e
+Func_01_7eaf	InitWrongPasswordMenu	menu state $0e playing error SFX $43 and loading WrongPasswordMenuData
+Func_01_7ebe	ClearPasswordCursorBlink	resets blink timer bit 3 if set and falls through to redraw underscore cursor
+Func_01_7ec9	DrawPasswordUnderscore	draws blinking underscore script 3c:6436 at current password tile slot
+wC176	wDifficulty	0 = normal, nonzero ($ff) = hard; toggled in Options menu and scales enemy behavior
+wC18E	wBorderCellY	top-left map cell row for screen border frame and arena lock view
+wC18F	wBorderCellX	top-left map cell column for screen border frame and arena lock view
+Func_03_54c8	InitPickup	Type 18. Choose the animation by pickup kind in h95 and stagger its start.
+Func_03_5522	CheckPickup	Animate at half speed. On contact restore target charges or health, or add ten in BCD.
+Func_03_5602	UpdateFallingHazardEmitter	Type 19. Every fourth tick count down to the next drop. DE points to the emitter.
+Func_03_5671	WriteScatteredPosition	Write two independently scattered coordinates around the emitter to HL and advance HL.
+Func_03_5688	RandomEmitterOffset	Return a signed offset in BC from minus the spread through spread minus one.
+Func_03_56b7	UpdateBouncingFragment	Type 20. Update and draw the fragment at DE, including its first tick.
+Func_03_575d	InitFallingFragment	Start a fragment at rest. Impact fragments skip this state.
+Func_03_5783	BounceFragment	Accelerate downward and reverse a quarter of the vertical speed on impact.
+Func_03_57f8	SpawnFallingHazard	Drop a hazard from height 100 at a random point near the emitter.
+Func_03_580c	UpdateFallingHazard	Type 21. Draw the falling object at DE and a ground marker sized by height.
+Func_03_58d2	InitFallingHazard	Start the descent at -400 units of 1/256 pixel per tick.
+Func_03_58fa	DropHazard	Check for a player hit below height 24. On impact scatter two or three fragments.
+Func_03_594d	ScatterImpactFragment	Spawn a short-lived bouncing fragment. E seeds the horizontal direction.
+Func_03_59bb	DrawBobbingBarrierMarker	Advance the height cycle and draw the marker at the current object coordinates.
+Func_03_59f9	SpawnPaletteCycle	Double the color index to get the byte offset for the selected cycle.
+Func_03_5a0c	SpawnRainbowCycle	Start the rainbow cycle at byte offset six. The table entry uses offset twelve.
+Func_03_5a25	UpdatePaletteCycle	Type 24. Write one color every other tick while wC12C is zero. Restart at frame zero on $ffff.
+Func_03_5c87	SpawnCounterGate	Create a one-shot check on three room counters.
+Func_03_5c92	UpdateCounterGate	Type 29. Once all three reach 20, copy the third to the next counter and retire.
+Func_03_5cac	SpawnCellThreshold	Map four consecutive cell indices in C to counters with threshold 20.
+Func_03_5cb6	SpawnCounterThreshold	Store the cell coordinates and watch counter C for threshold B.
+Func_03_5cce	UpdateCounterThreshold	Type 28. Trigger the stored map cell once the selected counter reaches its threshold.
+Func_03_5d13	UpdateCounterSum	Type 41. Add the counters indexed by offsets 3 and 4 into the one indexed by offset 5.
+Func_03_5d5d	UpdateLiftedObject	Type 31. Draw the object at DE and its shadow, then handle selection and movement.
+Func_03_5e51	StartObjectLift	Begin lifting and update the underlying map cell.
+Func_03_5fcd	DropLiftedObject	Release control and reuse Y velocity and fraction for vertical motion.
+Func_03_6123	UpdateDuelingBoss	Type 34. Track the player, handle the music transition and dispatch the boss at DE.
+Func_03_6525	StartBossGuard	Enter the guard reaction for up to sixty ticks.
+Func_03_6741	SpawnExplosiveObject	Center an explosive object on the map cell and allocate its palette.
+Func_03_67a3	UpdateExplosiveObject	Type 35. React to bolts and player contact. In motion, count a tile impact and explode.
+wC132	wRoomCounters	Start of 64 room counters and flags saved together and indexed by barriers and threshold objects
+wC142	wGateCounterA	First of three room counters checked against twenty by UpdateCounterGate
+wC143	wGateCounterB	Second of three room counters checked against twenty by UpdateCounterGate
+wC144	wGateCounterC	Third gate counter copied to the result once all three reach twenty
+wC145	wGateCounterResult	Value copied from the third gate counter once all three reach twenty
+wC104	wFallingHazardPalette	Shared palette slot used by falling hazards, fragments and lifted objects
+wC109	wExplosiveObjectPalette	Palette slot allocated by SpawnExplosiveObject and shared with other objects
+Func_01_6295	SelectPlayerRideFrame	Select the ride sprite from group $16 and the current object angle.
+Func_01_629a	StartPlayerWaypointRide	Reset velocity, select the ride sprite and start the ride sound before entering the waypoint update.
+Func_01_62c0	UpdatePlayerWaypointRide	Move without wall collision and follow the current waypoint. Ground marker $f4 ends the ride.
+Func_01_62d1	DamagePlayerWithKnockback	Queue two damage and set player knockback from the current object's angle unless the player is already in state $20 or later.
+Func_01_631f	ApplyRidePlayerDamage	Return to the ride state and apply pending damage when vulnerable. Explode if health reaches zero.
+Func_01_6352	StartPlayerShortFailure	Reset the frame cursor and enter the short failure sequence.
+Func_01_6361	UpdatePlayerShortFailure	Advance the short sequence and select game state 5 on carry from AdvanceAnimFrame.
+Func_01_6376	QueuePlayerDrainSequence	Queue state $34 for the next update after touching the grounded trigger.
+Func_01_637b	StartPlayerDrainSequence	Save and clear the action mode, stop motion and begin the health-draining sequence.
+Func_01_63a4	UpdatePlayerDrainSequence	Advance the sequence, drain health at selected frames and check the ground for an early exit.
+Func_01_6404	UpdatePlayerDrainRecovery	Set airborne height to nine during recovery, then restore the saved action mode.
+Func_01_6420	StartPlayerLongFailure	Clear the action mode and begin the longer failure frame sequence.
+Func_01_643b	UpdatePlayerLongFailure	Advance the long failure sequence, keep its final frame and select game state 5.
+Func_01_6494	FirePlayerRideBolts	Accumulate the fire cooldown and spawn two bolts from signed offsets for the current angle.
+Func_01_64b9	SpawnPlayerRideBolt	Read a signed XY pair at HL and advance HL. Fire forward without a target, or aim at the selected object.
+Func_01_6502	StartPlayerRideExplosion	Stop the ride sound, spawn the explosion and start a twenty-tick delay.
+Func_01_6523	UpdatePlayerRideExplosion	Maintain invulnerability during the explosion delay, then select game state $0e.
+Func_01_653a	MaintainRideInvulnerability	Keep the player invulnerability timer at three.
+Func_01_6540	MovePlayerXWithWallChecks	Apply conveyor-adjusted X velocity and test the leading edge at two Y offsets.
+Func_01_65e2	MovePlayerYWithWallChecks	Apply half the Y velocity and test the leading edge at two X offsets.
+Func_01_668b	MovePlayerWithViewClamp	Move on both axes with wall checks and clamp to the view if the room enables it.
+Func_01_66bb	ConsumePlayerAttempt	Decrement the HUD counter once per life or room initialization.
+Data_01_670f	ShooterBaseAttrByLevel	Nine level-indexed attributes allocated for the shooting object's base sprite.
+Data_01_6718	ShooterOverlayAttrByLevel	Nine level-indexed attributes allocated for the shooting object's overlay.
+Data_01_6733	ShooterMoveFrames	Movement frames with trailing $ff markers.
+Data_01_673f	ShooterDeployFrames	Ascending deployment frames terminated by $ff.
+Data_01_674c	ShooterRetractFrames	Descending retraction frames terminated by $ff.
+Data_01_6759	ShooterFireFrames	Firing frames with repeated initial frames and an $ff terminator.
+Data_01_6760	ShooterHitFrames	Starts with the $ff-terminated hit animation. Further sequences precede the overlay frame selectors.
+Func_01_67b9	UpdateShootingObject	Update the object at DE through its state table, draw its sprite, refresh the aim target and save its working bytes.
+Func_01_68e9	InitShootingObject	Reset motion and animation and start moving if speed is nonzero. Stationary objects start deployed.
+Func_01_6923	MoveShootingObject	Follow waypoints and advance movement frames, deploying when the object is visible and the player is close.
+Func_01_6982	DeployShootingObject	Turn toward the player while deploying, then enter the deployed aiming state.
+Func_01_69b5	AimDeployedShooter	Wait for the firing delay, rotate toward the player or retract if the player leaves range.
+Func_01_69e6	CompareShooterAim	Return current angle in A and desired angle in B. Carry is set if the angles differ.
+Func_01_69f6	PrepareShooterFire	Recheck range and alignment and begin the firing animation.
+Func_01_6a2d	FireShooterBolts	Advance the firing sequence and spawn bolts from two direction-indexed muzzle offsets. Set the delay before the next shot.
+Func_01_6aa9	TickShooterFireDelay	Count down the firing delay. Z is set when it is zero.
+Func_01_6ab1	CheckShooterContact	Check for a bolt or player attack within radius eight. Mark a struck bolt for removal.
+Func_01_6ac3	StartShooterContactDamage	Start the overlay counter if needed and damage the player when the counter's high bit is clear.
+Func_01_6ad1	CheckDeployedShooterHit	Check for hits while deployed. Outside the early overlay window, a hit starts the reaction and reduces health.
+Func_01_6aee	UpdateShooterHit	Advance the hit animation until the shooter resumes aiming.
+Func_01_6b08	StartShooterHit	Begin the hit animation, spawn a spark and decrement remaining health.
+Func_01_6b36	RemoveDestroyedShooter	Record the map removal, unlink the object and spawn an explosion.
+Func_01_6b59	RetractShootingObject	Run the reverse deployment sequence before resuming movement.
+Func_01_6ba9	SpawnSwitchMapStamp	Allocate type $1b using the map parameter and stamp shape. Apply an already active stamp during initialization.
+Func_01_6bfc	UpdateSwitchMapStamp	Load the stamp at DE, dispatch on its state with the switch value in B and save nine working bytes.
+Func_01_6c52	EnableSwitchMapStamp	Enter state four when the switch value in B is nonzero and load the stamp frame count.
+Func_01_6c5b	DisableSwitchMapStamp	Enter state six when the switch value in B is zero and load the stamp frame count.
+Func_01_6c76	SpawnParameterizedMetatileState4	Request a metatile object starting in state four.
+Func_01_6c7a	SpawnParameterizedMetatileState6	Request a metatile object starting in state six.
+Func_01_6c7e	SpawnParameterizedMetatileState2	Request a metatile object starting in state two.
+Func_01_6c82	SpawnParameterizedMetatile	Allocate a type $30 object. Read the current map row and fill the remaining object fields from the tileset metatile.
+Func_01_6cc4	UpdatePlayerCamera	Follow the player's position in modes zero and one. In mode two ease toward the fixed target and advance the mode on arrival.
+Func_01_6e1b	RegisterMapTransitionCell	Store the first cell coordinates for the marker type in C and clear its map entry except for bit eight.
+wCFCA	wPlayerVelocityX	Player object signed 8.8 X velocity low byte at offset 10
+wCFCB	wPlayerVelocityXHi	Player object signed 8.8 X velocity high byte
+wCFCC	wPlayerVelocityY	Player object signed 8.8 Y velocity low byte at offset 12
+wCFCD	wPlayerVelocityYHi	Player object signed 8.8 Y velocity high byte
+wC0FC	wShooterBaseAttrId	Allocated sprite attribute ID for the shooting object's base sprite
+wC0FD	wShooterOverlayAttrId	Allocated sprite attribute ID for the shooting object's overlay sprite
+wC1C9	wEnemyBaseHealth	Initial enemy health derived from the level and difficulty before type-specific adjustments
+wC189	wCameraMode	Selects player follow or fixed camera movement and enables view constraints
+wC190	wRoomTransitionCells	Four pairs of map cell coordinates with $ff in the X byte for unregistered entries
+wC11C	wCameraTargetX	Integer X coordinate of the camera target low byte
+wC11D	wCameraTargetXHi	Integer X coordinate of the camera target high byte
+wC11E	wCameraTargetXFrac	Fraction of the camera target X coordinate
+wC11F	wCameraFollowLeft	Left threshold offset used by the horizontal camera follow calculation
+wC120	wCameraFollowWidth	Width between the horizontal camera follow thresholds
+wC121	wCameraTargetY	Integer Y coordinate of the camera target low byte
+wC122	wCameraTargetYHi	Integer Y coordinate of the camera target high byte
+wC123	wCameraTargetYFrac	Fraction of the camera target Y coordinate
+wC124	wCameraFollowTop	Top threshold offset used by the vertical camera follow calculation
+wC125	wCameraFollowHeight	Height between the vertical camera follow thresholds
+hE2	hLastCollisionTile	Map tile recorded by collision resolution for later player ground handling
+Func_01_463e	TrackCameraWithinRoom	Move the camera toward its target outside the follow thresholds and clamp to room limits before scrolling
+Func_02_5cf1	KnockbackPlayer	sets wPlayerState=$20, knockback timer $0f, velocity from 00:3de0 sine table, and queues 2 damage
+Data_02_5d79	BattleDroidPalette	9-byte 3-color tan/beige RGB palette copied to WRAM3 for Battle Droid (type $09)
+Data_02_5d9a	BattleDroidWalkAnim	15-frame walk cycle for Battle Droid ($00..$0e, $ff-terminated)
+Data_02_5dac	BattleDroidFireAnim	12-frame blaster firing animation for Battle Droid (shots at steps 3 and 10)
+Data_02_5db9	BattleDroidHitAnim	4-frame hit-recoil animation for Battle Droid
+Data_02_5dbe	BattleDroidExplodeAnim	8-frame death explosion animation for Battle Droid
+Data_02_5dc7	BattleDroidLaunchAnim	Force-Push tumble and flicker-out animation for Battle Droid ($80 hides sprite)
+Func_02_5e01	UpdateBattleDroid	object type 3 ($09) update routine (Battle Droid, 00:3f00 index 3)
+Func_02_5e8b	FinishBattleDroidUpdate	draws Battle Droid sprite, updates aim target, writes 31 HRAM fields back
+Func_02_5f01	BattleDroidInit	Battle Droid state $00: zeroes velocity, sets push radius 3 and HP wC1C9, starts patrol
+Func_02_5f2c	BattleDroidPatrol	Battle Droid state $02: follows waypoints and enters turn state when player < $40
+Func_02_5f72	BattleDroidTurnToPlayer	Battle Droid state $04: rotates toward player and enters aim state when aligned
+Func_02_5f9b	CheckBattleDroidFacingPlayer	compares hObjAngle against hPlayerAngle ^ $10
+Func_02_5fa6	IsPlayerFarFromBattleDroid	returns carry set when hPlayerDist >= $40
+Func_02_5fc9	BattleDroidAim	Battle Droid state $06: waits aim timer, checks ally line of sight, enters fire state
+Func_02_5ff7	BattleDroidFire	Battle Droid state $08: advances fire anim and spawns 1 bolt (2 on Hard)
+Func_02_6066	TickBattleDroidTimer	decrements Battle Droid timer hF7 if nonzero
+Func_02_606e	CheckBattleDroidHit	checks bolt and player attack hits on Battle Droid and calls BattleDroidTakeHit
+Func_02_6089	BattleDroidTakeHit	Battle Droid state $0a: enters hit recoil, spawns spark, decrements HP hF8
+Func_02_60ac	BattleDroidHitRecover	Battle Droid state $0c: plays hit recoil animation then resumes patrol (or starts death)
+Func_02_60e4	BattleDroidExplode	Battle Droid state $16: plays explosion animation with palette $0d then removes object
+Func_02_60f6	LaunchBattleDroid	Force-Push handler for Battle Droid: launches backward into state $0e with Z vel $0400
+Func_02_6142	BattleDroidLaunched	Battle Droid state $0e: flies and bounces under gravity until launch anim ends
+Func_02_61a0	BattleDroidFall	Battle Droid state $10: plays fall anim then sets prone timer $80..$9f
+Func_02_61c2	BattleDroidProne	Battle Droid state $12: counts down prone timer then restores push radius 3
+Func_02_61d1	BattleDroidGetUp	Battle Droid state $14: plays stand-up anim then resumes patrol
+Func_02_61de	UpdateHitSpark	object type 8 ($18) update routine: bouncing hit spark particle with palette $0d
+Func_02_628a	InitHitSpark	hit spark state 0: random velocity from 00:3de0 sine table, 10-frame life, tile reject
+Func_02_62ed	StepHitSpark	hit spark active step: gravity -$a0, move/bounce on Z=0, free on wall hit or timeout
+Data_02_6377	MeleeEnemyPalette	9-byte 3-color black/tan/brown RGB palette for melee enemy (type $0c)
+Data_02_639a	MeleeEnemyWalkAnim	15-frame walk cycle for melee enemy (shared with bank_02/72ee.asm)
+Data_02_63af	MeleeEnemyHitAnim	hit-recoil animation for melee enemy (shared with bank_02/72ee.asm)
+Data_02_63d9	MeleeEnemyBlockAnim	lightsaber block/parry animation for melee enemy (shared with bank_02/72ee.asm)
+Func_02_63f0	UpdateMeleeEnemy	object type 4 ($0c) update routine (patrolling melee enemy, 00:3f00 index 4)
+Func_02_64ee	MeleeEnemyInit	melee enemy state $00: zeroes velocity, sets push radius 3 and HP wC1C9, starts patrol
+Func_02_6519	MeleeEnemyPatrol	melee enemy state $02: follows waypoints and enters turn state when player < $14
+Func_02_6556	MeleeEnemyTurnToPlayer	melee enemy state $04: turns toward player every 2 frames then picks light or heavy attack
+Func_02_6583	IsPlayerInMeleeRange	returns carry set when hPlayerDist < $14
+Func_02_6588	CheckMeleeEnemyFacingPlayer	compares hObjAngle against hPlayerAngle ^ $10
+Func_02_65b7	MeleeEnemyStartLightAttack	melee enemy state $06: waits windup then starts light melee strike (state $0a)
+Func_02_65dd	MeleeEnemyLightAttack	melee enemy state $0a: plays light strike anim and queues 1 damage on frame $07
+Func_02_65ff	MeleeEnemyStartHeavyAttack	melee enemy state $08: waits windup then starts heavy knockback strike (state $0c)
+Func_02_6626	MeleeEnemyHeavyAttack	melee enemy state $0c: plays heavy strike anim and knocks back player on frame $11
+Func_02_664a	TickMeleeEnemyTimer	decrements melee enemy timer hF7 if nonzero
+Func_02_6652	CheckMeleeEnemyHit	checks bolt/saber hits on melee enemy with 50% frontal lightsaber block chance
+Func_02_6683	MeleeEnemyTakeHit	melee enemy state $0e: enters hit recoil, spawns spark, decrements HP hF8
+Func_02_66a6	MeleeEnemyHitRecover	melee enemy state $10: plays hit recoil animation then resumes patrol (or starts death)
+Func_02_66cb	MeleeEnemyFall	melee enemy state $16: plays first-stage death fall then transitions to collapse
+Func_02_66f2	MeleeEnemyCollapse	melee enemy state $18: plays final death collapse then frees object slot
+Func_02_6718	MeleeEnemyBlock	melee enemy state $12: plays lightsaber parry animation then resumes patrol
+Func_02_6725	PushMeleeEnemy	Force-Push handler for melee enemy: deals 3 damage and slides back 15 frames
+Func_02_6761	MeleeEnemyPushed	melee enemy state $14: slides back with quarter drag for hF7 frames then patrols
+Func_02_6781	UpdateTileScroller	object type 16 ($30) update routine: VRAM background tile pixel scroller
+Func_02_67b9	FinishTileScrollerUpdate	writes 10 TileScroller HRAM fields back to the object struct
+Func_02_67d9	ScrollVramTilesRight	TileScroller state $00: rotates two 8x8 VRAM tiles right 1 pixel in HBlank
+Func_02_6864	ScrollVramTilesLeft	TileScroller state $02: rotates two 8x8 VRAM tiles left 1 pixel in HBlank
+Func_02_68ef	ScrollVramTileUp	TileScroller state $04: shifts one 8x8 VRAM tile up 1 pixel row in HBlank
+Func_02_693b	ScrollVramTileDown	TileScroller state $06: shifts one 8x8 VRAM tile down 1 pixel row in HBlank
+hE4	hObjPushRadius	Collision pushbox radius class (0 disabled, <8 radius-8, >=8 radius-16)
+wC0FB	wBattleDroidAttr	Allocated sprite palette slot for Battle Droid objects
+wC101	wMeleeEnemyAttr	Allocated sprite palette slot for melee enemy objects
+Data_02_72ee	DuelistMapColors	AllocMapState copies these nine color components for object type $60.
+Func_02_7311	UpdateDuelist	Run the melee fighter at DE and queue its sprite. Only states below $14 update the aim target.
+Func_02_7416	DuelistInPursuitRange	Return carry if the player is fewer than 100 units away.
+Func_02_741b	InitDuelist	Start with ten hit points in hF8 and clear the movement and delay counters.
+Func_02_7448	MoveDuelist	Follow waypoints until the player is close enough to chase. Scale the walk cycle by speed.
+Func_02_74ad	BeginDuelistTurn	Switch to the combat pose and turn on this same update.
+Func_02_74b9	TurnDuelist	Check hits and range, then turn one step on the 32-direction circle or choose an attack.
+Func_02_74e7	DuelistInStrikeRange	Return carry if the player is fewer than 20 units away.
+Func_02_74ec	CheckDuelistFacing	Return A = current angle, B = direction toward player, carry if they differ.
+Func_02_750b	PrepareDuelistAttackOne	After the windup, recheck range and facing before starting the first attack.
+Func_02_7531	DuelistAttackOne	Play the first attack at half speed and attempt damage on frame 7 with sound.
+Func_02_7552	PrepareDuelistAttackTwo	Recheck range and facing after the delay for the second attack.
+Func_02_7579	DuelistAttackTwo	Play the second attack at half speed and attempt damage on frame 17.
+Func_02_7597	CheckDuelistDelay	Decrement hF7 if nonzero. Return Z when the delay has expired.
+Func_02_759f	CheckDuelistHits	Return carry to continue the current state. A hit or a block replaces it and clears carry.
+Func_02_75e2	HurtDuelist	Spawn a hit spark and subtract one hit point. Start dying at zero.
+Func_02_7605	DuelistRecoil	Slow movement while playing the hit reaction, then resume pursuit.
+Func_02_7630	DuelistDeath	Finish the first death animation before removing the fighter from the map and active list.
+Func_02_7657	DuelistDisappear	Clear the update list byte when the final animation ends.
+Func_02_7684	DuelistBlock	Play the block animation, then resume pursuit.
+Func_02_7691	KnockBackDuelist	Handle state bit 7. Subtract three hit points and recoil at twice the reversed shot velocity if alive.
+Func_02_76d2	SlideDuelist	Apply drag for fifteen updates after knockback, then stop and resume pursuit.
+Func_02_76ea	SpawnCollapsingFloor	Allocate a type $84 object at the cell in hTemp91 and hTemp92. Carry means no slot.
+Func_02_76ff	UpdateCollapsingFloor	Advance the metatile every second grounded tick on this cell. After two changes request player state $40.
+Func_02_7775	UpdateLanguageMenu	Handle the five-way selector at DE. wPlayerXHi holds the pending language until confirmation.
+Data_02_78b9	LanguageDimPalettes	Four unselected flag palettes after the center palette, each four BGR555 words.
+Data_02_78d9	LanguageCursorColors	Seven BGR555 words copied to sprite colors 1 through 7.
+Data_02_78e7	LanguagePicture	Eight background palettes, map dimensions and far pointer, then tile count and far pointer.
+Func_02_7931	FillRasterBackground	Define solid tile $80 in VRAM bank 1 and fill the visible 20 by 18 cells using palette 7.
+Func_02_79ae	PlayRasterSequence	HL points to eight-byte records with two position bytes and two far pointers. A leading $ff ends the list.
+wC10C	wDuelistPaletteId	Palette ID assigned by AllocMapState for the type $60 melee fighter.
+wC048	wBgPalette1	Background palette 1, the first of five palettes used by the language selector.
+wC050	wBgPalette2	Background palette 2, the first of four initially dimmed language choices.
+wC082	wSpritePalette0Color1	Sprite palette 0 color 1, the first color copied for the language cursor.
+wPlayerVelocityX	wPlayerVelX	Player velocity X, low byte of signed 8.8
+wPlayerVelocityXHi	wPlayerVelXHi	Player velocity X, high byte
+wPlayerVelocityY	wPlayerVelY	Player velocity Y, low byte of signed 8.8
+wPlayerVelocityYHi	wPlayerVelYHi	Player velocity Y, high byte
+h93	hTemp93	Scratch byte holding a palette script pointer high byte or the boss list node address low byte.
+h94	hTemp94	Scratch byte holding the boss node address high byte or the cutscene text tile bank overflow flag.
+h95	hTemp95	Scratch byte for range tests, pickup kind, target marker state and the next free cutscene text tile.
+h96	hTemp96	First extra spawn parameter, waypoint parameter or cutscene picture active flag.
+h97	hTemp97	Raw map cell attribute, second extra spawn parameter, dialog scroll line or cutscene text active flag.
+h98	hTemp98	Special ground tile index, third extra spawn parameter, hazard timer or image sequence selector.
+hC1	hRasterSpanSource	Saved low byte of the palette source address reloaded into the STAT handler.
+hC2	hRasterSpanSourceHi	Saved high byte of the palette source address reloaded into the STAT handler.
+hC3	hRasterSpanStartLine	LYC scanline that starts the raster palette handler.
+hC4	hRasterSpanLineCount	Initial scanline count copied to hRasterLinesRemaining at the start of the span.
+hC6	hStatMidLyc	LYC scanline for the handler at wStatMidPtr after palette updates, moved with the dialog window.
+hE3	hObjRate	Map animation increment, rotation increment or falling hazard repeat interval.
+hED	hObjFrameTable	Low byte of the frame table address passed to AdvanceAnimFrame for looping sprites.
+hEE	hObjFrameTableHi	High byte of the sprite frame table address, reused by bolts as the already deflected flag.
+hF5	hObjAnimRate	Sprite animation speed doubled for AdvanceAnimFrame or frame counter mask for periodic updates.
+hF6	hObjVar1	Hover height in half pixels, bounce velocity low byte or object countdown.
+hF7	hObjVar2	Fire delay, emitter timer, hover heading, menu animation tick, rotation fraction or bounce velocity high byte.
+hF8	hObjVar3	Remaining enemy or boss hits, reused as the fractional height during a bounce.
+hFA	hShooterOverlayFrame	Shooter overlay animation cursor with bit 7 set to suppress the overlay.
+hFD	hObjCounterIndex	Room counter index for switches and targets or the threshold tested by a barrier.
+hFE	hHoverPhaseTicks	Matching heading ticks during pursuit or close range ticks during attack.
+wC900	wObjects	Start of 54 object slots of 32 bytes each, with type, state and update list in the first three bytes.
+wCFC0	wPlayerObject	Player slot starting with its object type, also used for the menu state machine.
+wCFC2	wPlayerList	Update list ID for the player or menu object, zero when inactive.
+wCFC7	wPlayerZ	Player height above ground or password cursor column.
+wCFCF	wPlayerZFrac	Fractional byte of player height, cleared on landing on a platform.
+wCFD0	wPlayerVelZ	Low byte of the signed 8.8 vertical velocity of the player.
+wCFD1	wPlayerVelZHi	High byte of the signed 8.8 vertical velocity of the player.
+wC0EE	wRasterLyc	Initial line compare value written to rLYC during raster setup, $ff to disable the match.
+wC0EF	wLevelStartZero	Cleared after the level text screen. No direct read found.
+wC213	wRoomVisited	One byte per room index. First entry sets it and saves the room restart state.
+wC233	wRoomRestartForce	Player Force saved on first room entry and restored on restart.
+wC234	wRoomRestartAmmo	Player ammo saved on first room entry and restored on restart.
+wC235	wLevelStateInitialized	Nonzero once the level has initialized its object state table and room visit flags.
+wC249	wStatNextPtrHi	High byte of the next STAT handler address installed by StatHandlerMid.
+wC25E	wRasterHeightTiles	Image height in tile rows from the raster header.
+wC25F	wRasterTopLine	First image scanline after subtracting the vertical scroll.
+wC260	wRasterStartLyc	Line compare two scanlines before the image, or $98 on underflow.
+wC261	wRasterHeightPixels	Image height in pixels before clipping to the screen.
+wC262	wRasterLastLineOffset	Last visible image scanline minus the top scanline.
+wC263	wRasterStreamSwitchLine	LY at which the fading raster handler switches to the secondary palette stream.
+wC264	wRasterCommandCount	Low byte of the primary command count after the 32 initial colors.
+wC265	wRasterCommandCountHi	High byte of the primary raster command count.
+wC266	wRasterFadeBuffer	Low byte of the primary faded palette address shared by WRAM banks 1 through 7.
+wC267	wRasterFadeBufferHi	High byte of the primary faded palette address.
+wC268	wRasterSecondaryPointers	Seven little-endian secondary command pointers for fade levels 1 through 7.
+wC276	wRasterPaletteSource	Low byte of the original palette stream address restored when the raster fade ends.
+wC277	wRasterPaletteSourceHi	High byte of the original palette stream address.
+wC278	wRasterSecondaryCount	Low byte of the secondary command count. A zero word omits the stream.
+wC279	wRasterSecondaryCountHi	High byte of the secondary raster command count.
+wC27A	wRasterSecondaryOffset	Low byte of the secondary stream offset from the primary palette address.
+wC27B	wRasterSecondaryOffsetHi	High byte of the secondary stream offset.
+wC27C	wRasterFadeDirection	Raster brightness step, +1 for fade in, -1 for fade out, 0 when idle.
+wC27D	wRasterFadeTimer	Frames remaining until the next raster brightness step.
+wC27E	wRasterFadeInterval	Frames between raster brightness steps.
+wC27F	wRasterFadeTablePage	High byte of the eight-row color component lookup table.
+wC282	wRasterTileDest	Low byte of the single-bank image tile destination, also color 1 in the fade buffer.
+wC283	wRasterTileDestHi	High byte of the single-bank image tile destination, also part of fade color 1.
+wC284	wRasterTileCount	Low byte of the image tile count, also part of fade color 2.
+wC285	wRasterTileCountHi	High byte of the image tile count, also part of fade color 2.
+wC286	wMapRowWidthTiles	Raster image or text box width in tiles, sharing the low byte of fade color 3.
+wC400	wRoomLayoutOrMenuHandler	Unpacked room layout during play. The main menu installs its palette VBlank handler here.
+v8000	vUnsignedTileData	Start of unsigned tile graphics in either VRAM bank, used for images, text and HUD tiles.
+v82B0	vHudOverlayTiles	Tile graphics unpacked by LoadHudOverlayBank3f.
+v8810	vMenuTextTiles	VRAM bank 1 tiles for the main menu and submenu text.
+v88D0	vMusicVolumeTiles	VRAM bank 1 tiles for the current music volume label.
+v8A50	vDifficultyTiles	VRAM bank 1 tiles for the current difficulty label.
+v97D0	vHudEndTiles	Final HUD graphics loaded just below the first tilemap in VRAM bank 1.
+v9C45	vHudOverlayMap	Window map origin for the rectangle copied by LoadHudOverlayBank3f.
+v9D00	vBorderBackup	Tiles and attributes saved in the two VRAM banks while the screen border is drawn.
+wC0FE	wLoopingSpritePalette	Palette slot copied into each looping sprite of type $2d.
+wC100	wSharedType2AAnd51Palette	Palette slot shared by object types $2a and $51.
+wC102	wType12BasePalette	Palette slot for the first of the two frames drawn by type $12.
+wC103	wHoverEnemyPalette	Palette slot shared by hovering enemies of type $0f.
+wC105	wHoverTargetPalette	Palette slot copied to the hover target sprite attributes.
+wC106	wType45Palette	Palette slot allocated at spawn and copied to the attributes of type $45.
+wC10B	wSharedType63And87Palette	Palette slot shared by object types $63 and $87.
+wC110	wMetatileFrameCount	Number of frames before the room metatile animation wraps.
+wC111	wMetatileFrameTableBank	ROM bank of the room metatile animation frame pointer table.
+wC112	wMetatileFrameTablePtr	Low byte of the room metatile animation frame table address.
+wC113	wMetatileFrameTablePtrHi	High byte of the room metatile animation frame table address.
+wC116	wLevelAtIntro	Copy of the level index made before showing the level text.
+wC118	wMaxRoomIndex	Highest room index among the 32 level entries, ignoring $ff.
+wC119	wRoomAtEntry	Copy of the room index from the selected level entry.
+wC11A	wRoomPropertySize	Low byte of the unpacked size of the room tile properties at $c400.
+wC11B	wRoomPropertySizeHi	High byte of the unpacked room tile property size.
+wC12C	wExitFadePending	Set to 2 on room exit, level end or death until the fade allows the state to end.
+wC172	wLevelIntroScratch	Cleared after the level text screen. No direct read found.
+wC178	wGameStateScratch	Cleared before each game state dispatch. No direct read found.
+wC1A3	wPlayerStartWaypoint	Initial player waypoint from the last byte of the selected level entry.
+wC1A4	wRoomEntryIndex	Index of the six-byte level entry selected by an exit, initially zero.
+wC1B5	wType63ActivationCount	Count of type $63 transitions to state 4. Values from six onward go to room counter zero.
+wC1B6	wType63RemovalCount	Count of type $63 removals in state $0a. The third triggers game state $0d.
+wC1B8	wSkipRasterSoundTick	Nonzero skips the sound driver call at the end of the raster interrupt.
+wC1D3	wSavedRoomCounters	Backup of all 64 room counters and flags restored on retry.
+Data_01_4000	ObjPalette5Colors	3 BGR555 words expanded to wObjPal5Colors (OBJ palette 5 colors 1..3)
+Data_01_4006	ObjPalette6DefaultColors	3 BGR555 words expanded to wObjPal6Colors when LevelObjPalette6Select is 0
+Data_01_400c	ObjPalette6AltColors	3 BGR555 words expanded to wObjPal6Colors when LevelObjPalette6Select is nonzero
+Data_01_4012	ObjPalette7Colors	3 BGR555 words expanded to wObjPal7Colors (OBJ palette 7 colors 1..3)
+Func_01_4021	StartLevel	Game state 0: init level, title screen, room counters, lives and enemy HP
+Func_01_4128	LoadAndStartRoom	Game state 1: load room from wLevelRoomEntries, checkpoint state, map and objects
+Func_01_4213	StartNewGameState	Game state 4: reset player stats for new game and go to StartLevel
+Func_01_423a	GameOverState	Game state 3: game over text screen and transition to state 7
+Func_01_4272	FallDeathState	Game state 5: fall death raster screen and transition to RespawnLevel
+Func_01_4299	LevelCompleteState	Game state 8: level complete text screen, advance wLevel and go to StartLevel
+Func_01_4319	EndingTextState	Game state 9: ending text screen and transition to state 2
+Func_01_4342	ShowTimedRasterScreen	Load and show raster image HL with fade and music/button wait
+Func_01_43c3	ResetDisplayForScreen	Set display mode 1, zero scroll registers, and clear shadow OAM
+Func_01_43dc	ResetSpriteDrawList	Clear draw-list buckets, assign OAM tiles $58..$7f, clear used OAM Ys
+Func_01_44c6	ClearOamYsAndDrawList	Clear Y coordinates of first hOamUsed / 4 OAM entries and reset wDrawListNext
+Func_01_455e	BuildMapRowPointers	Fill 128 row pointers into wMapCells with stride hMapWidth * 2
+Func_01_457a	DrawInitialMapScreen	Draw initial 11 visible metatile columns via UpdateMapScroll
+Func_01_45bb	SnapCameraToTarget	Snap camera to target dead-zone window clamped to map bounds
+UnknownNineByteTable	LevelMusicTracks	Nine music track IDs indexed by wLevel and passed to PlayMusic in StartLevel
+w1_DE00	wRoomObjStates	Room extra-spawn base indices and persistent object removal counters
+w1_DF00	wCheckpointObjStates	Checkpoint backup of wRoomObjStates restored on respawn
+w3_D084	wObjPal5Colors	Expanded R,B,G triples for object palette 5 colors 1..3 (3 colors, 9 bytes)
+w3_D08D	wObjPal6Colors	Expanded R,B,G triples for object palette 6 colors 1..3 (3 colors, 9 bytes)
+w3_D096	wObjPal7Colors	Expanded R,B,G triples for object palette 7 colors 1..3 (3 colors, 9 bytes)
+Func_3f_6433	UpdateFadeObject	Advance the palette fade and retire the object at DE when no steps remain.
+Data_3f_6453	PackedHudStripTiles	UnpackToVram stream for 39 tiles beginning at tile $2b.
+Func_3f_6692	DrawHudStrip	Unpack the HUD graphics and copy the following rectangle into both window map banks.
+Data_3f_66ed	PatrolShooterPalette	Three red, blue, green triples for the first sprite layer.
+Data_3f_6702	PatrolBurstFrames	Frame sequence for a burst. Normal difficulty starts at index three.
+Func_3f_670f	UpdatePatrolShooter	Dispatch the object at DE and draw two sprite layers while it has hit points.
+Func_3f_67ff	InitPatrolShooter	Start with six hit points, no cooldown and zero velocity.
+Func_3f_681f	PatrolShooterMove	Follow waypoints and brake for a burst when close, visible and ready.
+Func_3f_688d	CheckPatrolShooterHit	Return carry if neither a bolt nor a close attack hit. Mark a colliding bolt spent.
+Func_3f_68a8	DamagePatrolShooter	Emit a spark, lose one hit point and return to patrol.
+Func_3f_68b5	PatrolShooterCoast	Check for damage and drift until the short animation ends.
+Func_3f_68d7	PatrolShooterBrake	Face the player while slowing down, then start a burst with a forty-tick cooldown.
+Func_3f_6911	PatrolShooterBurst	Fire on even animation positions while visible, then resume patrol.
+Func_3f_692c	PatrolShooterWait	Check hits and resume patrol when the timer expires.
+Func_3f_694c	SpawnEastLowTurret	Place a low turret at the right edge of the cell firing toward positive X.
+Func_3f_6950	SpawnWestLowTurret	Place a low turret at the left edge of the cell firing toward negative X.
+Func_3f_6970	SpawnDualTurret	Place a two-height turret in the cell at hTemp91,hTemp92. C selects the side.
+Func_3f_69c0	UpdateFixedTurret	Run the turret at DE. Hits disable it for 200 ticks. Only visible turrets fire.
+Func_3f_6ac8	SpawnRandomFrameCellObject	Center a type $5d object in the cell and randomize its starting frame.
+Func_3f_6b7f	UpdateListGuard	Dispatch the guard at DE, queue its frame and write back the object fields.
+Func_3f_6da5	WaitForTextScreenStart	Blink two colors until Start, fade out and switch to game state seven.
+wC00A	wRasterColorBank	Bank operand of the raster palette handler, set to the vehicle or normal color tables
+wC2BA	wTextBlinkColors	Pair of packed colors toggled between black and gray plus white while waiting for Start
+Func_02_698b	UpdateRandomTiles	Object DE supplies the VRAM destination. Refresh metatiles every 16 ticks and randomize four tiles each tick.
+Func_02_6b04	UploadRandomTileFrame	Choose one of four 64-byte frames and write one tile per HBlank to hTemp91..hTemp93 (bank, address).
+Func_02_6bac	UpdateTrackingTurret	Load the turret at DE, dispatch its state and save it after queuing the sprite.
+Func_02_6d77	ReadMuzzleOffset	Add the signed X,Y pair at HL to the current object position in hSpawnX/Y. Advance HL twice.
+Func_02_6e06	SpawnRollingHazard	Place type $45 at the center of the cell in hTemp91/92. C minus $30 selects its direction.
+Func_02_6e5f	UpdateRollingHazard	Dispatch the object at DE and derive its rolling frame from bits 2..5 of X.
+Func_02_7073	SpawnScanningTurret	Spawn type $51 at current XY with angle, room flag index and rotation rate from hTemp96, hTemp98 and hTemp97.
+Data_02_70a5	ScanningTurretColors	Three color triples for the scanning turret.
+Func_02_70b6	UpdateScanningTurret	Deflect incoming bolts with a spark, run the state for object DE and queue its sprite.
+Func_02_719a	InitScanningTurret	Flag index $ff starts scanning immediately. Otherwise wait for the room flag.
+Func_02_71b0	ScanForPlayer	Accumulate angular speed and start a burst when facing the player within range.
+Func_02_71e2	FireScanningTurret	Fire paired bolts at countdown values 24 and 21, then resume scanning after underflow.
+Func_02_7261	InitTurretSparks	Set initial turn direction and timers for the inactive turret.
+Func_02_7271	WaitForTurretFlag	Turn randomly and emit sparks until the indexed room counter becomes nonzero.
+Func_03_6987	SpawnBreakablePickup	Spawn a breakable object at current XY. hTemp96 is the mask of allowed drops.
+Func_03_69cd	UpdateBreakablePickup	Check object DE for bolt and melee hits. On destruction sample until a permitted drop is found.
+Func_03_6a87	BreakPickupContainer	Record removal, spawn two pieces of debris and play the smoke effect.
+Func_03_6a93	DropContainerHealth	Spawn health before destroying the container.
+Func_03_6a98	DropContainerForce	Spawn Force before destroying the container.
+Func_03_6a9d	DropContainerAmmo	Spawn ammo before destroying the container.
+Func_03_6aa2	SpawnContainerDebris	Use the custom spark entry with variant 1, random B from 0 to 3 and the container height.
+Func_03_6c38	UpdateOrbitObject	Animate object DE, absorbing bolts. Subtract the old ellipse offset and add the new one on phase changes.
+Func_03_6e27	UpdateAmbientSound	Play the sound at DE with distance attenuation when in range, then delay 32 to 63 ticks.
+Func_03_6e82	SpawnSinkingPlatform	Spawn a raised platform at cell hTemp91/92 with zero animation progress.
+Func_03_6ea0	UpdateSinkingPlatform	Sink one step per four ticks under the player in the lower half of this cell. Rise twice as fast when released.
+Func_03_6f86	DrawStaticSprite	Queue frame zero at ground height for the object in DE.
+wRoomLayoutOrMenuHandler	wCellTypes	Collision type of each map cell number
+Asset_04_4000	PushoutVectors	Table read by LookupPushoutVector
+Asset_05_4000	BgTilePool	Start of the background tile pool in banks 05 to 0b
+Func_3d_4000	MultiplyAByC	Return HL = A * C. Changes A, BC.
+Func_3d_4002	MultiplyAByBc	Return the low 16 bits of HL = A * BC. Changes A, BC.
+Func_3d_40aa	DivideHlByBcKeepDe	DivideHlByBc with DE preserved.
+Func_3d_40b0	DivideHlByBc	Divide HL by BC. Returns the quotient in HL and the remainder in BC.
+Func_3d_418d	SoundCompareHlBc	Set the flags as for HL - BC: carry if HL < BC, zero if equal. Changes A.
+Func_3d_4198	SoundCompareHlDe	Set the flags as for HL - DE: carry if HL < DE, zero if equal. Changes A.
+Func_3d_41a3	SoundRandom	Step the driver's 8-bit random number generator (shift left, xor $e9) and return it in A.
+Func_3d_41af	SoundRandomBelowB	Return in A a pseudo-random number below B.
+Func_3d_41b9	SoundRandomBelowHl	Return in HL a pseudo-random number bounded by HL. Changes A.
+Func_3d_41e8	StopAllChannels	Stop the music and any sample, free the four channels and start their release.
+Func_3d_4212	DisableAudioDriver	Mark the driver uninitialized, stop everything and switch the sound hardware off.
+Func_3d_4320	SetMusicMasterVolume	Set the music volume to A (0 to 15). Returns the previous one in A.
+Func_3d_4356	UpdateAudioDriver	Run the sound driver for one frame: sample stream, instrument scripts, pitch effects, envelopes,
+Func_3d_43e0	UpdatePulseSweep	Move the pulse width of the wave channel between its limits and rebuild wave RAM when it or the volume changed.
+Func_3d_449d	ResetSoundRegisters	Set the sound registers to silence, clear wave RAM and set both master volumes to 7.
+Func_3d_44ef	InitAudioDriver	Clear the driver's WRAM, reset the hardware and mark the driver ready.
+Func_3d_4524	RefreshLengthCounters	Rewrite the length register of a tone or wave channel about once a second while its pitch keeps changing.
+Data_3d_455a	LengthRegisters	Low bytes of the length registers of channels 1 to 3.
+Func_3d_455d	ScriptEnd	Instrument script opcodes $00 and $23: free the channel and end the script. Opcode handlers get BC = operands.
+Func_3d_457c	ScriptWait	Opcode $04, which ends the script for this frame. Operands: end on release, random, frames (2 bytes, high first).
+Func_3d_461a	ScriptJump	Opcode $06. Operands: offset from InstrumentDirectory, high byte first.
+Func_3d_4652	ScriptSetVolume	Opcode $09. Operand: volume 0 to 15, scaled by the master volume of music or effects.
+Func_3d_4690	SetChannelPanning	Pan channel wScriptChannel: A = 0 one side, 1 both, 2 other side. Keeps AF.
+Func_3d_469a	ScriptSetPanning	Opcode $0a. Operand: 0, 1 or 2, which picks the bits from PanBits. Sets rAUDTERM if the channel sounds.
+Data_3d_46da	PanKeepMasks	Per channel: the rAUDTERM bits of the other channels.
+Func_3d_46ea	ScriptNoteOn	Opcode $0c. Operand: duty 0 to 3 for the pulse channels ($ff derives it from the volume) or the wave sample.
+Func_3d_4710	ScriptNoteOff	Opcode $0d: silence the channel.
+Func_3d_4889	ScriptVibrato	Opcode $01. Operands: step (2), period in frames.
+Func_3d_48dd	ReleaseChannel	Release channel wScriptChannel: run its release script if it has one and move the envelope to its release phase.
+Data_3d_49a9	EnvelopeRegisters	Low bytes of the volume registers of channels 1 to 4. The wave channel has none.
+Func_3d_49ad	ScriptStartPulseSweep	Opcode $1d. Operands: lower width, upper width, step (2 bytes, high first). Plays a pulse wave on channel 3.
+Func_3d_49e8	ClearPulseWaveTail	Clear the last seven bytes of wave RAM and switch channel 3 on.
+Func_3d_4b04	ScriptJumpIfNoteAtLeast	Opcode $15. Operands: note, offset (2). Jumps like $06 if the current note is that high or higher.
+Func_3d_4d43	ScriptFadeIn	Opcode $27. Operand: rate (2 bytes, high first). Starts at volume 0 and holds at full volume.
+Data_3d_4da6	ScriptOpcodes	Handlers of the instrument script opcodes, indexed by opcode.
+Func_3d_4dfa	StartInstrument	Claim a channel for an instrument. A = instrument, C = channel (bit 7: only claim it), B = priority, D = keep pitch.
+Data_3d_4eda	PanBothMasks	Per channel: both rAUDTERM bits.
+Func_3d_4ede	ClaimChannel	Take channel C (bit 7 ignored) for priority B and point its script at HL with D. Returns Z if a higher priority holds it.
+Func_3d_4f1a	PlayNote	Start a music note: A = instrument, C = channel, D = note, E = volume.
+Func_3d_4f44	StartSoundEffect	Start sound effect A with volume B ($ff for the effect's own) and panning C ($ff to leave it).
+Func_3d_4fd8	FindEffectChannel	Find the channel playing handle B. Returns NZ with wScriptChannel set, else Z.
+Func_3d_4ff1	ReleaseEffect	Release the sound effect with handle A, if it still plays.
+Func_3d_4ff8	SetEffectPitch	Set the pitch of the effect with handle A to DE.
+Func_3d_5006	RunChannelScripts	Run the instrument script of each channel that has one.
+Func_3d_5032	RunScript	Run opcodes from HL until a wait (opcode $04) or until a handler zeroes wScriptCursor.
+Func_3d_505b	CallScriptHandler	Jump to the opcode handler in HL.
+Func_3d_505c	SilenceChannel	Turn channel C off: remove it from rAUDTERM and set its volume to 0. Falls into SetChannelVolume.
+Func_3d_5070	SetChannelVolume	Write volume A of channel C and retrigger it. B bit 0 clear keeps the envelope bits of the register.
+Data_3d_50da	VolumeRegisters	Low bytes of the volume registers of channels 1 to 4.
+Data_3d_50de	TriggerRegisters	Low bytes of the trigger registers of channels 1 to 4.
+Data_3d_50e2	WaveOutputLevels	rAUD3LEVEL values for silent, quarter, half and full.
+Func_3d_50e6	TriggerChannel	Start the note on channel C. A = duty 0 to 3 (pulse channels) or wave sample, $ff keeps the wave.
+Data_3d_5151	DutyRegisters	Low bytes of the duty registers of the two pulse channels.
+Data_3d_5153	RestartRegisters	Low bytes of the trigger registers of channels 1 to 3.
+Data_3d_5156	ChannelMuteMasks	Per channel: rAUDTERM without that channel.
+Func_3d_515a	GetWaveSample	Look up wave sample A. Returns HL = address, BC = blocks, E = flags, A = bank.
+Func_3d_5184	SetChannelPitch	Write pitch HL (H = note, wrapped into 0 to 83, L = fraction) to tone channel C.
+Data_3d_51d3	FrequencyRegisters	Low bytes of the frequency registers of channels 1 to 3, then two unused bytes.
+Data_3d_51d8	NotePeriods	Frequency register value of each note. Note 0 is in the middle of the range: notes $24 and up are the low octaves.
+Data_3d_5282	NotePeriodSteps	Per note the period difference to the next one, for fractional pitches.
+Func_3d_536d	StartVibrato	Start a triangle vibrato on tone channel C: DE = step per frame, B = period in frames.
+Func_3d_539c	StartSawtooth	Start a sawtooth pitch effect on channel E (bit 7 of A: the second one): BC = step, DE = limit.
+Func_3d_53de	UpdatePitchEffects	Advance slides, vibratos and sawtooth effects of the three tone channels.
+Func_3d_54b6	StepSawtooth	Add the step to sawtooth BC, wrap it at its limit and return the value in DE.
+Func_3d_551e	UpdateEnvelopes	Advance the envelopes of the four channels.
+Func_3d_5632	ScaleVolume	Return in A about A * E / 15, both 0 to 15, from VolumeProducts.
+Func_3d_56cb	UpdateStreamedSample	Load the next block of a sample that is streamed once per frame, and stop the channel after the last one.
+Func_3d_5702	StartMusic	Start track A from TrackDirectory. Out of range numbers are ignored.
+Func_3d_577f	SetTrackTempo	Set wTrackTempo from the track's beats per minute: ticks per frame = BPM * 102 / 60.
+Func_3d_5798	PauseMusicTrack	Pause a playing track and release its channels.
+Func_3d_57a0	StopMusicTrack	Stop the sequencer and release the channels that no sound effect holds.
+Func_3d_57b5	ReleaseMusicChannel	Stop the script of channel A, release it and silence it. Keeps AF and HL.
+Func_3d_57cf	ResumeMusicTrack	Continue a paused track. Returns A = 1 if there was one, else 0.
+Func_3d_57e0	SaveMusicPlayback	Copy the playback state to HL. C must be 82.
+Func_3d_57fc	UpdateSequencer	Advance the music by one frame: release held notes, read due pattern events, then follow the order lists.
+Data_3d_58a7	LaneBits	Per lane: its pattern bit in wLaneActive.
+Data_3d_58ab	NoteGateBits	Per lane: its held note bit in wLaneActive.
+Func_3d_58af	UpdateNoteGates	Count down held notes by BC ticks and release the channel of each that ends, unless an effect took it.
+Func_3d_5921	UpdatePatterns	Count down each lane's event timer by BC ticks and play the events that are due.
+Func_3d_596a	StartPattern	Start pattern C on lane A and play its events that have no delay.
+Func_3d_599d	UpdateLane	If lane A's next event is due, play it. Returns Z if it did, so that the caller reads the next delay.
+Data_3d_5a75	LaneChannelMasks	Per lane: the bits of wLaneChannels that belong to the other lanes.
+Data_3d_5a7b	EffectDirectoryOffset	Offset of EffectDirectory from AudioHeader.
+Data_3d_5a7d	EffectCount	Number of sound effects.
+Data_3d_5a7e	WaveSampleTableOffset	Offset of the wave sample records. The table is empty: it shares the address of TrackDirectory.
+Data_3d_5a85	TrackDirectoryOffset	Offset of TrackDirectory from AudioHeader.
+Data_3d_5a87	TrackCount	Number of music tracks.
+Data_3d_5a88	InstrumentDirectory	Per instrument, the offset of its script from here.
+Func_00_3b5a	ReadTrackTempo	Return in HL the beats per minute from the sequence header of the playing track. Header words are big-endian.
+Func_00_3b75	SetUpTrackLanes	Read the track's four first instruments and instrument map address, then the order list of each of the four lanes.
+Func_00_3c4a	AdvanceLaneOrder	Move lane A to its next order record and add that record's wait.
+Func_00_3c88	JumpLaneOrder	Follow the jump record of lane A: signed by 16-bit wrap, relative to the start of its list.
+Func_00_3ce4	SetLanePattern	Point lane A at pattern C.
+Func_00_3d1e	ReadPatternEvent	Read the event of lane A. Returns D = note (bit 7: none), E = level, A = instrument with bit 7 set or 0,
+Func_00_3d8d	AddEventDelay	Add the 12-bit delay of lane A's next event to its timer.
+Func_00_3dc0	MapTrackInstrument	Translate song instrument A into a driver instrument with the track's map.
+w7_D000	wMusicStateBuffer	Buffer for SaveMusicState: 82 bytes of playback state, wMusicFlags onwards
+w7_DF00	wAudioBank	ROM bank of the audio driver, restored after reading music or sample data
+w7_DF01	wAudioBankShadow	Low byte of the HRAM address that shadows the ROM bank, used by SoundSetRomBank
+w7_DF02	wAudioReady	$f5 while the audio driver is initialized
+w7_DF03	wAudioRandom	State of the audio driver's random number generator
+w7_DF04	wAudioOptions	Init flags: bit 0 refresh length counters, $81 handle CGB double speed
+w7_DF07	wLengthRefreshTimers	Frames until the next length counter rewrite, channels 0 to 2
+w7_DF09	wChannelFlags	Per channel: bit 0 vibrato, 1 sound effect, 2 pitch slide, 3 and 4 sawtooth, 5 new pitch, 6 pitch written, 7 sounding
+w7_DF0D	wEnvelopeFlags	Per channel: bit 0 attack, 1 decay, 2 sustain, 3 release, 4 hold after attack, 5 new volume, 7 released
+w7_DF11	wChannelPanning	Left and right output bits of all channels as written to rAUDTERM
+w7_DF12	wChannelPeriodHigh	Per channel: last value for the frequency high register
+w7_DF15	wChannelPitch	Per tone channel, 2 bytes: fraction, then note
+w7_DF1D	wChannelPitchEffect	Per tone channel, 2 bytes: pitch change of this frame from vibrato and sawtooth
+w7_DF23	wChannelPitchOffset	Per tone channel, 2 bytes: offset added to wChannelPitch
+w7_DF29	wChannelLastPitch	Per tone channel, 2 bytes: pitch of the previous note, for slides
+w7_DF2F	wChannelOutputVolume	Per channel: volume last written to the hardware, byte 2 is the wave channel
+w7_DF34	wPitchEffectSteps	Six words: slide or vibrato step per tone channel, then the second sawtooth
+w7_DF3A	wPitchEffectTimers	Per tone channel, 2 bytes: frames left of a slide, or of a vibrato half period
+w7_DF40	wPitchEffectLimits	Six words: vibrato half period or sawtooth limit
+w7_DF46	wPitchEffectValues	Per tone channel, 2 bytes: vibrato offset or slide target
+w7_DF4C	wSawtoothValues	Six words: accumulators of the sawtooth pitch effects
+w7_DF58	wEnvelopePointers	Per channel, 2 bytes: next field of the envelope record
+w7_DF60	wEnvelopeLevels	Per channel, 2 bytes: envelope level in 8.8, high byte is the volume
+w7_DF68	wEnvelopeRates	Per channel, 2 bytes: signed change of the envelope level per frame
+w7_DF70	wEnvelopeVolumes	Per channel: envelope volume 0 to 15
+w7_DF74	wSampleMode	Wave channel: bit 0 pulse sweep, bit 4 one-shot stream, bit 6 timer stream, bit 7 frame stream
+w7_DF75	wSampleBank	ROM bank of the wave sample, also the current pulse width during a sweep
+w7_DF76	wSamplePointer	Wave sample read address, also the signed pulse width step during a sweep
+w7_DF78	wSampleBlocks	16-byte blocks left in the sample, also the lower pulse width limit
+w7_DF7A	wPulseWidthMax	Upper limit of the pulse width sweep
+w7_DF7B	wPulseWidth	Pulse width of the sweep in 8.8
+w7_DF7D	wWaveFill	Wave RAM fill byte the pulse was built with, also a sample's silent repeat count
+w7_DF7E	wScriptPointers	Per channel, 2 bytes: next instrument script byte, 0 if none
+w7_DF86	wReleaseScripts	Per channel, 2 bytes: script to run on release, 0 if none
+w7_DF8E	wScriptLoopCounters	Per channel: passes done by the script's loop opcode
+w7_DF92	wScriptWaits	Per channel, 2 bytes: frames left of the script's wait opcode
+w7_DF9A	wScriptCursor	Script read pointer while a channel's script runs
+w7_DF9C	wScriptChannel	Channel 0 to 3 that the driver is working on
+w7_DF9D	wChannelPriorities	Per channel: priority of the sound that holds it
+w7_DFA1	wEffectHandles	Per channel: handle of the sound effect on it, 0 if none
+w7_DFA5	wLastEffectHandle	Handle given to the latest sound effect
+w7_DFA6	wMusicFlags	Bits 0-3 lane has an order list, 4 paused, 5 and 6 channel alternation, 7 playing. Start of the saved music state
+w7_DFA7	wTrackAddress	Address of the playing track's sequence header
+w7_DFA9	wTrackBank	ROM bank of the playing track
+w7_DFAA	wTrackTempo	Sequencer ticks per frame in 8.8, made from the track's beats per minute
+w7_DFAC	wLaneChannels	Two bits per sequencer lane: the channel its last note got
+w7_DFAD	wLaneInstruments	Per lane: instrument number
+w7_DFB1	wTrackInstrumentMap	Address of the track's table from song instrument to driver instrument
+w7_DFB3	wLaneOrderPointers	Per lane, 2 bytes: current record of the order list
+w7_DFBB	wLanePatterns	Per lane: pattern number of the next order record, $fe jump, $ff stop
+w7_DFBF	wLaneOrderTimers	Per lane, 3 bytes: time until the next order record, fraction first
+w7_DFCB	wLanePatternPointers	Per lane, 2 bytes: read pointer into the pattern
+w7_DFD3	wLaneActive	Bits 0-3 lane is reading a pattern, bits 4-7 its note is held
+w7_DFD4	wLaneEventTimers	Per lane, 3 bytes: time until the next pattern event, fraction first
+w7_DFE0	wPreviousNotes	Per lane: note before the current one
+w7_DFE4	wCurrentNotes	Per lane: note of the latest pattern event
+w7_DFE8	wNoteGateTimers	Per lane, 3 bytes: time until the note is released, fraction first
+w7_DFF4	wChannelVolumes	Per channel: volume of the note or effect, 0 to 15
+w7_DFF8	wMasterVolumes	Low nibble music volume, high nibble sound effect volume
+w7_DFF9	wSoundTemp	Six bytes of scratch space: lane index, multiply and divide operands
+CallBank02_5bf1	FarPushObjOutOfBoxX	Maps bank 02, calls PushObjOutOfBoxX and restores the previous bank.
+CallBank02_5c6d	FarPushObjOutOfBoxY	Maps bank 02, calls PushObjOutOfBoxY and restores the previous bank.
+SpawnMapAnim4d9c	SpawnMapAnimLoop3	Loads MapAnimScriptLoop3 in BC before spawning a map animation.
+SpawnMapAnim4dd6	SpawnMapAnimWaitLoopSfx	Loads MapAnimScriptWaitLoopSfx in BC before spawning a map animation.
+SpawnMapAnim4dd0	SpawnMapAnimLoop4	Loads MapAnimScriptLoop4 in BC before spawning a map animation.
+SpawnMapAnim4dc5	SpawnMapAnimLoop6	Loads MapAnimScriptLoop6 in BC before spawning a map animation.
+SpawnMapAnim4dcd	SpawnMapAnimBlink	Loads MapAnimScriptBlink in BC before spawning a map animation.
+SpawnMapAnim4da8	SpawnMapAnimLoop4Sfx	Loads MapAnimScriptLoop4Sfx in BC before spawning a map animation.
+SpawnMapAnim4da1	SpawnMapAnimLoop3Sfx	Loads MapAnimScriptLoop3Sfx in BC before spawning a map animation.
+wC05B	wRasterScanlineCompare	Compare LY with the secondary palette line in the copied raster STAT handler, overlapping the palette shadow.
+w3_D09F	wHudPaletteComponents	Sixteen HUD colors expanded by InitHudWindow to three bytes each in WRAM bank 3.
+wX_D000	wBankedRamStart	ClearWramBanks starts at the same address in each switchable WRAM bank, 1 to 7.
+Func_3f_6215	ClearObjectSlots	Clears 54 slots of 32 bytes from wObjects before falling through.
+Func_3f_623e	RebuildObjectLists	Uses slot byte 2 to append each object offset to the free or active lists.
+UnusedIntroPicturePointers	MainMenuPicture	Main menu background raster picture descriptor referenced by MainMenuBgHeader (01:7bfc)
+Asset_3e_4000	MusicTrackBank	Nine tracks of TrackDirectory
+Data_3f_4000	MusicCredits	First of seven music tracks at 3f:4000, track 0 of TrackDirectory, started by EndingTextState
+ItalianText	TextIt_PasswordPrompt	first of the Italian scripts, named by the $ff records of bank 3c
+TextScripts	TextEs_MainMenu	first of the Spanish scripts at 3d:6719, target of the main menu record
+AllocMapState	AllocSpritePalette	code: copies three colors (red, blue, green) to the next free sprite palette in WRAM bank 3 and hands out the OAM attribute, nothing persistent
+wMapStateNextId	wNextSpritePalette	OAM attribute for the next allocated sprite palette, starting at 9: tile bank 1 and palette 1
+wMapStateOffset	wNextSpritePaletteOffset	Low byte of the next free palette in the color buffer at $d000 of WRAM bank 3, starting at $60
+wBattleDroidAttr	wBattleDroidPalette	OAM attribute with the palette of battle droids, droids on a STAP and the boss meter
+wShooterBaseAttrId	wDroidekaPalette	OAM attribute with the palette of droidekas
+wShooterOverlayAttrId	wDroidekaShieldPalette	OAM attribute with the palette of the droideka shield
+wMeleeEnemyAttr	wMeleeEnemyPalette	OAM attribute with the palette of melee enemies
+wDuelistPaletteId	wDuelistPalette	OAM attribute with the palette of duelists
+wSharedType2AAnd51Palette	wTurretPalette	OAM attribute with the palette of tracking and scanning turrets
+wType12BasePalette	wStapPalette	OAM attribute with the palette of the STAP, drawn below its battle droid
+wType45Palette	wRollingHazardPalette	OAM attribute with the palette of rolling hazards
+wSharedType63And87Palette	wCivilianPalette	OAM attribute with the palette of civilians, also used by the static sprite
+wHoverTargetPalette	wCratePalette	OAM attribute with the palette of crates
+wExplosiveObjectPalette	wMinePalette	OAM attribute with the palette of mines, also used by orbiting objects
+wType63ActivationCount	wCiviliansFreed	Number of civilians freed in this level. From six on it is copied to room counter zero
+wType63RemovalCount	wCiviliansKilled	Number of civilians killed in this level. The third ends the level with the civilians killed text
+wDeflectDist	wBlasterAimDist	Distance of the closest object the next blaster bolt can aim at
+wDeflectObj	wBlasterAimObj	Low byte of the object the next blaster bolt aims at
+wDeflectObjHi	wBlasterAimObjHi	High byte of the object the next blaster bolt aims at
+wRoomTransitionCells	wArenaCells	Four X,Y cell pairs, the top left corners of the arenas where the camera locks. X is $ff if unused or done
+wSlopeNudgeY	wSlopeSlideVelX	Low byte of the X velocity added by a slope that blocks Y movement
+wSlopeNudgeYHi	wSlopeSlideVelXHi	High byte of the X velocity added by a slope that blocks Y movement
+wSlopeNudgeX	wSlopeSlideVelY	Low byte of the Y velocity added by a slope that blocks X movement
+wSlopeNudgeXHi	wSlopeSlideVelYHi	High byte of the Y velocity added by a slope that blocks X movement
+hShooterOverlayFrame	hDroidekaShieldFrame	Step in DroidekaShieldFrames, 0 without a shield
+DeflectAngleToleranceTable	BlasterAimTolerance	only UpdatePlayerTarget reads it, for the two blaster bolt spawners. No deflection code uses it
+RegisterMapTransitionCell	RegisterArenaCell	CheckPlayerGroundTiles uses these cells for the view bounds and camera mode $0a, which locks until no enemy is on screen
+PlayerShortSequenceFrames	PlayerHurtFrames	code: player state handler, see PlayerStates. Read by the hurt states $1a and $1e
+PlayerDamageFrames	PlayerDeathFrames	code: player state handler, see PlayerStates. Only read by the death states $2c and $2e
+PlayerQuickActionFrames	PlayerShootFrames	code: player state handler, see PlayerStates. State 8 is PlayerStateShootBlaster
+PlayerTargetActionFrames	PlayerForcePushFrames	code: player state handler, see PlayerStates. State $10 is PlayerStateForcePush
+StartTargetAction	StartForcePush	code: player state handler, see PlayerStates. State $10 is PlayerStateForcePush
+DrawPlayerOverlay	DrawPlayerSaber	drawn only with wPlayerWeapon 1, the lightsaber, from wSaberAnimPtr
+ResetPlayerViewBounds	ResetCameraFollowBounds	writes wCameraFollow*, not wView*
+PlayerLongSequenceFrames	PlayerDrownFrames	state $36 runs in water of level 3 room 2: health falls until the player drowns or reaches ground
+PlayerFollowUpFrames	PlayerClimbOutFrames	state $36 runs in water of level 3 room 2: health falls until the player drowns or reaches ground
+QueuePlayerDrainSequence	QueuePlayerDrown	state $36 runs in water of level 3 room 2: health falls until the player drowns or reaches ground
+StartPlayerDrainSequence	StartPlayerDrown	state $36 runs in water of level 3 room 2: health falls until the player drowns or reaches ground
+UpdatePlayerDrainSequence	UpdatePlayerDrown	state $36 runs in water of level 3 room 2: health falls until the player drowns or reaches ground
+UpdatePlayerDrainRecovery	UpdatePlayerClimbOut	state $36 runs in water of level 3 room 2: health falls until the player drowns or reaches ground
+PlayerDrainSprites	PlayerSinkSprites	used by drowning and by the fall through a collapsed floor
+PlayerDrainAnim	PlayerSinkAnim	used by drowning and by the fall through a collapsed floor
+StartPlayerLongFailure	StartPlayerFloorFall	state $40 is set only by UpdateCollapsingFloor and ends in FallDeathState
+UpdatePlayerLongFailure	UpdatePlayerFloorFall	state $40 is set only by UpdateCollapsingFloor and ends in FallDeathState
+PlayerStateEndFrames	PlayerFloorFallFrames	state $40 is set only by UpdateCollapsingFloor and ends in FallDeathState
+ConsumePlayerAttempt	LosePlayerLife	decrements wPlayerLives
+SelectPlayerRideFrame	SelectVehicleFrame	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+StartPlayerWaypointRide	StartVehicleRoute	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+UpdatePlayerWaypointRide	UpdateVehicleRoute	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+ApplyRidePlayerDamage	ApplyVehicleDamage	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+PlayerRideMuzzleOffsets	VehicleMuzzleOffsets	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+FirePlayerRideBolts	FireVehicleBolts	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+SpawnPlayerRideBolt	SpawnVehicleBolt	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+StartPlayerRideExplosion	StartVehicleExplosion	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+UpdatePlayerRideExplosion	UpdateVehicleExplosion	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+MaintainRideInvulnerability	MaintainVehicleInvulnerability	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+PlayerRideSprites	VehicleSprites	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+PlayerRideVehicle	VehicleAnim	only the vehicle of level 4 uses it. Same thing as PlayerStateVehicle and wVehicleSfxHandle
+SpawnShooterAtCurrentPosition	SpawnDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterBaseAttrByLevel	DroidekaPalette	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterOverlayAttrByLevel	DroidekaShieldPalette	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShootingObjectStates	DroidekaStates	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterMoveFrames	DroidekaRollFrames	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterDeployFrames	DroidekaDeployFrames	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterRetractFrames	DroidekaRetractFrames	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterFireFrames	DroidekaFireFrames	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterHitFrames	DroidekaHitFrames	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterUnusedFrames	DroidekaUnusedFrames	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterOverlayFrames	DroidekaShieldFrames	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+UpdateShootingObject	UpdateDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+InitShootingObject	InitDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+MoveShootingObject	RollDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+DeployShootingObject	DeployDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+AimDeployedShooter	AimDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+CompareShooterAim	CompareDroidekaAim	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+PrepareShooterFire	PrepareDroidekaFire	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+FireShooterBolts	FireDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+TickShooterFireDelay	TickDroidekaDelay	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+CheckShooterContact	CheckDroidekaShield	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+StartShooterContactDamage	RepelPlayerFromDroid	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+CheckDeployedShooterHit	CheckDroidekaHit	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+UpdateShooterHit	UpdateDroidekaHit	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+StartShooterHit	HitDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+RemoveDestroyedShooter	ExplodeDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+RetractShootingObject	RetractDroideka	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterFirstMuzzleOffsets	DroidekaFirstMuzzles	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterSecondMuzzleOffsets	DroidekaSecondMuzzles	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+ShooterIdleSprites	DroidekaRollSprites	rolls, unfolds, fires twin guns and flickers a shield (code, and seen in level 1 room 1). The sprite lists and the intro pictures already call it droideka
+SpawnParameterizedMetatile	SpawnTileScrollerRight	type $30 is UpdateTileScroller. TileScrollerStates scrolls right, left, up and down in states 0, 2, 4 and 6
+SpawnParameterizedMetatileState2	SpawnTileScrollerLeft	type $30 is UpdateTileScroller. TileScrollerStates scrolls right, left, up and down in states 0, 2, 4 and 6
+SpawnParameterizedMetatileState4	SpawnTileScrollerUp	type $30 is UpdateTileScroller. TileScrollerStates scrolls right, left, up and down in states 0, 2, 4 and 6
+SpawnParameterizedMetatileState6	SpawnTileScrollerDown	type $30 is UpdateTileScroller. TileScrollerStates scrolls right, left, up and down in states 0, 2, 4 and 6
+MetatileObjectInitialMasks	TileScrollerFrameMasks	type $30 is UpdateTileScroller. TileScrollerStates scrolls right, left, up and down in states 0, 2, 4 and 6
+MetatileObjectUnusedMasks	TileScrollerUnusedMasks	type $30 is UpdateTileScroller. TileScrollerStates scrolls right, left, up and down in states 0, 2, 4 and 6
+DuelistMapColors	DuelistPalette	three colors for AllocMapState. Every other such table is called Palette
+TrackingTurretColors	TrackingTurretPalette	three colors for AllocMapState. Every other such table is called Palette
+RollingHazardColors	RollingHazardPalette	three colors for AllocMapState. Every other such table is called Palette
+ScanningTurretColors	ScanningTurretPalette	three colors for AllocMapState. Every other such table is called Palette
+FallingHazardColors	FallingHazardPalette	three colors for AllocMapState. Every other such table is called Palette
+BossMeterColors	BossMeterPalette	three colors for AllocMapState. Every other such table is called Palette
+BossSpriteColors	BossPalette	three colors for AllocMapState. Every other such table is called Palette
+StaticSpriteColors	StaticSpritePalette	three colors for AllocMapState. Every other such table is called Palette
+HoverEnemyPal	HoverEnemyPalette	three colors for AllocMapState. Every other such table is called Palette
+PickupPal	PickupUnusedPalette	three colors for AllocMapState. Every other such table is called Palette
+AnimSeq9	HoverEnemyFrames	only the HoverEnemy states read it
+AnimSeq16Pickup	PickupFrames	only the pickups read it
+SpawnToggleBarrier	SpawnSwitch	UpdatePlayer toggles its room counter when A is pressed beside it. A wall panel (seen in level 1 rooms 0 and 1)
+ToggleBarrierStates	SwitchStates	UpdatePlayer toggles its room counter when A is pressed beside it. A wall panel (seen in level 1 rooms 0 and 1)
+UpdateToggleBarrier	UpdateSwitch	UpdatePlayer toggles its room counter when A is pressed beside it. A wall panel (seen in level 1 rooms 0 and 1)
+ToggleBarrierOpen	SwitchOn	UpdatePlayer toggles its room counter when A is pressed beside it. A wall panel (seen in level 1 rooms 0 and 1)
+ToggleBarrierClosed	SwitchOff	UpdatePlayer toggles its room counter when A is pressed beside it. A wall panel (seen in level 1 rooms 0 and 1)
+DrawBobbingBarrierMarker	DrawBobbingSwitchMarker	UpdatePlayer toggles its room counter when A is pressed beside it. A wall panel (seen in level 1 rooms 0 and 1)
+SpawnThresholdBarrier	SpawnSequenceSwitch	UpdatePlayer wants three of them pressed in the order of their index. Wall panels beside the throne room door (seen in level 8 room 9)
+ThresholdBarrierStates	SequenceSwitchStates	UpdatePlayer wants three of them pressed in the order of their index. Wall panels beside the throne room door (seen in level 8 room 9)
+UpdateThresholdBarrier	UpdateSequenceSwitch	UpdatePlayer wants three of them pressed in the order of their index. Wall panels beside the throne room door (seen in level 8 room 9)
+SpawnHoverTarget	SpawnCrate	type $42 stands still and is a crate (seen in level 5 room 3)
+HoverTargetMapState	CratePalette	type $42 stands still and is a crate (seen in level 5 room 3)
+UpdateHoverTarget	UpdateCrate	type $42 stands still and is a crate (seen in level 5 room 3)
+UpdateHoverTargetDefeat	UpdateCrateDestruction	type $42 stands still and is a crate (seen in level 5 room 3)
+SpawnExplosiveObject	SpawnMine	spiked ball in the path of the vehicle, blows it up on contact (seen in level 4 room 1)
+UpdateExplosiveObject	UpdateMine	spiked ball in the path of the vehicle, blows it up on contact (seen in level 4 room 1)
+ExplosiveObjectColors	MinePalette	spiked ball in the path of the vehicle, blows it up on contact (seen in level 4 room 1)
+WhiteFadeColors	PlayerRasterColors	the raster handler reads 03:7000 outside the vehicle level (wStatHandler + 10 is $03 on foot. StartPlayerWaypointRide sets it to $3f, measured in Mesen)
+SpawnPatrolShooter	SpawnStapDroid	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolOverlayPalette	StapRiderPalette	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolShooterPalette	StapPalette	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolShooterStates	StapDroidStates	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolBurstFrames	StapDroidBurstFrames	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolCoastFrames	StapDroidCoastFrames	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolSpareFrames	StapDroidSpareFrames	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+UpdatePatrolShooter	UpdateStapDroid	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+InitPatrolShooter	InitStapDroid	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolShooterMove	StapDroidPatrol	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+CheckPatrolShooterHit	CheckStapDroidHit	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+DamagePatrolShooter	DamageStapDroid	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolShooterCoast	StapDroidCoast	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolShooterBrake	StapDroidBrake	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolShooterBurst	StapDroidBurst	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolShooterWait	StapDroidWait	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+PatrolMuzzleOffsets	StapDroidMuzzleOffsets	a battle droid on a one-man flyer (seen in level 3 room 2). guess: the name STAP comes from its looks
+SpawnRandomFrameCellObject	SpawnLiftedObject	type $5d is entry 31 of the update table, UpdateLiftedObject
+RandomFrameCellPalette	LiftedObjectPalette	type $5d is entry 31 of the update table, UpdateLiftedObject
+SpawnListGuard	SpawnCivilian	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+ListGuardPalette	CivilianPalette	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+ListGuardStates	CivilianStates	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+GuardWalkFrames	CivilianWalkFrames	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+GuardIdleFrames	CivilianIdleFrames	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+GuardHitFrames	CivilianHitFrames	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+GuardDeathFrames	CivilianDeathFrames	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+UpdateListGuard	UpdateCivilian	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+InitListGuard	InitCivilian	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+ListGuardWait	CivilianWait	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+ListGuardMove	CivilianWalk	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+CheckListGuardHit	CheckCivilianHit	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+DamageListGuard	DamageCivilian	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+ListGuardRecoil	CivilianRecoil	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+BeginListGuardDeath	BeginCivilianDeath	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+ListGuardDeath	CivilianDeath	three deaths start LifeLostTextState, which shows CiviliansKilledEnScript. Blue robed people (seen in level 7 room 1)
+PatrolShooterBaseDir0	StapDir0	sprite frames of the object renamed above
+PatrolShooterBaseDir1	StapDir1	sprite frames of the object renamed above
+PatrolShooterBaseDir2	StapDir2	sprite frames of the object renamed above
+PatrolShooterBaseDir3	StapDir3	sprite frames of the object renamed above
+PatrolShooterBaseDir4	StapDir4	sprite frames of the object renamed above
+PatrolShooterBaseDir5	StapDir5	sprite frames of the object renamed above
+PatrolShooterBaseDir6	StapDir6	sprite frames of the object renamed above
+PatrolShooterBaseDir7	StapDir7	sprite frames of the object renamed above
+PatrolShooterRiderDir0	StapRiderDir0	sprite frames of the object renamed above
+PatrolShooterRiderDir1	StapRiderDir1	sprite frames of the object renamed above
+PatrolShooterRiderDir2	StapRiderDir2	sprite frames of the object renamed above
+PatrolShooterRiderDir3	StapRiderDir3	sprite frames of the object renamed above
+PatrolShooterRiderDir4	StapRiderDir4	sprite frames of the object renamed above
+PatrolShooterRiderDir5	StapRiderDir5	sprite frames of the object renamed above
+PatrolShooterRiderDir6	StapRiderDir6	sprite frames of the object renamed above
+PatrolShooterRiderDir7	StapRiderDir7	sprite frames of the object renamed above
+ListGuardWalkDir0	CivilianWalkDir0	sprite frames of the object renamed above
+ListGuardWalkDir1	CivilianWalkDir1	sprite frames of the object renamed above
+ListGuardWalkDir2	CivilianWalkDir2	sprite frames of the object renamed above
+ListGuardWalkDir3	CivilianWalkDir3	sprite frames of the object renamed above
+ListGuardWalkDir4	CivilianWalkDir4	sprite frames of the object renamed above
+ListGuardWalkDir5	CivilianWalkDir5	sprite frames of the object renamed above
+ListGuardWalkDir6	CivilianWalkDir6	sprite frames of the object renamed above
+ListGuardWalkDir7	CivilianWalkDir7	sprite frames of the object renamed above
+ListGuardIdleDir0	CivilianIdleDir0	sprite frames of the object renamed above
+ListGuardIdleDir1	CivilianIdleDir1	sprite frames of the object renamed above
+ListGuardIdleDir2	CivilianIdleDir2	sprite frames of the object renamed above
+ListGuardIdleDir3	CivilianIdleDir3	sprite frames of the object renamed above
+ListGuardIdleDir4	CivilianIdleDir4	sprite frames of the object renamed above
+ListGuardIdleDir5	CivilianIdleDir5	sprite frames of the object renamed above
+ListGuardIdleDir6	CivilianIdleDir6	sprite frames of the object renamed above
+ListGuardIdleDir7	CivilianIdleDir7	sprite frames of the object renamed above
+ListGuardHitDir0	CivilianHitDir0	sprite frames of the object renamed above
+ListGuardHitDir1	CivilianHitDir1	sprite frames of the object renamed above
+ListGuardHitDir2	CivilianHitDir2	sprite frames of the object renamed above
+ListGuardHitDir3	CivilianHitDir3	sprite frames of the object renamed above
+ListGuardHitDir4	CivilianHitDir4	sprite frames of the object renamed above
+ListGuardHitDir5	CivilianHitDir5	sprite frames of the object renamed above
+ListGuardHitDir6	CivilianHitDir6	sprite frames of the object renamed above
+ListGuardHitDir7	CivilianHitDir7	sprite frames of the object renamed above
+ListGuardFallDir0	CivilianFallDir0	sprite frames of the object renamed above
+ListGuardFallDir1	CivilianFallDir1	sprite frames of the object renamed above
+ListGuardFallDir2	CivilianFallDir2	sprite frames of the object renamed above
+ListGuardFallDir3	CivilianFallDir3	sprite frames of the object renamed above
+ListGuardFallDir4	CivilianFallDir4	sprite frames of the object renamed above
+ListGuardFallDir5	CivilianFallDir5	sprite frames of the object renamed above
+ListGuardFallDir6	CivilianFallDir6	sprite frames of the object renamed above
+ListGuardFallDir7	CivilianFallDir7	sprite frames of the object renamed above
+ShooterRollDir0	DroidekaRollDir0	sprite frames of the object renamed above
+ShooterRollDir1	DroidekaRollDir1	sprite frames of the object renamed above
+ShooterRollDir2	DroidekaRollDir2	sprite frames of the object renamed above
+ShooterRollDir3	DroidekaRollDir3	sprite frames of the object renamed above
+ShooterRollDir4	DroidekaRollDir4	sprite frames of the object renamed above
+ShooterRollDir5	DroidekaRollDir5	sprite frames of the object renamed above
+ShooterRollDir6	DroidekaRollDir6	sprite frames of the object renamed above
+ShooterRollDir7	DroidekaRollDir7	sprite frames of the object renamed above
+ShooterDeployDir0	DroidekaDeployDir0	sprite frames of the object renamed above
+ShooterDeployDir1	DroidekaDeployDir1	sprite frames of the object renamed above
+ShooterDeployDir2	DroidekaDeployDir2	sprite frames of the object renamed above
+ShooterDeployDir3	DroidekaDeployDir3	sprite frames of the object renamed above
+ShooterDeployDir4	DroidekaDeployDir4	sprite frames of the object renamed above
+ShooterDeployDir5	DroidekaDeployDir5	sprite frames of the object renamed above
+ShooterDeployDir6	DroidekaDeployDir6	sprite frames of the object renamed above
+ShooterDeployDir7	DroidekaDeployDir7	sprite frames of the object renamed above
+ShooterFireDir0	DroidekaFireDir0	sprite frames of the object renamed above
+ShooterFireDir1	DroidekaFireDir1	sprite frames of the object renamed above
+ShooterFireDir2	DroidekaFireDir2	sprite frames of the object renamed above
+ShooterFireDir3	DroidekaFireDir3	sprite frames of the object renamed above
+ShooterFireDir4	DroidekaFireDir4	sprite frames of the object renamed above
+ShooterFireDir5	DroidekaFireDir5	sprite frames of the object renamed above
+ShooterFireDir6	DroidekaFireDir6	sprite frames of the object renamed above
+ShooterFireDir7	DroidekaFireDir7	sprite frames of the object renamed above
+ShooterHitDir0	DroidekaHitDir0	sprite frames of the object renamed above
+ShooterHitDir1	DroidekaHitDir1	sprite frames of the object renamed above
+ShooterHitDir2	DroidekaHitDir2	sprite frames of the object renamed above
+ShooterHitDir3	DroidekaHitDir3	sprite frames of the object renamed above
+ShooterHitDir4	DroidekaHitDir4	sprite frames of the object renamed above
+ShooterHitDir5	DroidekaHitDir5	sprite frames of the object renamed above
+ShooterHitDir6	DroidekaHitDir6	sprite frames of the object renamed above
+ShooterHitDir7	DroidekaHitDir7	sprite frames of the object renamed above
+ShooterIdleDir0	DroidekaIdleDir0	sprite frames of the object renamed above
+ShooterIdleDir1	DroidekaIdleDir1	sprite frames of the object renamed above
+ShooterIdleDir2	DroidekaIdleDir2	sprite frames of the object renamed above
+ShooterIdleDir3	DroidekaIdleDir3	sprite frames of the object renamed above
+ShooterIdleDir4	DroidekaIdleDir4	sprite frames of the object renamed above
+ShooterIdleDir5	DroidekaIdleDir5	sprite frames of the object renamed above
+ShooterIdleDir6	DroidekaIdleDir6	sprite frames of the object renamed above
+ShooterIdleDir7	DroidekaIdleDir7	sprite frames of the object renamed above
+ShooterOverlaySprites	DroidekaShieldSprites	sprite or table of the object renamed above
+ShooterShieldOverlay	DroidekaShieldAnim	sprite or table of the object renamed above
+HoverTargetCrate	CrateAnim	sprite or table of the object renamed above
+HoverTargetBounceZTable	CrateBounceHeights	sprite or table of the object renamed above
+wBossCompanionSprite	wBossSaberAnimPtr	Low byte of the lightsaber animation drawn over the dueling boss
+wBossCompanionSpriteHi	wBossSaberAnimPtrHi	High byte of the lightsaber animation drawn over the dueling boss
+RstPlaySoundWith	RstPlaySoundAtVolume	B is the volume 0 to 15: StartSoundEffect stores it as the channel volume, $ff takes the default of EffectDirectory. Not a free parameter
+SetSoundEffectPeriod	SetSoundEffectPitch	DE goes to ScriptSetPitch.apply as note and fraction (the vehicle passes D = $24 to $3c, E = 0), not as a hardware period
+LifeLostTextState	CiviliansKilledState	shows CiviliansKilledEnScript ("Too many civilians were killed"). Only ListGuardDeath sets game state $0d, at the third death
+InitTitleState	LanguageSelectState	game state 10 spawns type $7e, UpdateLanguageMenu. The title screen is state 15
+InitLanguageSelectState	LegalNoticeState	game state 11 only shows LegalScreenScript, then goes to state 10
+ShowLevelTextScreenA	ShowLevelIntroScreen	calls ShowLevelIntro, used by StartLevel
+ShowLevelTextScreenB	ShowLevelOutroScreen	calls ShowLevelOutro, used by LevelCompleteState
+SetSpriteFrameDiv2	SetDirectionAnim16	stores the descriptor of list B for hObjAngle in 16 directions in hObjAnim. The frame is hObjFrame and stays
+SetSpriteFrameDiv4	SetDirectionAnim8	the same for 8 directions
+SetSpriteFrame	SetDirectionAnim32	the same for 32 directions. It does not touch hObjFrame
+GetSpriteFramePtr	GetDirectionAnimPtr	returns the address of a far pointer in the animation list, not of a frame
+CheckAttackBlock	CheckPlayerAttackHit	carry clear means the swing in wAttackActive hit the object, and the callers deal damage. Nothing is blocked
+InitLevelObjects	SpawnRoomObjects	runs for every room: both lists come from the current room descriptor
+ReadMetatileObjectParams	GetMetatileTileAddresses	returns VRAM bank and VRAM address of the two left tiles of a metatile, no object parameters
+SpawnMetatileObject	SpawnRandomTiles	spawns type $33, UpdateRandomTiles
+ResetRoomObjectSlots	ClearRoomTransitionCells	sets the four entries of wRoomTransitionCells to $ff. It touches no object slot
+ScriptStartStoredPulseWidth	ScriptStartPulseWidthFromVolume	the start value is the volume of channel 3 (wChannelVolumes + 2), no stored pulse width
+wBlockAngleDiff	wAttackHitAngleDiff	Smallest difference between wPlayerAngle and the direction of an object in reach of the swing, $ff if none
+wBlockAngle	wAttackHitAngle	Direction of the object or bolt closest to the swing. PlayerStateSaberAttack turns the player to it
+PackedBank02Tiles	PackedAsciiFont	the 91 tiles are the characters $20 to $7a (build/assets/tiles/level_start.png), CopyAsciiTextToVram subtracts $20
+UnpackBank02TilesToVram0	UnpackAsciiFontToVram0	unpacks PackedAsciiFont
+UnpackBank02TilesToVram1	UnpackAsciiFontToVram1	unpacks PackedAsciiFont
+wSavedRoomCounters	wCheckpointRoomCounters	Backup of the 64 room counters in wRoomCounters, saved at the first visit of a room and restored by RespawnLevel
+wRoomRestartForce	wCheckpointForce	Force of the player saved with wCheckpointObjStates and restored on respawn
+wRoomRestartAmmo	wCheckpointAmmo	Ammo of the player saved with wCheckpointObjStates and restored on respawn
+wLengthRefreshTimers	wLengthRefreshTimerWave	Frames until the next length counter rewrite of channel 2. The timers of channels 1 and 0 are the two bytes below it
+PlayerDrainRecoverDir0	PlayerClimbOutDir0	state $38 plays it with PlayerClimbOutFrames after UpdatePlayerDrown, the picture shows him climbing out of the water
+PlayerDrainRecoverDir1	PlayerClimbOutDir1	state $38 plays it with PlayerClimbOutFrames after UpdatePlayerDrown, the picture shows him climbing out of the water
+PlayerDrainRecoverDir2	PlayerClimbOutDir2	state $38 plays it with PlayerClimbOutFrames after UpdatePlayerDrown, the picture shows him climbing out of the water
+PlayerDrainRecoverDir3	PlayerClimbOutDir3	state $38 plays it with PlayerClimbOutFrames after UpdatePlayerDrown, the picture shows him climbing out of the water
+DuelingBossGuardDir0	DuelingBossDazedDir0	he sways bent over without lightsaber, state $14 after a Force push
+MeleeEnemyFallDir0	MeleeEnemyDisappearDir0	list 26 shows the lying body dissolving, states $18 of melee enemy and DuelistDisappear. The fall is list 25
+DuelingBossGuardDir1	DuelingBossDazedDir1	he sways bent over without lightsaber, state $14 after a Force push
+MeleeEnemyFallDir1	MeleeEnemyDisappearDir1	list 26 shows the lying body dissolving, states $18 of melee enemy and DuelistDisappear. The fall is list 25
+DuelingBossGuardDir2	DuelingBossDazedDir2	he sways bent over without lightsaber, state $14 after a Force push
+MeleeEnemyFallDir2	MeleeEnemyDisappearDir2	list 26 shows the lying body dissolving, states $18 of melee enemy and DuelistDisappear. The fall is list 25
+DuelingBossGuardDir3	DuelingBossDazedDir3	he sways bent over without lightsaber, state $14 after a Force push
+MeleeEnemyFallDir3	MeleeEnemyDisappearDir3	list 26 shows the lying body dissolving, states $18 of melee enemy and DuelistDisappear. The fall is list 25
+DuelingBossGuardDir4	DuelingBossDazedDir4	he sways bent over without lightsaber, state $14 after a Force push
+MeleeEnemyFallDir4	MeleeEnemyDisappearDir4	list 26 shows the lying body dissolving, states $18 of melee enemy and DuelistDisappear. The fall is list 25
+DuelingBossGuardDir5	DuelingBossDazedDir5	he sways bent over without lightsaber, state $14 after a Force push
+MeleeEnemyFallDir5	MeleeEnemyDisappearDir5	list 26 shows the lying body dissolving, states $18 of melee enemy and DuelistDisappear. The fall is list 25
+DuelingBossGuardDir6	DuelingBossDazedDir6	he sways bent over without lightsaber, state $14 after a Force push
+MeleeEnemyFallDir6	MeleeEnemyDisappearDir6	list 26 shows the lying body dissolving, states $18 of melee enemy and DuelistDisappear. The fall is list 25
+DuelingBossGuardDir7	DuelingBossDazedDir7	he sways bent over without lightsaber, state $14 after a Force push
+MeleeEnemyFallDir7	MeleeEnemyDisappearDir7	list 26 shows the lying body dissolving, states $18 of melee enemy and DuelistDisappear. The fall is list 25
+StartBossGuard	StartBossDaze	state $14: after a Force push he sways for 60 ticks and can be hurt from behind, the only way to DamageBoss. He guards nothing
+UpdateBossGuard	UpdateBossDaze	state $14: after a Force push he sways for 60 ticks and can be hurt from behind, the only way to DamageBoss. He guards nothing
+BossGuardFrames	BossDazeFrames	state $14: after a Force push he sways for 60 ticks and can be hurt from behind, the only way to DamageBoss. He guards nothing
+MeleeEnemyCollapse	MeleeEnemyDisappear	plays list 26, in which the lying body dissolves. Its twin is DuelistDisappear
+MeleeEnemyCollapseAnim	MeleeEnemyDisappearAnim	plays list 26, in which the lying body dissolves. Its twin is DuelistDisappear
+VehicleAnim	TankAnim	only room entry 31 after exit $f6 uses it, and only level 7 has either (room 8, seen in Mesen), TextEn_Intro7d asks for an assault tank. Level 4 has no entry 31
+VehicleSprites	TankSprites	only room entry 31 after exit $f6 uses it, and only level 7 has either (room 8, seen in Mesen), TextEn_Intro7d asks for an assault tank. Level 4 has no entry 31
+StartVehicleRoute	StartTankRoute	only room entry 31 after exit $f6 uses it, and only level 7 has either (room 8, seen in Mesen), TextEn_Intro7d asks for an assault tank. Level 4 has no entry 31
+UpdateVehicleRoute	UpdateTankRoute	only room entry 31 after exit $f6 uses it, and only level 7 has either (room 8, seen in Mesen), TextEn_Intro7d asks for an assault tank. Level 4 has no entry 31
+BarrierMarkerSprite	SwitchMarkerSprite	only DrawBobbingSwitchMarker draws it, above switches
+StaticNpcSprite	StaticSpriteAnim	type $87 stands in the throne room of level 8 (room 10, seen in Mesen). One thing had two names, StaticSprite and StaticNpc
+HoverTargetColors	CratePalette	the crate was called hover target, the table next to it is already for wCratePalette
+TextEn_Intro8a	TextEn_Outro8a	only Level8OutroScript shows it
+TextEn_Intro8b	TextEn_Outro8b	only Level8OutroScript shows it
+TextEs_Intro8a	TextEs_Outro8a	only Level8OutroScript shows it
+TextEs_Intro8b	TextEs_Outro8b	only Level8OutroScript shows it
+TextIt_Intro8a	TextIt_Outro8a	only Level8OutroScript shows it
+TextIt_Intro8b	TextIt_Outro8b	only Level8OutroScript shows it
+TextDe_Intro8a	TextDe_Outro8a	only Level8OutroScript shows it
+TextDe_Intro8b	TextDe_Outro8b	only Level8OutroScript shows it
+TextFr_Intro8a	TextFr_Outro8a	only Level8OutroScript shows it
+TextFr_Intro8b	TextFr_Outro8b	only Level8OutroScript shows it
+# hTemp91	hSpawnCellX	now one name per use, listed with the meaning in src/ram.asm
+# hTemp92	hSpawnCellY	now one name per use, listed with the meaning in src/ram.asm
+# hTemp93	hDropMask	now one name per use, listed with the meaning in src/ram.asm
+# hTemp94	hBossNodeHi	now one name per use, listed with the meaning in src/ram.asm
+# hTemp95	hRangeLimit	now one name per use, listed with the meaning in src/ram.asm
+# hTemp96	hSpawnParam1	now one name per use, listed with the meaning in src/ram.asm
+# hTemp97	hSpawnParam2	now one name per use, listed with the meaning in src/ram.asm
+# hTemp98	hSpawnParam3	now one name per use, listed with the meaning in src/ram.asm

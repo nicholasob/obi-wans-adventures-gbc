@@ -1,0 +1,22 @@
+INCLUDE "common.inc"
+
+SECTION "bank02", ROMX[$4000], BANK[$02]
+INCLUDE "text/banks.asm"
+INCLUDE "text/it.asm"
+	ds $4d00 - @, 0
+INCLUDE "game/palette_fade.asm"
+INCLUDE "text/ascii_font.asm"
+INCLUDE "objects/push_out.asm"
+INCLUDE "player/knockback.asm"
+INCLUDE "objects/battle_droid.asm"
+INCLUDE "objects/hit_spark.asm"
+INCLUDE "objects/melee_enemy.asm"
+INCLUDE "objects/tile_scroller.asm"
+INCLUDE "objects/random_tiles.asm"
+INCLUDE "objects/tracking_turret.asm"
+INCLUDE "objects/rolling_hazard.asm"
+INCLUDE "objects/scanning_turret.asm"
+INCLUDE "objects/duelist.asm"
+INCLUDE "objects/collapsing_floor.asm"
+INCLUDE "menu/language.asm"
+INCLUDE "game/raster_sequence.asm"

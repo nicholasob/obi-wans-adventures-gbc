@@ -1,0 +1,12 @@
+INCLUDE "common.inc"
+INCLUDE "levels/macros.inc"
+
+INCLUDE "levels/level1.asm"
+INCLUDE "levels/level2.asm"
+INCLUDE "levels/level3.asm"
+INCLUDE "levels/level4.asm"
+INCLUDE "levels/level5.asm"
+INCLUDE "levels/level6.asm"
+INCLUDE "levels/level7.asm"
+INCLUDE "levels/level8.asm"
+INCLUDE "levels/level9.asm"
